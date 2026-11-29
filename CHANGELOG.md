@@ -2,6 +2,10 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.45.0] — 2026-11-29
+
+- **Instalar na hora certa.** Ao terminar uma sessão, o app sugere pôr o Filidilo na tela inicial ("Volte amanhã com um toque"), com o passo a passo do seu aparelho. Antes, o convite só aparecia a partir da segunda abertura, e quase ninguém chegava lá. "Agora não" adia por uma semana, e "Não perguntar mais" encerra.
+
 ## [3.44.0] — 2026-11-29
 
 - **Um motivo para voltar amanhã.** No fim da sessão, o app diz quantos cartões voltam para revisar amanhã, que é a hora certa de rever, antes de esquecer.

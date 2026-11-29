@@ -29,6 +29,7 @@ import { Folha } from './Folha'
 import { Icone, IconeFavorito } from './Icone'
 import { DesenhoOfensiva } from './Marca'
 import { OfertaLembrete } from './Lembrete'
+import { InstalarCard } from './InstalarCard'
 import { voltamAmanha } from '../core/lembrete'
 import { Tex } from './Tex'
 import type { Aviso } from './App'
@@ -592,6 +593,7 @@ function Fim(props: {
         </p>
         <OfertaLembrete onde="fim_sessao" />
       </section>
+      {total > 0 && <InstalarCard onde="fim_sessao" />}
       <section class="incentivo-ia">
         <Icone nome="entender" />
         <div>

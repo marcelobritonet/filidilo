@@ -1,37 +1,46 @@
-import { useState } from 'preact/hooks'
-import { adiarInstalar, devePerguntar, estadoInstalar, pedirInstalar, type EstadoInstalar } from './instalar'
+import { useEffect, useState } from 'preact/hooks'
+import { adiarInstalar, devePerguntar, devePerguntarNoFim, estadoInstalar, pedirInstalar, registrarOferta, type EstadoInstalar, type OndeInstalar } from './instalar'
 
 const PASSOS_IOS = ['Toque no botão Compartilhar do Safari (quadradinho com seta).', 'Escolha "Adicionar à Tela de Início".', 'Confirme em "Adicionar".']
 const PASSOS_MANUAL = ['Abra o menu do navegador (⋮ ou ⋯).', 'Escolha "Instalar app" ou "Adicionar à tela inicial".']
 
-/** Convite discreto na tela de baralhos: aparece só depois de algumas aberturas e pode ser adiado. */
-export function InstalarCard() {
-  const [visivel, setVisivel] = useState(devePerguntar)
+/**
+ * Convite para instalar. Na tela de baralhos, discreto, a partir da 2ª abertura. No fim da sessão concluída (P149),
+ * com o motivo de voltar amanhã. Pode ser adiado; mostrar conta como uma vez na semana.
+ */
+export function InstalarCard({ onde = 'inicio' }: { onde?: OndeInstalar }) {
+  const [visivel, setVisivel] = useState(onde === 'fim_sessao' ? devePerguntarNoFim : devePerguntar)
   const [estado, setEstado] = useState<EstadoInstalar>(estadoInstalar)
   const [passos, setPassos] = useState(false)
+  useEffect(() => {
+    if (visivel) registrarOferta(onde)
+  }, [])
 
   if (!visivel) return null
 
   const fechar = (definitivo = false) => {
-    adiarInstalar(definitivo)
+    adiarInstalar(definitivo, onde)
     setVisivel(false)
   }
 
   const instalar = async () => {
-    if (await pedirInstalar()) return setVisivel(false)
+    if (await pedirInstalar(onde)) return setVisivel(false)
     setEstado(estadoInstalar())
   }
+  const fim = onde === 'fim_sessao'
 
   return (
-    <section class="instalar-card" aria-labelledby="instalar-titulo">
+    <section class={`instalar-card${fim ? ' no-fim' : ''}`} aria-labelledby="instalar-titulo">
       <h2 id="instalar-titulo">
         <svg class="brilho" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8z" />
           <path d="M18.5 13l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" />
         </svg>
-        Quer o Filidilo na tela inicial?
+        {fim ? 'Volte amanhã com um toque' : 'Quer o Filidilo na tela inicial?'}
       </h2>
-      <p class="dica">Abre com um toque, em tela cheia, e continua funcionando sem internet.</p>
+      <p class="dica">
+        {fim ? 'Instale o Filidilo na tela inicial: abre em tela cheia, guarda seu progresso e funciona sem internet.' : 'Abre com um toque, em tela cheia, e continua funcionando sem internet.'}
+      </p>
       {estado !== 'pronto' && passos && (
         <ol class="instalar-passos">
           {(estado === 'ios' ? PASSOS_IOS : PASSOS_MANUAL).map((p) => (
@@ -74,7 +83,7 @@ export function InstalarBloco() {
         <button
           class="btn principal"
           onClick={async () => {
-            if (!(await pedirInstalar())) setEstado(estadoInstalar())
+            if (!(await pedirInstalar('preferencias'))) setEstado(estadoInstalar())
             else setEstado('instalado')
           }}
         >
