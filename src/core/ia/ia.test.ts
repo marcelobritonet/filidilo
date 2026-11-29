@@ -129,10 +129,12 @@ describe('instrução v3 (objetivo e cobertos)', () => {
     expect(VERSAO_INSTRUCAO).toBe(19)
   })
 
-  it('outras formas da certa: exemplos do teste no ChatGPT que entregavam a resposta', () => {
+  it('outras formas da certa: de 1 a 3, e nenhuma para nomes (teste no ChatGPT)', () => {
     const t = montarInstrucao({ origem: 'tema', assunto: 'x', quantidade: 15, mistura: 'misto' })
-    expect(t).toContain('"Confronto de Waterloo" entre "Batalha de Austerlitz"')
-    expect(t).toContain('ponha-a no lugar da certa, junto com 3 erradas')
+    expect(t).toContain('A certa tem de 1 a 3 formas')
+    expect(t).toContain('Resposta que é um nome (de pessoa, grupo, lugar, planeta, obra, lei, batalha, documento) não tem outra forma')
+    expect(t).toContain('"Grupo jacobino" entre "Girondinos"')
+    expect(t).not.toContain('lista com 2 outras formas')
   })
 
   it('com objetivo: seção, nível, foco, evitar (spoilers), descrição do tema e prioridade', () => {
