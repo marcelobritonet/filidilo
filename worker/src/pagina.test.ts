@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ehRobo, paginaWorker, tituloDaPrevia, type EnvPagina } from './pagina'
+import { descricaoDaPrevia, ehRobo, paginaWorker, tituloDaPrevia, type EnvPagina } from './pagina'
 
 const baralho = (titulo: string, n: number) => JSON.stringify({ app: 'tatino', tipo: 'baralho', baralho: { titulo, cartoes: Array.from({ length: n }, () => ({})) } })
 
@@ -26,6 +26,23 @@ describe('página pública do link', () => {
     expect(tituloDaPrevia(JSON.stringify({ tipo: 'cartoes', cartoes: [{}] }))).toBe('Um cartão do Filidilo')
     expect(tituloDaPrevia(null)).toBe('Filidilo: flashcards com IA')
     expect(tituloDaPrevia('{oi')).toBe('Filidilo: flashcards com IA')
+  })
+
+  it('descrição da prévia: duas perguntas do baralho, limpas e curtas', () => {
+    const comCartoes = (cartoes: unknown[]) => JSON.stringify({ app: 'tatino', tipo: 'baralho', baralho: { titulo: 'X', cartoes } })
+    expect(descricaoDaPrevia(comCartoes([{ tipo: 'conceito', frente: 'Capital da  França?' }, { tipo: 'associacao', frente: 'Quanto é $2+2$?' }, { tipo: 'vf', frente: 'Terceira' }]))).toBe('Capital da França? · Quanto é 2+2?')
+    expect(descricaoDaPrevia(comCartoes([{ tipo: 'vf', frente: 'Arquivada', arquivadoEm: 1 }, { tipo: 'calculo', titulo: 'Empuxo' }, { tipo: 'vf', frente: 'Empuxo' }]))).toBe('Empuxo')
+    expect(descricaoDaPrevia(comCartoes([{ tipo: 'conceito', frente: 'a'.repeat(100) }]))).toBe(`${'a'.repeat(69)}…`)
+    expect(descricaoDaPrevia(JSON.stringify({ tipo: 'cartoes', cartoes: [{ tipo: 'conceito', frente: 'Só esta?' }] }))).toBe('Só esta?')
+    expect(descricaoDaPrevia(comCartoes([{}]))).toBe('Estude no Filidilo, no seu ritmo, até offline')
+    expect(descricaoDaPrevia(null)).toBe('Estude no Filidilo, no seu ritmo, até offline')
+    expect(descricaoDaPrevia('{oi')).toBe('Estude no Filidilo, no seu ritmo, até offline')
+  })
+
+  it('a prévia escapa o texto das perguntas', async () => {
+    const texto = JSON.stringify({ tipo: 'baralho', baralho: { titulo: 'X', cartoes: [{ tipo: 'conceito', frente: '<b>"oi"</b> & tchau' }] } })
+    const html = await (await pedir('/Ab12345678', env({ Ab12345678: texto }))).text()
+    expect(html).toContain('og:description" content="&lt;b&gt;&quot;oi&quot;&lt;/b&gt; &amp; tchau"')
   })
 
   it('devolve as tags og: com o nome do baralho e leva ao app com o código', async () => {

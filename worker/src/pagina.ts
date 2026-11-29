@@ -35,7 +35,40 @@ export function tituloDaPrevia(texto: string | null): string {
   return 'Filidilo: flashcards com IA'
 }
 
-export function paginaDoLink(titulo: string, destino: string, proprio: string, imagem: string): string {
+/** Pergunta do cartão como texto simples: sem a marcação de fórmula e negrito, numa linha, curta. */
+function perguntaDoCartao(c: unknown): string {
+  if (!c || typeof c !== 'object') return ''
+  const k = c as { tipo?: unknown; frente?: unknown; titulo?: unknown; arquivadoEm?: unknown }
+  if (k.arquivadoEm) return ''
+  const bruto = k.tipo === 'calculo' ? k.titulo : k.frente
+  if (typeof bruto !== 'string') return ''
+  const t = bruto.replace(/[$*\\]/g, '').replace(/\s+/g, ' ').trim()
+  return t.length > 70 ? `${t.slice(0, 69).trimEnd()}…` : t
+}
+
+/**
+ * Descrição da prévia (P153): duas perguntas do conteúdo, para quem recebe ver do que se trata.
+ * Sem perguntas legíveis, a frase da marca.
+ */
+export function descricaoDaPrevia(texto: string | null): string {
+  if (!texto) return DESCRICAO
+  try {
+    const d = JSON.parse(texto) as { tipo?: string; baralho?: { cartoes?: unknown[] }; cartoes?: unknown[] }
+    const cartoes = d.tipo === 'baralho' ? d.baralho?.cartoes : d.tipo === 'cartoes' ? d.cartoes : undefined
+    if (!Array.isArray(cartoes)) return DESCRICAO
+    const perguntas: string[] = []
+    for (const c of cartoes) {
+      const p = perguntaDoCartao(c)
+      if (p && !perguntas.includes(p)) perguntas.push(p)
+      if (perguntas.length === 2) break
+    }
+    return perguntas.length ? perguntas.join(' · ') : DESCRICAO
+  } catch {
+    return DESCRICAO
+  }
+}
+
+export function paginaDoLink(titulo: string, destino: string, proprio: string, imagem: string, descricao = DESCRICAO): string {
   const t = escapar(titulo)
   const d = escapar(destino)
   return `<!doctype html>
@@ -49,7 +82,7 @@ export function paginaDoLink(titulo: string, destino: string, proprio: string, i
 <meta property="og:site_name" content="Filidilo" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:title" content="${t}" />
-<meta property="og:description" content="${DESCRICAO}" />
+<meta property="og:description" content="${escapar(descricao)}" />
 <meta property="og:url" content="${escapar(proprio)}" />
 <meta property="og:image" content="${escapar(imagem)}" />
 <meta property="og:image:type" content="image/png" />
@@ -92,7 +125,7 @@ export const paginaWorker = {
       return new Response(null, { status: 302, headers: { location: destino, 'cache-control': 'private, no-store', 'referrer-policy': 'no-referrer', vary: 'user-agent' } })
 
     const texto = codigo ? await env.LINKS.get(codigo) : null
-    const html = paginaDoLink(tituloDaPrevia(texto), destino, `${origin}/${codigo ?? ''}`, `${app}og-imagem.png?v=1`)
+    const html = paginaDoLink(tituloDaPrevia(texto), destino, `${origin}/${codigo ?? ''}`, `${app}og-imagem.png?v=1`, descricaoDaPrevia(texto))
     return new Response(req.method === 'HEAD' ? null : html, {
       status: 200,
       headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff', vary: 'user-agent' },

@@ -2,6 +2,12 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.48.0] — 2026-11-29
+
+### Novidades
+
+- **A prévia do link mostra as perguntas.** Quando você manda um baralho pelo WhatsApp (ou outro app de conversa), a prévia traz duas perguntas do baralho embaixo do nome, para quem recebe ver do que se trata antes de abrir.
+
 ## [3.47.0] — 2026-11-29
 
 - **Link vencido com um caminho.** Quem abre um link que já expirou, sem nenhum baralho ainda, recebe o convite para criar os próprios cartões: o botão "Digitar um assunto" leva direto ao campo. Os links enviados de versões antigas do app passam a valer 30 dias, e não mais 2 horas.
