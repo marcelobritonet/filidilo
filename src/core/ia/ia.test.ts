@@ -126,7 +126,13 @@ describe('lendo a resposta', () => {
 
 describe('instrução v3 (objetivo e cobertos)', () => {
   it('versão 3', () => {
-    expect(VERSAO_INSTRUCAO).toBe(18)
+    expect(VERSAO_INSTRUCAO).toBe(19)
+  })
+
+  it('outras formas da certa: exemplos do teste no ChatGPT que entregavam a resposta', () => {
+    const t = montarInstrucao({ origem: 'tema', assunto: 'x', quantidade: 15, mistura: 'misto' })
+    expect(t).toContain('"Confronto de Waterloo" entre "Batalha de Austerlitz"')
+    expect(t).toContain('ponha-a no lugar da certa, junto com 3 erradas')
   })
 
   it('com objetivo: seção, nível, foco, evitar (spoilers), descrição do tema e prioridade', () => {

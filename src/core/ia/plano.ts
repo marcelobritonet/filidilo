@@ -4,7 +4,7 @@ import { infoNivel, type Cartao, type Nivel, type Tema } from '../types'
 import { fonteDe, origemTexto, quantidadeArquivo, regraNaoEntregar, regraPagina, regraRespostaCurta, regrasTextoJson, regrasTipos } from './instrucao'
 import { textoProporcaoExata, textoProporcaoPorcentagem } from './proporcao'
 
-export const VERSAO_PLANO = 15
+export const VERSAO_PLANO = 16
 
 export interface PedidoPlano {
   /** O que a pessoa digitou em "Aprender uma coisa nova hoje". Com arquivo, pode ficar vazio. */
