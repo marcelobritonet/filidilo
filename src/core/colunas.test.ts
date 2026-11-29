@@ -49,6 +49,8 @@ describe('colunas sem pares ambíguos (P145)', async () => {
       expect(t).toContain('"Gira em torno de uma estrela" serve para todo planeta')
       expect(t).toContain('Os itens da esquerda não se sobrepõem')
       expect(t).toContain('leia cada item da direita com cada item da esquerda')
+      expect(t).toContain('nunca complete com itens de fora do grupo')
+      expect(t).toContain('Grupo com menos de 4 itens')
     }
   })
 })

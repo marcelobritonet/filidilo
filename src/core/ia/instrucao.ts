@@ -5,7 +5,7 @@ import { infoNivel } from '../types'
 import { jaCobertos } from './cobertos'
 import { textoProporcaoExata, textoProporcaoPorcentagem } from './proporcao'
 
-export const VERSAO_INSTRUCAO = 17
+export const VERSAO_INSTRUCAO = 18
 
 export type Origem = 'arquivo' | 'texto' | 'tema'
 export type Mistura = 'misto' | 'teoria' | 'calculo'
@@ -128,10 +128,11 @@ export function textoProporcao(mistura: Mistura, quantidade?: number): string {
   return comContas ? texto : `${texto} Não crie "calculo".`
 }
 
-export const REGRA_COLUNAS = `- "colunas" (ligar colunas): "frente" (o comando, ex.: "Ligue cada país à sua capital"), "outrasFrentes" (3 ou 4 outros jeitos de dar o mesmo comando) e "pares" (de 6 a 8 { "esquerda": "...", "direita": "..." }). Use para coisas que formam pares: termo e definição, autor e obra, causa e efeito, país e capital. Textos curtos, até 8 palavras. Os itens da esquerda são todos do mesmo tipo (só países, só autores; nunca uma mistura de estrela, cometa e planeta anão sob um nome genérico como "objeto" ou "fenômeno"), os da direita também, e nenhum item se repete. O app mostra 4 pares de cada vez, sorteados, e qualquer combinação de 4 precisa ter uma resposta só. Por isso, cada item da direita vale só para o seu par:
-  - Use o traço que só aquele item tem, nunca uma descrição que sirva para outro da esquerda ("Gira em torno de uma estrela" serve para todo planeta; "Tem o maior sistema de anéis" serve só para Saturno). Dois livros do mesmo autor não entram no mesmo cartão.
+export const REGRA_COLUNAS = `- "colunas" (ligar colunas): "frente" (o comando, ex.: "Ligue cada país à sua capital"), "outrasFrentes" (3 ou 4 outros jeitos de dar o mesmo comando) e "pares" (de 6 a 8 { "esquerda": "...", "direita": "..." }; só 4 ou 5 quando o grupo que o comando cita só tem isso). Use para coisas que formam pares: termo e definição, autor e obra, causa e efeito, país e capital. Textos curtos, até 8 palavras. Os itens da esquerda são todos do mesmo tipo (só países, só autores; nunca uma mistura de estrela, cometa e planeta anão sob um nome genérico como "objeto" ou "fenômeno"), os da direita também, e nenhum item se repete. O app mostra 4 pares de cada vez, sorteados, e qualquer combinação de 4 precisa ter uma resposta só. Por isso, cada item da direita vale só para o seu par:
+  - Use o traço que só aquele item tem, nunca uma descrição que sirva para outro da esquerda ("Gira em torno de uma estrela" serve para todo planeta; "Tem o maior sistema de anéis" serve só para Saturno). Dois livros do mesmo autor não entram no mesmo cartão, nem duas luas do mesmo planeta num cartão que liga lua e planeta: dois itens da direita que descrevem a mesma coisa com outras palavras contam como repetidos.
   - Os itens da esquerda não se sobrepõem: nenhum é parte do outro nem do mesmo acontecimento (Magalhães e Elcano, da mesma viagem; "Coroa portuguesa" e "Armada de Vasco da Gama").
   - Quando dois itens da esquerda são parecidos (as duas luas de Marte, dois asteroides do mesmo cinturão), a direita de cada um diz o que o outro não tem ("A maior e mais interna", "A menor e mais externa").
+  - Todo item da esquerda pertence ao grupo que o comando cita, e o comando não promete mais do que os itens são. Se o grupo é pequeno (os 4 satélites galileanos), crie só os pares dele, mesmo que fiquem 4, ou use um comando mais amplo ("Ligue cada lua ao seu traço"): nunca complete com itens de fora do grupo (Fobos entre os galileanos). Grupo com menos de 4 itens (as 2 luas de Marte) não vira "colunas": use alternativas ou V/F.
   - Antes de responder, leia cada item da direita com cada item da esquerda: se combinar com mais de um, troque o item ou tire o par.`
 
 export const REGRA_CONCEITO_VF = `- "conceito": "frente" (pergunta), "verso" (resposta) e "outrasFrentes" (3 ou 4 outros enunciados da mesma pergunta; veja "Variações").

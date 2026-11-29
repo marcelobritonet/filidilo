@@ -2,6 +2,10 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.42.3] — 2026-11-29
+
+- **Colunas só com o que o comando promete.** Um cartão "Ligue cada satélite galileano…" vinha com luas que não são galileanas, porque a IA completava o grupo até ter 6 pares. Agora um grupo pequeno fica só com os itens dele (4 ou 5 pares), e grupo com menos de 4 não vira colunas.
+
 ## [3.42.2] — 2026-11-29
 
 - **Ligar colunas sem dúvida de qual é o par.** A IA passa a criar cada item com um traço que só o seu par tem. Antes vinham descrições que serviam para dois itens, como "Gira em torno de uma estrela", que vale para qualquer planeta. Itens da mesma viagem ou do mesmo acontecimento também não entram mais juntos, e os tipos não se misturam no mesmo cartão.
