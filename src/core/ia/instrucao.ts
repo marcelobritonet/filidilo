@@ -5,7 +5,7 @@ import { infoNivel } from '../types'
 import { jaCobertos } from './cobertos'
 import { textoProporcaoExata, textoProporcaoPorcentagem } from './proporcao'
 
-export const VERSAO_INSTRUCAO = 15
+export const VERSAO_INSTRUCAO = 16
 
 export type Origem = 'arquivo' | 'texto' | 'tema'
 export type Mistura = 'misto' | 'teoria' | 'calculo'
@@ -61,19 +61,21 @@ export const EXEMPLOS: { temas: Tema[]; cartoes: Cartao[] } = {
     },
     {
       id: 'c3', tipo: 'associacao', tema: 'dinamica',
-      frente: 'Qual a unidade de força no SI?',
+      frente: 'O que acontece com um corpo quando a força resultante sobre ele é nula?',
       outrasFrentes: [
-        'Em que unidade do SI se mede o peso de um corpo?',
-        'Um dinamômetro graduado no SI mostra a leitura em qual unidade?',
-        'Na fórmula F = m·a, com massa e aceleração no SI, em que unidade sai F?',
+        'Segundo a primeira lei de Newton, o que faz um corpo sem força resultante?',
+        'Todas as forças sobre um carro se anulam. Como fica o movimento dele?',
+        'Um disco desliza num gelo sem atrito nenhum. O que acontece com ele?',
       ],
       opcoes: [
-        'joule (J)', 'watt (W)', 'newton (N)', 'pascal (Pa)', 'dina (dyn)', 'quilograma (kg)', 'quilograma-força (kgf)',
-        'libra-força (lbf)', 'coulomb (C)', 'ampère (A)', 'hertz (Hz)', 'kelvin (K)', 'tesla (T)',
+        'Para aos poucos, até ficar em repouso', 'Acelera no sentido em que já se move', 'Mantém a velocidade, parado ou em linha reta',
+        'Faz uma curva até perder a velocidade', 'Perde velocidade na proporção do peso', 'Ganha velocidade num ritmo constante',
+        'Muda de direção a cada instante', 'Volta ao ponto de onde partiu', 'Fica parado, qualquer que seja o movimento',
+        'Gira em torno do próprio eixo', 'Desacelera até a metade da velocidade', 'Oscila para a frente e para trás', 'Ganha velocidade até um limite',
       ],
       correta: 2,
-      outrasFormas: ['N', 'o newton'],
-      explicacao: '1 N = 1 kg·m/s².',
+      outrasFormas: ['Segue com velocidade constante, ou parado', 'Conserva o repouso ou o movimento uniforme'],
+      explicacao: 'É a primeira lei de Newton, a da inércia.',
       fonte: { apostila: 'Aula 3 - Dinâmica', pagina: 5 },
     },
     {
@@ -131,7 +133,7 @@ export const REGRA_COLUNAS = `- "colunas" (ligar colunas): "frente" (o comando, 
 export const REGRA_CONCEITO_VF = `- "conceito": "frente" (pergunta), "verso" (resposta) e "outrasFrentes" (3 ou 4 outros enunciados da mesma pergunta; veja "Variações").
 - "vf": "frente" (afirmação), "resposta" (true ou false) e "variantes" (3 ou 4 outras afirmações sobre o mesmo fato, cada uma { "frente", "resposta", "explicacao" }). Misture verdadeiras e falsas: pelo menos uma variante com a resposta oposta à da principal. Toda afirmação falsa, a principal ou uma variante, precisa de "explicacao" dizendo o que está errado.`
 
-export const REGRA_ASSOCIACAO = `- "associacao": "frente" (pergunta), "outrasFrentes" (3 ou 4 outros enunciados da mesma pergunta), "opcoes" (1 certa e até 12 erradas plausíveis, sem repetir), "correta" (índice da certa, começando em 0) e "outrasFormas" (lista com 2 outras formas de dizer a resposta certa, com palavras diferentes e o mesmo sentido). Crie só erradas boas: da mesma categoria da certa e que alguém que estuda poderia escolher. Se o assunto não tiver 12 assim (ex.: as 6 peças do xadrez), crie as que houver, no mínimo 5: é melhor 6 erradas boas que 12 com itens fracos ou de outra categoria (luas numa pergunta sobre planetas, grupos de outra época). As 2 outras formas têm o tamanho da certa e só dizem o mesmo de outro jeito ("newton" → "N", "o newton"): nunca acrescente descrição ("Júpiter, o gigante gasoso"). O app mostra 4 de cada vez (uma das 3 formas da certa e 3 erradas sorteadas), então nenhuma errada pode ser obviamente absurda e nenhuma forma da certa pode ser maior nem mais detalhada que as erradas. Varie a posição da correta. Confira cada errada: nenhuma pode também responder à pergunta, nem num caso particular.`
+export const REGRA_ASSOCIACAO = `- "associacao": "frente" (pergunta), "outrasFrentes" (3 ou 4 outros enunciados da mesma pergunta), "opcoes" (1 certa e até 12 erradas plausíveis, sem repetir), "correta" (índice da certa, começando em 0) e "outrasFormas" (lista com 2 outras formas de dizer a resposta certa, com palavras diferentes e o mesmo sentido). Crie só erradas boas: da mesma categoria da certa e que alguém que estuda poderia escolher. Se o assunto não tiver 12 assim (ex.: as 6 peças do xadrez), crie as que houver, no mínimo 5: é melhor 6 erradas boas que 12 com itens fracos ou de outra categoria (luas numa pergunta sobre planetas, grupos de outra época). As 2 outras formas têm o tamanho da certa e só dizem o mesmo de outro jeito ("Mantém a velocidade" → "Segue com velocidade constante"): nunca acrescente descrição ("Júpiter, o gigante gasoso"). As 3 formas da certa têm a mesma construção das erradas: mesma classe de palavra, mesmo tempo verbal, mesmo começo (se as erradas começam com um verbo no gerúndio, como "Atravessando…", as formas da certa também; se as erradas não têm artigo nem símbolo entre parênteses, as formas também não têm). Quem não sabe a resposta não pode achá-la pelo jeito da frase. Se não houver outra forma com a mesma construção (o nome de uma peça, de um planeta), deixe "outrasFormas" vazio: uma forma só é melhor que uma que destoa. O app mostra 4 de cada vez (uma das 3 formas da certa e 3 erradas sorteadas), então nenhuma errada pode ser obviamente absurda e nenhuma forma da certa pode ser maior nem mais detalhada que as erradas. Varie a posição da correta. Confira cada errada: nenhuma pode também responder à pergunta, nem num caso particular.`
 
 /** Regras de cada tipo de cartão. Usadas pela instrução de cartões e pela de planejamento (plano.ts). `fonte` é o trecho JSON da fonte. */
 export function regrasTipos(fonte: string): string {

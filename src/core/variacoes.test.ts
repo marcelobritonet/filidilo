@@ -11,7 +11,7 @@ const alt: CartaoAssociacao = {
   outrasFrentes: ['Em que unidade se mede o peso?', 'O dinamômetro mostra a leitura em qual unidade?'],
   opcoes: ['N', 'J', 'W', 'Pa', 'dyn', 'kg', 'kgf', 'lbf', 'C', 'A', 'Hz', 'K', 'T'],
   correta: 0,
-  outrasFormas: ['newton', 'o newton'],
+  outrasFormas: ['newton', 'newtons'],
 }
 
 const vf: CartaoVF = {

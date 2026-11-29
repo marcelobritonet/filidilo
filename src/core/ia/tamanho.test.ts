@@ -49,3 +49,29 @@ describe('onde a checagem vale', async () => {
     expect(precisaRenovar({ ...longo, verso: 'Luz.', renovadoEm: 1 } as Cartao)).toBe(false)
   })
 })
+
+describe('forma da certa com a construção das erradas (P144)', async () => {
+  const { destoaDasErradas } = await import('./multipla')
+  const { ERRO_CONSTRUCAO } = await import('./tamanho')
+  const { consertarMultipla } = await import('./multipla')
+  const gerundios = ['Atravessando o rio', 'Descendo a serra', 'Contornando o lago', 'Cruzando a ponte', 'Seguindo a costa']
+  it('acha a certa que destoa: gerúndio, artigo, parênteses', () => {
+    expect(destoaDasErradas('Subir a montanha', gerundios)).toBe(true)
+    expect(destoaDasErradas('Escalando a montanha', gerundios)).toBe(false)
+    expect(destoaDasErradas('O cavalo', ['Bispo', 'Torre', 'Dama'])).toBe(true)
+    expect(destoaDasErradas('Cavalo (C)', ['Bispo', 'Torre', 'Dama'])).toBe(true)
+    expect(destoaDasErradas('N', ['joule (J)', 'watt (W)', 'pascal (Pa)'])).toBe(true)
+    expect(destoaDasErradas('Cavalo', ['Bispo', 'Torre'])).toBe(false)
+  })
+  it('tira a outra forma que destoa e manda a certa que destoa para a correção', () => {
+    const c = { id: 'a', tipo: 'associacao', tema: 't', frente: 'Como chegaram?', opcoes: ['Subir a montanha', ...gerundios], correta: 0 } as Cartao
+    expect(problemasDeTamanho(c)).toEqual([ERRO_CONSTRUCAO])
+    const ok = { ...c, opcoes: ['Escalando a montanha', ...gerundios], outrasFormas: ['Subindo a montanha', 'Ir pela montanha'] } as Cartao
+    expect(problemasDeTamanho(ok)).toEqual([])
+    expect(consertarMultipla(ok).cartao).toMatchObject({ outrasFormas: ['Subindo a montanha'] })
+  })
+  it('questão de prova (até 4 erradas) fica como veio', () => {
+    const prova = { id: 'p', tipo: 'associacao', tema: 't', frente: 'Como?', opcoes: ['Subir', ...gerundios.slice(0, 4)], correta: 0 } as Cartao
+    expect(problemasDeTamanho(prova)).toEqual([])
+  })
+})

@@ -5,7 +5,7 @@ import { extrairJson } from './resposta'
 
 describe('instrução de planejamento (Aprender)', () => {
   it('versão 1', () => {
-    expect(VERSAO_PLANO).toBe(12)
+    expect(VERSAO_PLANO).toBe(13)
   })
 
   it('o exemplo passa no validador do app', () => {

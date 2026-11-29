@@ -4,7 +4,7 @@ import { infoNivel, type Cartao, type Nivel, type Tema } from '../types'
 import { fonteDe, origemTexto, quantidadeArquivo, regraNaoEntregar, regraPagina, regraRespostaCurta, regrasTextoJson, regrasTipos } from './instrucao'
 import { textoProporcaoExata, textoProporcaoPorcentagem } from './proporcao'
 
-export const VERSAO_PLANO = 12
+export const VERSAO_PLANO = 13
 
 export interface PedidoPlano {
   /** O que a pessoa digitou em "Aprender uma coisa nova hoje". Com arquivo, pode ficar vazio. */
@@ -67,7 +67,6 @@ export const EXEMPLO_PLANO: {
       ],
       opcoes: ['Bispo', 'Cavalo', 'Torre', 'Dama', 'Rei', 'Peão'],
       correta: 1,
-      outrasFormas: ['O cavalo', 'Cavalo (C)'],
       explicacao: 'O cavalo salta duas casas numa direção e uma na perpendicular.',
       fonte: { apostila: 'Gerado por IA' },
     },

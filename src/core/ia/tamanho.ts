@@ -1,6 +1,7 @@
 // Respostas curtas (P142): a pessoa precisa saber se acertou. Resposta longa ou com várias partes
 // (uma lista dentro da resposta) volta para a IA dividir em cartões de uma resposta só.
 import type { Cartao } from '../types'
+import { destoaDasErradas } from './multipla'
 
 /** Resposta de pergunta aberta: acima disso, é explicação, não resposta. */
 export const MAX_VERSO = 160
@@ -9,6 +10,7 @@ export const MAX_OPCAO = 120
 
 export const ERRO_LONGA = 'resposta longa ou com várias partes: deixe uma resposta só, de até 15 palavras, e divida o resto em outros cartões'
 export const ERRO_OPCAO_LONGA = 'alternativa longa demais: cada opção com até 12 palavras'
+export const ERRO_CONSTRUCAO = 'a alternativa certa tem outra construção que as erradas (artigo, gerúndio ou parênteses): escreva a certa e as erradas do mesmo jeito'
 
 const semFormatacao = (s: string) => s.replace(/\$[^$]*\$/g, 'x').replace(/[*_]/g, '').trim()
 
@@ -30,6 +32,10 @@ export function problemasDeTamanho(c: Cartao): string[] {
   if (c.tipo === 'associacao' && Array.isArray(c.opcoes)) {
     const formas = [...c.opcoes, ...(c.outrasFormas ?? [])]
     if (formas.some((o) => typeof o === 'string' && semFormatacao(o).length > MAX_OPCAO)) return [ERRO_OPCAO_LONGA]
+    // A certa destoando das erradas (P144). Só com 5 erradas ou mais: questão de prova (até 5 opções) fica como veio.
+    const erradas = c.opcoes.filter((_, i) => i !== c.correta).filter((o): o is string => typeof o === 'string')
+    const certa = c.opcoes[c.correta]
+    if (erradas.length >= 5 && typeof certa === 'string' && destoaDasErradas(certa, erradas)) return [ERRO_CONSTRUCAO]
   }
   return []
 }

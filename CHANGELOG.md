@@ -2,6 +2,11 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.42.1] — 2026-11-29
+
+- **A resposta certa não se entrega pelo jeito da frase.** Nas alternativas criadas pela IA, as formas da resposta certa passam a ter a mesma construção das erradas: se as erradas começam com verbo, a certa também; se nenhuma errada tem artigo ou parênteses, a certa também não tem. Antes dava para chutar a certa por ser a única diferente ("O cavalo" entre "Bispo", "Torre", "Dama").
+- Se a IA mandar uma forma da certa diferente das erradas, o app tira essa forma do cartão. Se for a própria resposta certa, o app pede à IA para reescrever, no pedido de correção.
+
 ## [3.42.0] — 2026-11-28
 
 - **Conferir cartões sem rolar tanto.** Depois de criar com IA, cada cartão aparece fechado, só com o tipo e a pergunta, sem a resposta. Toque para abrir e ver tudo (os outros enunciados, as alternativas, os pares); toque de novo para fechar. Dá para desmarcar sem abrir, e "Abrir todos" abre a lista inteira de uma vez.

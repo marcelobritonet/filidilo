@@ -60,17 +60,34 @@ function alternativaDoVerso(verso: string, opcoes: string[]): { correta: number;
   return undefined
 }
 
+// Construção da frase (P144): quem não sabe a resposta acha a certa pelo jeito dela ("Subir a…" entre erradas no gerúndio).
+const TRACOS: Array<(s: string) => boolean> = [
+  (s) => /^(o|a|os|as|um|uma)\s/i.test(s.trim()),
+  (s) => /^[a-zà-ú]{2,}(ando|endo|indo|ondo)\b/i.test(s.trim()),
+  (s) => /\(.+\)/.test(s),
+]
+
+/** O traço que todas as erradas têm (ou nenhuma tem) e o texto não segue. Precisa de 3 erradas ou mais. */
+export function destoaDasErradas(texto: string, erradas: string[]): boolean {
+  if (erradas.length < 3) return false
+  return TRACOS.some((t) => {
+    const n = erradas.filter(t).length
+    return (n === erradas.length && !t(texto)) || (n === 0 && t(texto))
+  })
+}
+
 /**
- * Tira a outra forma da certa que for mais longa que todas as erradas: entre opções curtas ela entregaria a
+ * Tira a outra forma da certa que destoa das erradas na construção (P144) ou que for mais longa que todas as erradas: entre opções curtas ela entregaria a
  * resposta (o ChatGPT fez isso numa questão de prova no teste da P90; o Gemini, com "Júpiter, o gigante gasoso", na P138).
  */
 function semFormaQueEntrega(c: CartaoAssociacao): CartaoAssociacao {
   if (!Array.isArray(c.opcoes) || c.opcoes.length < 2 || !Array.isArray(c.outrasFormas)) return c
-  const maior = Math.max(...c.opcoes.filter((_, i) => i !== c.correta).map((o) => String(o).length))
+  const erradas = c.opcoes.filter((_, i) => i !== c.correta).map(String)
+  const maior = Math.max(...erradas.map((o) => o.length))
   // Forma que só muda na pontuação ou nas maiúsculas ("Júpiter." para "Júpiter") também entrega: a única com ponto.
   const vistas = new Set([normal(String(c.opcoes[c.correta] ?? ''))])
   const formas = c.outrasFormas.filter((f) => {
-    if (typeof f !== 'string' || f.length > maior || vistas.has(normal(f))) return false
+    if (typeof f !== 'string' || f.length > maior || vistas.has(normal(f)) || destoaDasErradas(f, erradas)) return false
     vistas.add(normal(f))
     return true
   })
