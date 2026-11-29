@@ -2,6 +2,10 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.42.2] — 2026-11-29
+
+- **Ligar colunas sem dúvida de qual é o par.** A IA passa a criar cada item com um traço que só o seu par tem. Antes vinham descrições que serviam para dois itens, como "Gira em torno de uma estrela", que vale para qualquer planeta. Itens da mesma viagem ou do mesmo acontecimento também não entram mais juntos, e os tipos não se misturam no mesmo cartão.
+
 ## [3.42.1] — 2026-11-29
 
 - **A resposta certa não se entrega pelo jeito da frase.** Nas alternativas criadas pela IA, as formas da resposta certa passam a ter a mesma construção das erradas: se as erradas começam com verbo, a certa também; se nenhuma errada tem artigo ou parênteses, a certa também não tem. Antes dava para chutar a certa por ser a única diferente ("O cavalo" entre "Bispo", "Torre", "Dama").

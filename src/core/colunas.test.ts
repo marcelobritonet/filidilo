@@ -40,3 +40,15 @@ describe('ligar colunas', () => {
     expect(validar(baralho([{ ...c, pares: [...c.pares.slice(0, 5), { esquerda: 'Bolívia', direita: '' }] }])).join()).toMatch(/"esquerda" e "direita"/)
   })
 })
+
+describe('colunas sem pares ambíguos (P145)', async () => {
+  const { montarInstrucao, montarMaisDoMaterial } = await import('./ia/instrucao')
+  const { montarPlano } = await import('./ia/plano')
+  it('a regra pede o traço exclusivo, itens que não se sobrepõem e o teste de cada par', () => {
+    for (const t of [montarInstrucao({ origem: 'tema', assunto: 'x', quantidade: 15, mistura: 'misto' }), montarPlano({ pedido: 'x' }), montarMaisDoMaterial({ baralho: { temas: [], cartoes: [] }, mistura: 'misto' })]) {
+      expect(t).toContain('"Gira em torno de uma estrela" serve para todo planeta')
+      expect(t).toContain('Os itens da esquerda não se sobrepõem')
+      expect(t).toContain('leia cada item da direita com cada item da esquerda')
+    }
+  })
+})
