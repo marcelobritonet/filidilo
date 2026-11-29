@@ -2,6 +2,10 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.47.0] — 2026-11-29
+
+- **Link vencido com um caminho.** Quem abre um link que já expirou, sem nenhum baralho ainda, recebe o convite para criar os próprios cartões: o botão "Digitar um assunto" leva direto ao campo. Os links enviados de versões antigas do app passam a valer 30 dias, e não mais 2 horas.
+
 ## [3.46.0] — 2026-11-29
 
 - **Do link ao primeiro cartão com um toque.** Ao abrir um baralho recebido, o botão principal agora é "Começar a estudar": guarda o baralho e já abre uma rodada curta de 5 acertos. Quem quer só guardar para depois usa "Só adicionar".
