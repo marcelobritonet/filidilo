@@ -58,7 +58,7 @@ export async function criarLink(texto: string, f: typeof fetch = fetch, validade
   if (!URL_LINKS) throw new Error('O envio por link não está disponível.')
   let r: Response
   try {
-    r = await f(`${URL_LINKS}/l${validade === '2h' ? '' : `?validade=${validade}`}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: texto })
+    r = await f(`${URL_LINKS}/l?validade=${validade}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: texto })
   } catch {
     throw new Error('Sem internet para gerar o link.')
   }

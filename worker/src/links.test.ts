@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_BYTES, VALIDADE_S, VALIDADES, novoCodigo, worker, type Env, type Metadados } from './links'
+import { MAX_BYTES, VALIDADES, novoCodigo, worker, type Env, type Metadados } from './links'
 
 export function ambiente(limiteOk = true) {
   const guardado = new Map<string, { valor: string; ttl: number; metadata?: Metadados }>()
@@ -32,7 +32,8 @@ describe('worker de links', () => {
     const { codigo, expiraEm } = (await r.json()) as { codigo: string; expiraEm: string }
     expect(codigo).toMatch(/^[0-9A-Za-z]{10}$/)
     expect(new Date(expiraEm).getTime()).toBeGreaterThan(Date.now())
-    expect(guardado.get(codigo)?.ttl).toBe(VALIDADE_S)
+    // Sem validade (apps antigos): 30 dias, não mais 2 horas (U2 da P42).
+    expect(guardado.get(codigo)?.ttl).toBe(VALIDADES['30d'])
     const lido = await worker.fetch(get(codigo), env)
     expect(lido.status).toBe(200)
     expect(await lido.text()).toBe(baralho)

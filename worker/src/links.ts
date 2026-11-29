@@ -1,6 +1,7 @@
 // Worker do Cloudflare que guarda o conteúdo de um baralho ou de cartões enviados por link.
 // POST   /l?validade=30d  corpo = o mesmo JSON do arquivo (src/core/compartilhar.ts) → { codigo, chave, expiraEm }
-//                         validades aceitas: 2h (padrão, dos apps antigos), 7d e 30d (apps desde a v3.30.0)
+//                         validades aceitas: 2h, 7d e 30d. Sem validade (apps de antes da v3.30.0), 30d: os links
+//                         de 2 h chegavam vencidos a quem abria no dia seguinte (U2 da P42)
 // PUT    /l/<codigo>?validade=30d  com o cabeçalho x-chave: troca o conteúdo e renova o prazo; corpo vazio só renova
 // DELETE /l/<codigo>      com o cabeçalho x-chave: apaga o link
 // GET    /l/<codigo>      → o JSON, ou 404 quando expirou ou nunca existiu
@@ -116,7 +117,7 @@ export const worker = {
 
     if (req.method === 'POST' && pathname === '/l') {
       if (!(await dentroDoLimite(req, env))) return json({ erro: 'muitos_envios' }, 429, h)
-      const validade = VALIDADES[searchParams.get('validade') ?? '2h']
+      const validade = VALIDADES[searchParams.get('validade') ?? '30d']
       if (!validade) return json({ erro: 'validade' }, 400, h)
       const texto = await lerCorpo(req, h)
       if (texto instanceof Response) return texto

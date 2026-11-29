@@ -1,5 +1,5 @@
 import { evento } from '../core/telemetria'
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import { lerRecebido, planejar, type CartoesRecebidos, type PlanoImportacao } from '../core/compartilhar'
 import { DesafioRecebido } from './Desafio'
 import { ativos as cartoesAtivos } from '../core/cartoes'
@@ -31,21 +31,33 @@ const TONS = ['var(--marca-turquesa)', 'var(--marca-cobalto)', 'var(--marca-bron
 
 /** Faixa do texto digitado, só para o evento: curto, médio ou longo. */
 /** Título e texto do aviso quando o link (ou o arquivo compartilhado) não abre. */
-function textoDoAviso(via: 'arquivo' | 'link', motivo: MotivoLink | undefined, mensagem: string): { titulo: string; texto: string } {
+function textoDoAviso(via: 'arquivo' | 'link', motivo: MotivoLink | undefined, mensagem: string, semBaralhos = false): Aviso {
   if (via === 'arquivo') return { titulo: 'Não consegui abrir o arquivo', texto: mensagem }
+  // Link vencido num aparelho sem baralho (U2 da P42): sem um caminho, a pessoa fecha o aviso e vai embora.
+  if (motivo === 'expirou' && semBaralhos)
+    return { titulo: 'Este link expirou', texto: 'Peça a quem enviou um link novo. Enquanto isso, você já pode criar os seus cartões: é só digitar o assunto.', botao: 'Digitar um assunto', escrever: true }
   if (motivo === 'expirou') return { titulo: 'Este link expirou', texto: 'Peça a quem enviou um link novo.' }
   if (motivo === 'internet') return { titulo: 'Sem internet', texto: 'Conecte-se e abra o link de novo.' }
   return { titulo: 'Não consegui abrir o link', texto: mensagem }
 }
 
-function AvisoRecebido({ titulo, texto, fechar }: { titulo: string; texto: string; fechar: () => void }) {
+interface Aviso {
+  titulo: string
+  texto: string
+  /** Texto do botão (padrão "Entendi"). */
+  botao?: string
+  /** Ao fechar, leva ao campo de assunto. */
+  escrever?: boolean
+}
+
+function AvisoRecebido({ titulo, texto, botao, fechar }: Aviso & { fechar: () => void }) {
   return (
     <div class="modal-fundo" onClick={(e) => e.target === e.currentTarget && fechar()}>
       <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="titulo-aviso-recebido" aria-describedby="texto-aviso-recebido">
         <h2 id="titulo-aviso-recebido">{titulo}</h2>
         <p id="texto-aviso-recebido">{texto}</p>
         <button class="btn principal" autoFocus onClick={fechar}>
-          Entendi
+          {botao ?? 'Entendi'}
         </button>
       </div>
     </div>
@@ -64,7 +76,8 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
   const [textoRecebido, setTextoRecebido] = useState('')
   const [pendente, setPendente] = useState<RecebidoPendente | null>(lerPendente)
   const [cartoesRecebidos, setCartoesRecebidos] = useState<CartoesRecebidos | null>(null)
-  const [aviso, setAviso] = useState<{ titulo: string; texto: string } | null>(null)
+  const campoPedido = useRef<HTMLInputElement>(null)
+  const [aviso, setAviso] = useState<Aviso | null>(null)
   // Desafio recebido: responde o cartão primeiro; "Salvar" segue para a importação de sempre.
   const [desafio, setDesafio] = useState<{ cartao: Cartao; baralho: Baralho; origem: string; salvar: () => void; rotulo: string } | null>(null)
   const [abrindoLink, setAbrindoLink] = useState(abriuPorLink)
@@ -86,7 +99,7 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
       const avisarLink = (ok: boolean, extra: { tipo?: string; motivo?: string } = {}) => r.via === 'link' && evento('link_aberto', { ok, ...extra })
       if ('erro' in r) {
         avisarLink(false, { motivo: r.motivo })
-        return setAviso(textoDoAviso(r.via, r.motivo, r.erro))
+        return setAviso(textoDoAviso(r.via, r.motivo, r.erro, !baralhos.length))
       }
       try {
         setAviso(null)
@@ -282,7 +295,7 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
       <section class="bloco aprender" aria-labelledby="secao-aprender">
         <label class="campo">
           <span class="so-leitor">Aprender uma coisa nova hoje</span>
-          <input class="texto" value={pedido} placeholder="Ex.: espanhol para viajar, revisão de Cálculo 1, história da arte" onInput={(e) => setPedido((e.target as HTMLInputElement).value)} />
+          <input class="texto" ref={campoPedido} value={pedido} placeholder="Ex.: espanhol para viajar, revisão de Cálculo 1, história da arte" onInput={(e) => setPedido((e.target as HTMLInputElement).value)} />
         </label>
         <button class="btn principal" disabled={pedido.trim().length < 3} onClick={() => aprender('campo')}>
           Começar
@@ -393,7 +406,18 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
         </button>
       </nav>
       <p class="versao">{sync.estado ? 'Funciona sem internet · sincronizado com seus outros aparelhos' : 'Funciona sem internet · seus cartões ficam neste aparelho'}</p>
-      {aviso && <AvisoRecebido titulo={aviso.titulo} texto={aviso.texto} fechar={() => setAviso(null)} />}
+      {aviso && (
+        <AvisoRecebido
+          {...aviso}
+          fechar={() => {
+            if (aviso.escrever) {
+              evento('aviso_link_escrever')
+              campoPedido.current?.focus()
+            }
+            setAviso(null)
+          }}
+        />
+      )}
       {plano && <Importar plano={plano} nav={nav} fechar={fecharImportar} adiar={textoRecebido ? adiarImportar : undefined} />}
       {compartilhar && (
         <CompartilharImagem

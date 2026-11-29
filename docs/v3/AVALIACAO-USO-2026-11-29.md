@@ -45,7 +45,7 @@ O computador traz gente (13 aparelhos), mas quase não se estuda nele: 22 respos
 | # | O que conferir | Resultado | Situação |
 |---|---|---|---|
 | U1 | Baralho recebido perdido (folha nova da v3.35.0, de 27/11) | Desde 27/11 às 18h: **14 aparelhos abriram um link válido, 9 salvaram, 1 só adiou ("Agora não") e 4 saíram sem salvar**. Antes eram 11 de 26 sem salvar (42%), agora 4 de 14 (29%). 2 aparelhos voltaram pelo lembrete (`recebido_retomado`) | Melhorou. Base pequena |
-| U2 | Link vencido na chegada | **Nenhum link vencido desde 26/11.** Os 14 vencidos eram de 25 e 26/11, abertos nas versões 3.29 a 3.33 | Resolvido: não precisa mexer no worker |
+| U2 | Link vencido na chegada | **Nenhum link vencido desde 26/11.** Os 14 vencidos eram de 25 e 26/11, abertos nas versões 3.29 a 3.33. **Depois (P152, decisão do Marcelo):** o worker passou a dar 30 dias também a quem não pede validade, e o aviso de link vencido num aparelho sem baralho leva ao campo de assunto | Resolvido: não precisa mexer no worker |
 | U6 | Modo de estudo (`sessao_fim`) | Acertos: 31 sessões, mediana de 110 s e 11 respostas, 21 bateram a meta. Livre: 1 sessão | Quase todo mundo estuda por acertos |
 | U7 | Instalação | 0 aparelhos instalados fora os do Marcelo | O convite para instalar não funciona |
 
