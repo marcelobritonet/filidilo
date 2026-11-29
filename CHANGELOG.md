@@ -2,6 +2,12 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.44.0] — 2026-11-29
+
+- **Um motivo para voltar amanhã.** No fim da sessão, o app diz quantos cartões voltam para revisar amanhã, que é a hora certa de rever, antes de esquecer.
+- **Lembrete todo dia na sua agenda.** "Me lembrar todo dia", no fim da sessão, cria um aviso diário no Google Agenda ou na agenda do iPhone, no horário que você escolher (8h, 9h, 13h ou 20h). O aviso abre o Filidilo, e você pode apagá-lo quando quiser, na própria agenda.
+- **Estudar começa pelo que está para revisar.** Na tela inicial, o Estudar do cartão "Falta uma sessão hoje" leva ao baralho com mais cartões para revisar hoje.
+
 ## [3.43.0] — 2026-11-29
 
 - **O app começa vazio, sem baralho de exemplo.** Quem abre pela primeira vez vê só a pergunta "O que você quer aprender hoje?", com o campo para digitar o assunto. O rodapé mostra apenas Preferências até existir o primeiro baralho.

@@ -1,0 +1,9 @@
+/* P148: motivo para voltar (para revisar hoje, amanhã voltam, lembrete na agenda). */
+.volta-amanha { display: grid; gap: 10px; justify-items: center; text-align: center; padding-inline: 12px; }
+.volta-amanha p { margin: 0; }
+.modal.lembrete { display: grid; gap: 10px; text-align: left; }
+.modal.lembrete p { margin: 0; }
+.modal.lembrete .chips { margin: 0; }
+.modal.lembrete .link { justify-self: center; }
+.lembrete-ok { margin: 0; }
+.modal.lembrete .rotulo { margin: 4px 0 0; }

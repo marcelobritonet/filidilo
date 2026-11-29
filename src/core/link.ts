@@ -25,7 +25,7 @@ export const ENDERECO_VISIVEL: string = (URL_PUBLICA || 'https://filidilo.britin
  * Endereço do app para convites e imagens: a raiz da página pública, que leva ao app com os parâmetros.
  * A marca `?de=` diz às estatísticas por onde a pessoa chegou; o app a tira do endereço.
  */
-export function urlPublicaDoApp(de: 'convite' | 'imagem', origem = location.origin, base = import.meta.env.BASE_URL, publica = URL_PUBLICA): string {
+export function urlPublicaDoApp(de: 'convite' | 'imagem' | 'lembrete', origem = location.origin, base = import.meta.env.BASE_URL, publica = URL_PUBLICA): string {
   return publica ? `${publica}/?de=${de}` : `${origem}${base}?de=${de}`
 }
 

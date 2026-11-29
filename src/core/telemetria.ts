@@ -205,11 +205,11 @@ export function registrarErro(onde: string, e: unknown): void {
   evento('erro', { onde, tipo: String(tipo).replace(/[^\w.-]/g, '').slice(0, 40) || 'desconhecido' })
 }
 
-export type OrigemAbertura = 'link' | 'arquivo' | 'convite' | 'imagem' | 'direto'
+export type OrigemAbertura = 'link' | 'arquivo' | 'convite' | 'imagem' | 'lembrete' | 'direto'
 
 /**
  * Por onde o app abriu, lido do endereço antes de o app limpá-lo: link de baralho ou desafio (`?b=`),
- * arquivo compartilhado (`?receber=`), convite ou imagem compartilhada (`?de=`, que sai do endereço aqui).
+ * arquivo compartilhado (`?receber=`), convite, imagem compartilhada ou lembrete da agenda (`?de=`, que sai do endereço aqui).
  */
 export function lerOrigemDaUrl(): OrigemAbertura {
   const url = new URL(window.location.href)
@@ -220,7 +220,7 @@ export function lerOrigemDaUrl(): OrigemAbertura {
   }
   if (url.searchParams.has('b')) return 'link'
   if (url.searchParams.has('receber')) return 'arquivo'
-  return de === 'convite' || de === 'imagem' ? de : 'direto'
+  return de === 'convite' || de === 'imagem' || de === 'lembrete' ? de : 'direto'
 }
 
 /** Abre a telemetria: evento de abertura (com aparelho e origem), primeira abertura, erros e envios ao voltar a internet e ao sair do app. */

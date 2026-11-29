@@ -22,6 +22,7 @@ import { CompartilharImagem, urlApp, type OpcaoImagem } from './CompartilharImag
 import { ordenar } from '../core/baralhos'
 import { OrdenarBaralhos } from './OrdenarBaralhos'
 import { BotaoSync, useSync } from './Sincronizar'
+import { paraRevisar } from '../core/lembrete'
 
 const SEM_INTERNET = 'Precisa de internet para falar com a IA.'
 
@@ -168,6 +169,8 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
     },
     agora,
   )
+  // Cartões para revisar hoje (P148): o Estudar do cartão da ofensiva leva ao baralho que mais tem (a frase do dia já diz quantos).
+  const revisarHoje = estados ? paraRevisar(ativos, estados, agora.getTime()) : null
   // A semana para compartilhar abre pelo selo de ofensiva do topo (a tela inicial fica limpa).
   const abrirProgresso = (onde: 'rodape' | 'semana') => {
     evento('progresso_aberto', { onde })
@@ -265,8 +268,8 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
           painel={ofensiva.painel}
           agora={ofensiva.agora}
           estudar={() => {
-            const id = ativos.some((b) => b.id === ofensiva.ultimoBaralho) ? ofensiva.ultimoBaralho! : ativos[0].id
-            evento('ofensiva_estudar', { sequencia: ofensiva.painel?.sequencia ?? 0 })
+            const id = revisarHoje?.total ? revisarHoje.porBaralho[0].id : ativos.some((b) => b.id === ofensiva.ultimoBaralho) ? ofensiva.ultimoBaralho! : ativos[0].id
+            evento('ofensiva_estudar', { sequencia: ofensiva.painel?.sequencia ?? 0, revisar: revisarHoje?.total ?? 0 })
             nav.ir({ nome: 'baralho', id })
           }}
         />

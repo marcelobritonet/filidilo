@@ -28,6 +28,8 @@ import { EnviarModal } from './EnviarModal'
 import { Folha } from './Folha'
 import { Icone, IconeFavorito } from './Icone'
 import { DesenhoOfensiva } from './Marca'
+import { OfertaLembrete } from './Lembrete'
+import { voltamAmanha } from '../core/lembrete'
 import { Tex } from './Tex'
 import type { Aviso } from './App'
 
@@ -509,6 +511,15 @@ function Fim(props: {
       })
       .catch(() => setConquista({ sequencia: 0 }))
   }, [])
+  // Quantos cartões deste baralho estarão prontos para revisar até amanhã: o motivo para voltar.
+  const [amanha, setAmanha] = useState(0)
+  useEffect(() => {
+    if (vazio || !total) return
+    db.estados
+      .toArray()
+      .then((l) => setAmanha(voltamAmanha(baralho, new Map(l.map((e) => [e.id, e])))))
+      .catch(() => undefined)
+  }, [])
   const motivo = conquista?.marco ? 'marco' : bateuMeta ? 'meta' : total >= 10 && pct >= 80 ? 'acerto' : ''
   useEffect(() => {
     if (!motivo) return
@@ -573,7 +584,14 @@ function Fim(props: {
           <span class="com-icone"><Icone nome="enviar" /> Compartilhar {marco ? 'conquista' : 'resultado'}</span>
         </button>
       )}
-      <p class="dica">Os cartões errados voltam primeiro na próxima rodada.</p>
+      <section class="volta-amanha" aria-label="Amanhã">
+        <p>
+          {amanha > 0
+            ? <>Amanhã, <strong>{amanha} {amanha === 1 ? 'cartão volta' : 'cartões voltam'}</strong> para revisar. É a hora certa de rever, antes de esquecer.</>
+            : 'Os cartões errados voltam primeiro na próxima rodada.'}
+        </p>
+        <OfertaLembrete onde="fim_sessao" />
+      </section>
       <section class="incentivo-ia">
         <Icone nome="entender" />
         <div>
