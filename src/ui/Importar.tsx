@@ -9,6 +9,9 @@ import { perguntaDoCartao } from '../core/artes'
 /** Quantos cartões aparecem de amostra no baralho recebido. */
 const AMOSTRA = 3
 
+/** Rodada curta que abre ao tocar em "Começar a estudar" num baralho recebido (P147): do link ao primeiro cartão com um toque. */
+const RODADA_RECEBIDO = 5
+
 /** Resumo do baralho recebido e as opções de importar.
  *  Não fecha com toque fora: só por "Agora não", que deixa um lembrete na tela inicial (`adiar`). */
 export function Importar({ plano, nav, fechar, adiar }: { plano: PlanoImportacao; nav: Navegacao; fechar: () => void; adiar?: () => void }) {
@@ -21,14 +24,18 @@ export function Importar({ plano, nav, fechar, adiar }: { plano: PlanoImportacao
   const igual = !!atual && !mudancas && !plano.preservados.length && !plano.temasNovos.length
   const n = (q: number, um: string, varios: string) => `${q} ${q === 1 ? um : varios}`
 
-  const concluir = async (fazer: () => Promise<{ id: string; titulo: string }>, msg: string) => {
+  /** `estudar` (P147): depois de salvar, já abre uma rodada curta, em vez de parar na tela do baralho. */
+  const concluir = async (fazer: () => Promise<{ id: string; titulo: string }>, msg: string, estudar = false) => {
     setOcupado(true)
-    evento('recebido_baralho', { acao: msg.includes('Importado como') ? 'copia' : plano.atual ? 'atualizar' : 'novo', novos: plano.novos.length, atualizados: plano.atualizados.length, progresso: comProgresso })
+    evento('recebido_baralho', { acao: msg.includes('Importado como') ? 'copia' : plano.atual ? 'atualizar' : 'novo', novos: plano.novos.length, atualizados: plano.atualizados.length, progresso: comProgresso, estudar })
     const b = await fazer()
     nav.mudou()
     nav.avisar({ texto: msg.replace('{t}', b.titulo) + (comProgresso ? ' Com o progresso.' : '') })
     fechar()
     nav.ir({ nome: 'baralho', id: b.id })
+    if (!estudar) return
+    evento('sessao_iniciada', { por: 'acertos', meta: RODADA_RECEBIDO, temas: 0, temas_total: recebido.temas.length, cartoes: recebido.cartoes.length, so_novos: false, so_favoritos: false, favoritos: 0, nunca_vistos: recebido.cartoes.length, origem_baralho: 'recebido', de: 'recebido' })
+    nav.ir({ nome: 'sessao', id: b.id, modo: 'prova', opcoes: {}, limite: { tipo: 'acertos', n: Math.min(RODADA_RECEBIDO, recebido.cartoes.length) } })
   }
 
   return (
@@ -80,8 +87,12 @@ export function Importar({ plano, nav, fechar, adiar }: { plano: PlanoImportacao
               ))}
             </ul>
             {recebido.cartoes.length > AMOSTRA && <p class="dica amostra-mais">e mais {n(recebido.cartoes.length - AMOSTRA, 'cartão', 'cartões')}</p>}
-            <button class="btn principal" disabled={ocupado} onClick={() => concluir(() => aplicar(plano, { comProgresso }), '“{t}” adicionado.')}>
-              Adicionar baralho
+            <button class="btn principal" disabled={ocupado} onClick={() => concluir(() => aplicar(plano, { comProgresso }), '“{t}” adicionado.', true)}>
+              Começar a estudar
+            </button>
+            <p class="dica comecar-explica">Guarda o baralho e abre uma rodada de {Math.min(RODADA_RECEBIDO, recebido.cartoes.length)} acertos.</p>
+            <button class="btn secundario" disabled={ocupado} onClick={() => concluir(() => aplicar(plano, { comProgresso }), '“{t}” adicionado.')}>
+              Só adicionar
             </button>
           </>
         ) : (
