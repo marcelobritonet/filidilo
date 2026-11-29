@@ -2,43 +2,36 @@ import { db } from './db'
 import { desmarcarBaralho, marcarBaralhoExcluido } from './excluidos'
 import type { Baralho, Cartao } from './types'
 
-/** Baralho que vem com o app, com os ids de cartões que versões anteriores tinham e ele não tem mais. */
-export type Semente = () => { baralho: Baralho; retirados?: string[] }
-
-/**
- * Instala cada baralho de fábrica uma única vez (marca "semeado:<id>" com a versão). Depois disso
- * ele é um baralho comum: a pessoa pode editar ou excluir, e o app não o recria.
- * Quando a versão de fábrica sobe, o baralho instalado perde os cartões retirados, ganha os novos
- * e recebe o conteúdo novo dos que continuam (menos os que a pessoa editou).
- * Os cartões que a pessoa criou, os que ela arquivou e o progresso ficam.
- */
 /** Marcas que são escolha de quem estuda, não conteúdo do cartão. */
 export const marcasPessoais = (c: Cartao): Pick<Cartao, 'arquivadoEm' | 'favoritoEm'> => ({
   ...(c.arquivadoEm && { arquivadoEm: c.arquivadoEm }),
   ...(c.favoritoEm && { favoritoEm: c.favoritoEm }),
 })
 
-export async function semear(sementes: Semente[]): Promise<void> {
-  await db.transaction('rw', db.baralhos, db.meta, async () => {
-    for (const s of sementes) {
-      const { baralho: b, retirados = [] } = s()
-      const marca = `semeado:${b.id}`
-      const semeado = await db.meta.get(marca)
-      if (semeado && Number(semeado.valor) >= b.versao) continue
-      const atual = await db.baralhos.get(b.id)
-      // atualizadoEm 0: o baralho de fábrica recém-instalado perde para qualquer versão dele vinda de
-      // outro aparelho (e para a exclusão feita lá), ao juntar na sincronização ou no backup.
-      if (!semeado && !atual) await db.baralhos.put({ ...b, criadoEm: Date.now(), atualizadoEm: 0 })
-      else if (semeado && atual) {
-        const fora = new Set(retirados)
-        const deFabrica = new Map(b.cartoes.map((c) => [c.id, c]))
-        const mantidos = atual.cartoes.filter((c) => !fora.has(c.id)).map((c) => (deFabrica.has(c.id) && !c.editado ? { ...deFabrica.get(c.id)!, ...marcasPessoais(c) } : c))
-        const tem = new Set(mantidos.map((c) => c.id))
-        const temas = [...atual.temas, ...b.temas.filter((t) => !atual.temas.some((x) => x.id === t.id))]
-        await db.baralhos.put({ ...atual, versao: b.versao, temas, cartoes: [...mantidos, ...b.cartoes.filter((c) => !tem.has(c.id))], atualizadoEm: Date.now() })
-      }
-      await db.meta.put({ chave: marca, valor: String(b.versao) })
-    }
+/** Baralho de exemplo que versões até a v3.42 instalavam na primeira abertura. */
+export const ID_EXEMPLO = 'one-piece'
+const MARCA_RETIRADO = 'exemplo-retirado'
+const CARTAO_DO_EXEMPLO = /^op-[tlm]-\d{2}$/
+
+/**
+ * Uma vez por aparelho: apaga o baralho de exemplo se a pessoa nunca o usou (nada estudado, nada
+ * mudado) e a sincronização está desligada. Apaga só aqui, sem marca de exclusão, para não tirar o
+ * baralho de outro aparelho onde ele foi estudado. Devolve se apagou.
+ */
+export async function retirarExemploNaoUsado(syncLigada: boolean): Promise<boolean> {
+  return db.transaction('rw', [db.baralhos, db.meta, db.estados, db.revisoes, db.sessoes], async () => {
+    if (await db.meta.get(MARCA_RETIRADO)) return false
+    await db.meta.put({ chave: MARCA_RETIRADO, valor: String(Date.now()) })
+    const b = await db.baralhos.get(ID_EXEMPLO)
+    if (!b || syncLigada || !(await db.meta.get(`semeado:${ID_EXEMPLO}`))) return false
+    if (b.titulo !== 'One Piece' || b.arquivadoEm) return false
+    if (b.cartoes.some((c) => !CARTAO_DO_EXEMPLO.test(c.id) || c.editado || c.arquivadoEm || c.favoritoEm)) return false
+    const prefixo = `${ID_EXEMPLO}/`
+    if (await db.estados.where('id').startsWith(prefixo).count()) return false
+    if (await db.revisoes.filter((r) => r.cartao.startsWith(prefixo)).count()) return false
+    if (await db.sessoes.filter((s) => s.baralho === ID_EXEMPLO).count()) return false
+    await db.baralhos.delete(ID_EXEMPLO)
+    return true
   })
 }
 

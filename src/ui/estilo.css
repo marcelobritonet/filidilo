@@ -813,6 +813,9 @@ textarea { line-height: 1.5; resize: vertical; }
 .meus-baralhos .secao-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 24px 0 8px; }
 .meus-baralhos .secao-linha .secao-frase, .meus-baralhos .secao-linha .organizar { margin: 0; }
 .meus-baralhos .secao-frase + .bloco, .meus-baralhos .secao-linha + .lista-baralhos { margin-top: 0; }
+/* Sem nenhum baralho, a pergunta é o centro da tela. */
+.meus-baralhos .secao-frase.pergunta-inicial, [data-estilo='suave'] .meus-baralhos .secao-frase.pergunta-inicial { margin: 32px 0 6px; font: 600 26px/1.25 var(--font-display, var(--font-ui)); }
+.meus-baralhos .instrucao-inicial { margin: 0 0 16px; font-size: 16px; line-height: 1.45; color: var(--text-muted); }
 
 /* ---------- Estilo Suave (padrão; P121) ----------
    Jeito "Now brief": saudação grande, cartões sem borda com degradê das cores da logo, botões em pílula.

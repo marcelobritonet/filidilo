@@ -17,7 +17,7 @@ export function Importar({ plano, nav, fechar, adiar }: { plano: PlanoImportacao
   const { recebido, atual } = plano
   const comProgresso = trazer && plano.estudados > 0
   const mudancas = plano.novos.length + plano.atualizados.length
-  // Já tem o baralho igualzinho (ex.: o de exemplo que vem na primeira abertura): não há o que comparar.
+  // Já tem o baralho igualzinho (ex.: recebeu de novo o mesmo link): não há o que comparar.
   const igual = !!atual && !mudancas && !plano.preservados.length && !plano.temasNovos.length
   const n = (q: number, um: string, varios: string) => `${q} ${q === 1 ? um : varios}`
 

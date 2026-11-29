@@ -1,15 +1,13 @@
 {
   "name": "filidilo",
-  "version": "3.42.3",
+  "version": "3.43.0",
   "description": "Flashcards offline (PWA) para aprender qualquer coisa",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit",
-    "validate-deck": "vitest run src/decks",
-    "exportar-baralho": "node scripts/exportar-baralho.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "type": "module",

@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'preact/hooks'
-import { listar, semear } from '../core/baralhos'
+import { listar, retirarExemploNaoUsado } from '../core/baralhos'
 import { db, type Estado } from '../core/db'
+import { lerEstado } from '../core/sync'
+import { evento } from '../core/telemetria'
 import type { Baralho } from '../core/types'
-import { sementesDeFabrica } from '../decks/carregar'
 
-/** Baralhos que vêm instalados na primeira abertura. */
-const SEMENTES = sementesDeFabrica
-
+/** O app começa sem baralho; o exemplo das versões antigas sai se nunca foi usado. */
 let pronto: Promise<void> | null = null
-export const prepararBanco = () => (pronto ??= semear(SEMENTES))
+export const prepararBanco = () =>
+  (pronto ??= lerEstado()
+    .then((sync) => retirarExemploNaoUsado(!!sync))
+    .then((retirou) => void (retirou && evento('exemplo_retirado')))
+    .catch(() => {}))
 
 export const nomeTema = (b: Baralho, id: string) => b.temas.find((t) => t.id === id)?.nome ?? id
 

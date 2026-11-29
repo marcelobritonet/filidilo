@@ -1,6 +1,5 @@
 // Contexto das estatísticas de uso (P119): de que aparelho, com quanto conteúdo, de onde veio o baralho.
 // Só categorias e faixas: nada que identifique a pessoa ou o conteúdo dos cartões.
-import { baralhosDeFabrica } from '../decks/carregar'
 import { db } from './db'
 import { diaLocal, lerOfensiva, sequencia } from './ofensiva'
 import { evento } from './telemetria'
@@ -41,7 +40,8 @@ export function origemBaralho(b: Baralho, fabrica: ReadonlySet<string> = idsFabr
   const [maior] = (Object.entries(conta) as [keyof typeof conta, number][]).sort((a, z) => z[1] - a[1])
   return maior[0] === 'importado' ? 'recebido' : maior[0]
 }
-const idsFabrica = new Set(baralhosDeFabrica.map((b) => b.id))
+/** O baralho de exemplo que versões antigas instalavam (o app não instala mais nenhum). */
+const idsFabrica = new Set(['one-piece'])
 
 /** Uma vez por abertura: quanto conteúdo a pessoa tem e há quanto tempo estuda. */
 export async function registrarEstado(baralhos: Baralho[], agora = Date.now()): Promise<void> {

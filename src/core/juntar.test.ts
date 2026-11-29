@@ -127,18 +127,4 @@ describe('mesclarTudo entre dois aparelhos', () => {
     expect(r).toEqual({ estados: 0, revisoes: 0, baralhos: 0, removidos: 0 })
     expect(semData(await instantaneo())).toEqual(semData(a))
   })
-
-  it('o baralho de fábrica recém-instalado perde para a versão do outro aparelho', async () => {
-    const { semear } = await import('./baralhos')
-    await semear([() => ({ baralho: baralho('fab', [cartao('1', 'de fábrica')]) })])
-    expect((await db.baralhos.get('fab'))!.atualizadoEm).toBe(0)
-    const novo = await instantaneo()
-    await limpar()
-    await salvar(baralho('fab', [cartao('1', 'de fábrica')]))
-    await excluir('fab')
-    const outro = await instantaneo()
-    await virar(novo)
-    await mesclarTudo(outro)
-    expect(await db.baralhos.get('fab')).toBeUndefined()
-  })
 })

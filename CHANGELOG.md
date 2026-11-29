@@ -2,6 +2,11 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.43.0] — 2026-11-29
+
+- **O app começa vazio, sem baralho de exemplo.** Quem abre pela primeira vez vê só a pergunta "O que você quer aprender hoje?", com o campo para digitar o assunto. O rodapé mostra apenas Preferências até existir o primeiro baralho.
+- **O baralho One Piece sai de quem nunca o usou.** Se você nunca respondeu, editou nem mudou nenhum cartão dele, ele some deste aparelho. Quem já estudou com ele, ou usa a sincronização, continua com o baralho.
+
 ## [3.42.3] — 2026-11-29
 
 - **Colunas só com o que o comando promete.** Um cartão "Ligue cada satélite galileano…" vinha com luas que não são galileanas, porque a IA completava o grupo até ter 6 pares. Agora um grupo pequeno fica só com os itens dele (4 ou 5 pares), e grupo com menos de 4 não vira colunas.

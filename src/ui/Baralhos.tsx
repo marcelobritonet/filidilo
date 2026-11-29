@@ -204,6 +204,8 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
     setSemInternet('')
     nav.ir(texto ? { nome: 'aprender', pedido: texto } : { nome: 'aprender' })
   }
+  /** Sem nenhum baralho: só a pergunta, o campo e Preferências. */
+  const primeiraVez = !baralhos.length
 
   if (desafio)
     return (
@@ -232,7 +234,7 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
           </div>
         </div>
         <h1>{saudacao(agora)}</h1>
-        <p class="saudacao-frase">{frase}</p>
+        {!primeiraVez && <p class="saudacao-frase">{frase}</p>}
       </header>
 
       {abrindoLink && (
@@ -270,9 +272,10 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
         />
       )}
 
-      <p class="secao-frase" id="secao-aprender">
-        Aprenda uma coisa nova hoje.
+      <p class={`secao-frase${primeiraVez ? ' pergunta-inicial' : ''}`} id="secao-aprender">
+        {primeiraVez ? 'O que você quer aprender hoje?' : 'Aprenda uma coisa nova hoje.'}
       </p>
+      {primeiraVez && <p class="instrucao-inicial">Digite um assunto e eu crio os seus cartões.</p>}
       <section class="bloco aprender" aria-labelledby="secao-aprender">
         <label class="campo">
           <span class="so-leitor">Aprender uma coisa nova hoje</span>
@@ -288,7 +291,7 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
         )}
       </section>
 
-      <InstalarCard />
+      {!primeiraVez && <InstalarCard />}
 
       {ativos.length > 0 && (
         <div class="secao-linha">
@@ -330,7 +333,6 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
               </li>
             )
           })}
-          {!baralhos.length && <p class="dica centro">Nenhum baralho ainda. Comece acima ou crie o primeiro abaixo.</p>}
         </ul>
       )}
 
@@ -356,6 +358,7 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
         </section>
       )}
 
+      {!primeiraVez && (
       <section class="acoes">
         <button class="btn secundario" onClick={() => aprender('botao')}>
           Novo baralho
@@ -366,8 +369,11 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
           </p>
         )}
       </section>
+      )}
 
       <nav class="rodape" aria-label="Mais opções">
+        {!primeiraVez && (
+          <>
         <button class="btn terciario" onClick={() => abrirProgresso('rodape')}>
           Progresso
         </button>
@@ -377,6 +383,8 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
         <button class="btn terciario" onClick={() => nav.ir({ nome: 'sincronizar', de: 'rodape' })}>
           Sincronizar
         </button>
+          </>
+        )}
         <button class="btn terciario" onClick={() => nav.ir({ nome: 'aparencia' })}>
           Preferências
         </button>

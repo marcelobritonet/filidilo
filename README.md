@@ -34,7 +34,7 @@ npm run build      # gera dist/ (PWA)
 
 ## Baralhos
 
-Os baralhos ficam no aparelho (IndexedDB, tabela `baralhos`). Baralhos que vêm com o app ficam em `src/decks/<id>/`: `baralho.json` (temas) + `partes/*.json` (cartões, um arquivo por tema). Tipos: `conceito`, `vf`, `associacao`, `calculo`. Formato em `src/core/types.ts`; `npm test` recusa baralho inválido.
+Os baralhos ficam no aparelho (IndexedDB, tabela `baralhos`). O app começa sem nenhum baralho (até a v3.42 vinha um de exemplo, que sai do aparelho se nunca foi usado: `retirarExemploNaoUsado` em `src/core/baralhos.ts`). Tipos: `conceito`, `vf`, `associacao`, `calculo`. Formato em `src/core/types.ts`; `npm test` recusa baralho inválido.
 
 Cartões de cálculo usam expressões avaliadas por um avaliador seguro (`src/core/expr.ts`, sem `eval`). Marcadores `{nome}` e `{nome:casas}` no texto são trocados pelos valores sorteados.
 
@@ -53,8 +53,6 @@ Enviar um baralho ou cartão sobe o mesmo JSON do arquivo para um worker do Clou
 ## Versões
 
 Histórico em [CHANGELOG.md](CHANGELOG.md) e nas [releases](https://github.com/marcelobritonet/filidilo/releases). A versão vem do `package.json` e aparece no rodapé do app. Para lançar: subir a versão no `package.json`, escrever a seção no changelog, fazer o commit, criar a tag `vX.Y.Z` e a release.
-
-Para gerar o arquivo de um baralho do repositório: `npm run exportar-baralho -- <id>` (sai em `dist-baralhos/`).
 
 ## Publicar
 
