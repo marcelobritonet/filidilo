@@ -2,6 +2,18 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.49.0] — 2026-11-29
+
+### Novidades
+
+- **Estudar pelo teclado no computador.** Na sessão de estudo, espaço (ou Enter) mostra a resposta e segue para o próximo cartão, os números escolhem a alternativa ou como foi (1 Acertei, 2 Acertei no chute, 3 Errei) e N é "Não sei". Uma linha discreta embaixo do cartão lembra os atalhos; no celular, nada muda.
+- **Estudar no celular.** No computador, a tela do baralho ganhou "Continuar no celular (QR code)", embaixo de Estudar: abre o QR code do baralho, já com o seu progresso, para continuar no celular apontando a câmera.
+
+### Correções
+
+- **O baralho recebido não se perde mais ao bloquear o celular.** Se a página recarregar com a janela "Baralho recebido" aberta, ela volta, esperando a sua escolha.
+- As perguntas de amostra do baralho recebido não mostram mais meia linha cortada embaixo.
+
 ## [3.48.0] — 2026-11-29
 
 ### Novidades

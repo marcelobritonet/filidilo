@@ -83,7 +83,9 @@ export function Importar({ plano, nav, fechar, adiar }: { plano: PlanoImportacao
           <>
             <ul class="amostra-cartoes" aria-label="Alguns cartões">
               {recebido.cartoes.slice(0, AMOSTRA).map((c) => (
-                <li>{perguntaDoCartao(c).texto}</li>
+                <li>
+                  <span>{perguntaDoCartao(c).texto}</span>
+                </li>
               ))}
             </ul>
             {recebido.cartoes.length > AMOSTRA && <p class="dica amostra-mais">e mais {n(recebido.cartoes.length - AMOSTRA, 'cartão', 'cartões')}</p>}

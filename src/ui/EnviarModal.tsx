@@ -34,16 +34,18 @@ interface Link {
  * (funciona sem internet) ficam embaixo, discretos. Nada de prazo nem do endereço escrito.
  * Para baralho, uma caixa (desmarcada) inclui o progresso, para levar a outro aparelho dela.
  */
-export function EnviarModal({ conteudo: semProgresso, comProgresso, onde, avisar, fechar }: { conteudo: ConteudoEnvio; comProgresso?: ComProgresso; onde: string; avisar?: (texto: string) => void; fechar: () => void }) {
+export function EnviarModal({ conteudo: semProgresso, comProgresso, onde, avisar, fechar, paraCelular }: { conteudo: ConteudoEnvio; comProgresso?: ComProgresso; onde: string; avisar?: (texto: string) => void; fechar: () => void; paraCelular?: boolean }) {
   const [opcaoProgresso, setOpcaoProgresso] = useState<{ conteudo: ConteudoEnvio; estudados: number } | null>(null)
-  const [incluir, setIncluir] = useState(false)
+  // "Estudar no celular" (computador): o QR já aberto e o progresso incluído; espera o progresso para criar um link só.
+  const [incluir, setIncluir] = useState(!!paraCelular)
+  const [progressoLido, setProgressoLido] = useState(!paraCelular || !comProgresso)
   const conteudo = incluir && opcaoProgresso ? opcaoProgresso.conteudo : semProgresso
   const [links, setLinks] = useState<Record<string, Link>>({})
-  const chave = incluir ? 'com' : 'sem'
+  const chave = incluir && opcaoProgresso ? 'com' : 'sem'
   const link = links[chave] ?? null
   const [erro, setErro] = useState(linkLigado() ? '' : 'off')
   const [copiado, setCopiado] = useState(false)
-  const [verQr, setVerQr] = useState(false)
+  const [verQr, setVerQr] = useState(!!paraCelular)
   const qr = useMemo(() => (link && verQr ? svgDoQr(link.url) : ''), [link, verQr])
   const podeCompartilhar = typeof navigator.share === 'function'
 
@@ -52,6 +54,7 @@ export function EnviarModal({ conteudo: semProgresso, comProgresso, onde, avisar
     comProgresso?.()
       .then((r) => vivo && setOpcaoProgresso(r))
       .catch(() => undefined)
+      .finally(() => vivo && setProgressoLido(true))
     return () => {
       vivo = false
     }
@@ -59,7 +62,7 @@ export function EnviarModal({ conteudo: semProgresso, comProgresso, onde, avisar
 
   useEffect(() => {
     setCopiado(false)
-    if (!linkLigado() || links[chave]) return
+    if (!progressoLido || !linkLigado() || links[chave]) return
     if (!navigator.onLine) return setErro('Sem internet: dá para enviar como arquivo.')
     setErro('')
     let vivo = true
@@ -67,18 +70,18 @@ export function EnviarModal({ conteudo: semProgresso, comProgresso, onde, avisar
       .then((l) => {
         if (!vivo) return
         setLinks((m) => ({ ...m, [chave]: { url: l.url, como: l.como } }))
-        evento('enviar', { o_que: conteudo.o_que, cartoes: conteudo.cartoes, onde, como: 'link', progresso: incluir, link: l.como })
+        evento('enviar', { o_que: conteudo.o_que, cartoes: conteudo.cartoes, onde, como: 'link', progresso: chave === 'com', link: l.como })
       })
       .catch((e) => {
         if (!vivo) return
         registrarErro('enviar_link', e)
         const msg = (e as Error).message
-        setErro(incluir && msg.includes('grande demais') ? 'Com o progresso, o baralho fica grande demais para link. Envie como arquivo ou desmarque o progresso.' : msg)
+        setErro(chave === 'com' && msg.includes('grande demais') ? 'Com o progresso, o baralho fica grande demais para link. Envie como arquivo ou desmarque o progresso.' : msg)
       })
     return () => {
       vivo = false
     }
-  }, [chave])
+  }, [chave, progressoLido])
 
   const copiar = async () => {
     if (!link) return
@@ -105,7 +108,7 @@ export function EnviarModal({ conteudo: semProgresso, comProgresso, onde, avisar
   }
 
   const comoArquivo = async () => {
-    evento('enviar', { o_que: conteudo.o_que, cartoes: conteudo.cartoes, onde, como: 'arquivo', progresso: incluir })
+    evento('enviar', { o_que: conteudo.o_que, cartoes: conteudo.cartoes, onde, como: 'arquivo', progresso: chave === 'com' })
     const r = await enviarArquivo(conteudo.nome, conteudo.texto, conteudo.mensagem)
     if (r === 'baixado') avisar?.('Arquivo salvo em Downloads.')
     if (r !== 'cancelado') fechar()
@@ -117,7 +120,7 @@ export function EnviarModal({ conteudo: semProgresso, comProgresso, onde, avisar
     <div class="modal-fundo" onClick={(e) => e.target === e.currentTarget && fechar()}>
       <div class="modal enviar" role="dialog" aria-modal="true" aria-labelledby="titulo-enviar">
         <div class="enviar-topo">
-          <h2 id="titulo-enviar">Enviar {conteudo.o_que === 'baralho' ? 'baralho' : 'cartão'}</h2>
+          <h2 id="titulo-enviar">{paraCelular ? 'Estudar no celular' : `Enviar ${conteudo.o_que === 'baralho' ? 'baralho' : 'cartão'}`}</h2>
           <button class="fechar-x" aria-label="Fechar" onClick={fechar}>
             ×
           </button>
@@ -154,7 +157,7 @@ export function EnviarModal({ conteudo: semProgresso, comProgresso, onde, avisar
             {verQr && link && (
               <div class="enviar-qr">
                 <div class="qr" role="img" aria-label="QR code do link" dangerouslySetInnerHTML={{ __html: qr }} />
-                <p class="dica">Aponte a câmera do outro celular.</p>
+                <p class="dica">{!paraCelular ? 'Aponte a câmera do outro celular.' : chave === 'com' ? 'Aponte a câmera do celular: o baralho abre lá, com o seu progresso.' : 'Aponte a câmera do celular: o baralho abre lá.'}</p>
               </div>
             )}
           </>

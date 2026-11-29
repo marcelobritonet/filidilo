@@ -42,3 +42,31 @@ export function esquecerPendente(ls: Storage = localStorage): void {
     // nada
   }
 }
+
+// Folha do baralho recebido aberta, ainda sem decisão. Se a página recarregar nesse meio-tempo
+// (celular bloqueado e desbloqueado, aba descartada pelo Android), a folha volta. Só nesta aba.
+const ABERTO = 'tatino-recebido-aberto'
+
+export function guardarAberto(texto: string, ss: Storage = sessionStorage): void {
+  try {
+    ss.setItem(ABERTO, texto)
+  } catch {
+    // Sem espaço: só não volta depois de recarregar.
+  }
+}
+
+export function lerAberto(ss: Storage = sessionStorage): string | null {
+  try {
+    return ss.getItem(ABERTO)
+  } catch {
+    return null
+  }
+}
+
+export function esquecerAberto(ss: Storage = sessionStorage): void {
+  try {
+    ss.removeItem(ABERTO)
+  } catch {
+    // nada
+  }
+}

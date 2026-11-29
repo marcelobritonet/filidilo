@@ -10,6 +10,8 @@ import { origemBaralho } from '../core/metricas'
 import { evento } from '../core/telemetria'
 import { conteudoBaralho, conteudoBaralhoComProgresso } from './enviar'
 import { EnviarModal } from './EnviarModal'
+import './atalhos.css'
+import { ehComputador } from './atalhos'
 import { useEstados } from './estado'
 import { Icone, IconeFavorito } from './Icone'
 import { Marca } from './Marca'
@@ -105,8 +107,9 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
   const podeComecar = soFavoritos || escolha.temas.length > 0
   const soNovos = escolha.soNovos && novosMarcados > 0
 
-  const [enviando, setEnviando] = useState(false)
-  const enviar = () => setEnviando(true)
+  const [enviando, setEnviando] = useState<false | 'enviar' | 'celular'>(false)
+  const enviar = () => setEnviando('enviar')
+  const computador = ehComputador()
 
   const comecar = () => {
     try {
@@ -220,6 +223,18 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
             Estudar
             {paraHoje > 0 && <small>{paraHoje} para revisar hoje</small>}
           </button>
+
+          {computador && (
+            <button
+              class="link estudar-celular"
+              onClick={() => {
+                evento('estudar_no_celular')
+                setEnviando('celular')
+              }}
+            >
+              Continuar no celular (QR code)
+            </button>
+          )}
 
           {subirNivel && (
             <section class="incentivo-ia">
@@ -380,7 +395,7 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
           </div>
         </>
       )}
-      {enviando && <EnviarModal conteudo={conteudoBaralho(baralho)} comProgresso={() => conteudoBaralhoComProgresso(baralho)} onde="baralho" avisar={(texto) => nav.avisar({ texto })} fechar={() => setEnviando(false)} />}
+      {enviando && <EnviarModal conteudo={conteudoBaralho(baralho)} comProgresso={() => conteudoBaralhoComProgresso(baralho)} onde={enviando === 'celular' ? 'no_celular' : 'baralho'} paraCelular={enviando === 'celular'} avisar={(texto) => nav.avisar({ texto })} fechar={() => setEnviando(false)} />}
     </main>
   )
 }

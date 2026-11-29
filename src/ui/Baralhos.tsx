@@ -11,7 +11,7 @@ import { useEstados } from './estado'
 import { Importar, ImportarCartoes } from './Importar'
 import { Marca } from './Marca'
 import { abriuPorLink, pegarRecebido } from './recebido'
-import { esquecerPendente, guardarPendente, lerPendente, type RecebidoPendente } from './recebidoPendente'
+import { esquecerAberto, esquecerPendente, guardarAberto, guardarPendente, lerAberto, lerPendente, type RecebidoPendente } from './recebidoPendente'
 import type { MotivoLink } from '../core/link'
 import { InstalarCard } from './InstalarCard'
 import { registrarAbertura } from './instalar'
@@ -74,6 +74,8 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
   const [plano, setPlano] = useState<PlanoImportacao | null>(null)
   // Texto do baralho recebido que está na folha (para guardar se ela deixar para depois).
   const [textoRecebido, setTextoRecebido] = useState('')
+  // Folha que estava aberta antes de a página recarregar (lida antes de o efeito abaixo limpar).
+  const [restaurar] = useState(lerAberto)
   const [pendente, setPendente] = useState<RecebidoPendente | null>(lerPendente)
   const [cartoesRecebidos, setCartoesRecebidos] = useState<CartoesRecebidos | null>(null)
   const campoPedido = useRef<HTMLInputElement>(null)
@@ -95,7 +97,19 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
   useEffect(() => {
     pegarRecebido().then(async (r) => {
       setAbrindoLink(false)
-      if (!r) return
+      if (!r) {
+        if (!restaurar) return
+        try {
+          const lido = lerRecebido(restaurar)
+          if (lido.tipo !== 'baralho') return esquecerAberto()
+          evento('recebido_restaurado', { cartoes: lido.baralho.cartoes.length })
+          setTextoRecebido(restaurar)
+          setPlano(await planejar(lido.baralho, lido.progresso))
+        } catch {
+          esquecerAberto()
+        }
+        return
+      }
       const avisarLink = (ok: boolean, extra: { tipo?: string; motivo?: string } = {}) => r.via === 'link' && evento('link_aberto', { ok, ...extra })
       if ('erro' in r) {
         avisarLink(false, { motivo: r.motivo })
@@ -127,6 +141,12 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
 
   useEffect(() => registrarAbertura(), [])
 
+  // Enquanto a folha do baralho recebido está aberta, guarda o conteúdo para ela voltar se a página recarregar.
+  useEffect(() => {
+    if (plano && textoRecebido) guardarAberto(textoRecebido)
+    else if (!plano && !restaurar) esquecerAberto()
+  }, [plano, textoRecebido])
+
   // Marcos: o que já foi atingido antes desta versão fica comemorado em silêncio. Depois, sequência e semana.
   useEffect(() => {
     iniciarMarcos(baralhos)
@@ -142,11 +162,13 @@ export function Baralhos({ baralhos, nav, versao }: { baralhos: Baralho[]; nav: 
     evento('recebido_adiado', { cartoes: plano.recebido.cartoes.length, atualizar: !!plano.atual })
     guardarPendente({ texto: textoRecebido, titulo: plano.recebido.titulo, cartoes: plano.recebido.cartoes.length })
     setPendente(lerPendente())
+    esquecerAberto()
     setPlano(null)
   }
   // Adicionou, atualizou ou abriu: o lembrete não serve mais.
   const fecharImportar = () => {
     esquecerPendente()
+    esquecerAberto()
     setPendente(null)
     setPlano(null)
   }

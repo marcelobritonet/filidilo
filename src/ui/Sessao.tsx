@@ -26,6 +26,8 @@ import { EditarCartao } from './EditarCartao'
 import { conteudoCartao } from './enviar'
 import { EnviarModal } from './EnviarModal'
 import { Folha } from './Folha'
+import './atalhos.css'
+import { botaoDoAtalho, ehComputador, ignorarTecla, lerTecla } from './atalhos'
 import { Icone, IconeFavorito } from './Icone'
 import { DesenhoOfensiva } from './Marca'
 import { OfertaLembrete } from './Lembrete'
@@ -219,6 +221,25 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, sair, criarMais
       }
     })
   }, [rodada])
+
+  // Atalhos de teclado (computador): apertam os botões da tela. Um evento por sessão, para medir o uso.
+  const usouAtalho = useRef(false)
+  useEffect(() => {
+    const aoTeclar = (e: KeyboardEvent) => {
+      const a = lerTecla(e)
+      if (!a || e.repeat || ignorarTecla(e, a)) return
+      const b = botaoDoAtalho(a)
+      if (!b) return
+      e.preventDefault()
+      b.click()
+      if (!usouAtalho.current) {
+        usouAtalho.current = true
+        evento('atalho_teclado', { tecla: a.tipo })
+      }
+    }
+    window.addEventListener('keydown', aoTeclar)
+    return () => window.removeEventListener('keydown', aoTeclar)
+  }, [])
 
   if (!fila) return <main class="tela"><p>Carregando…</p></main>
   const fracoId = temaFracoId(fracos)
@@ -437,6 +458,11 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, sair, criarMais
               <IconeFavorito ligado={favorito} colado />
             </button>
           </div>
+          {ehComputador() && (
+            <p class="dica atalhos-teclado" aria-hidden="true">
+              <kbd>espaço</kbd> mostra e segue · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>… escolhem na ordem · <kbd>N</kbd> não sei
+            </p>
+          )}
           <div class="acoes-cartao">
             <button class="btn terciario" onClick={pular}>
               Pular
