@@ -1,0 +1,85 @@
+# Estudo: modo simples para quem começa (P156)
+
+Em estudo desde 30/11/2026. Nada implementado: são argumentos para o debate e as decisões que faltam.
+
+## Contexto
+
+O Filidilo nasceu com a premissa de uma interface enxuta ("Calma para estudar", "um botão de ação por tela", no design system). Hoje são cerca de 40 features em 14 telas e várias janelas. A ideia do Marcelo: quem é novo começa com o básico, e o resto aparece com o uso (talvez depois de algumas sessões completas), seja por um aviso que liga tudo de uma vez, seja aos poucos. A hipótese: uma tela inicial mais simples incentiva a estudar, em vez de mostrar tudo de uma vez.
+
+Este documento junta os argumentos para o debate.
+
+## 1. O que os dados dizem (leitura de 29/11, sem os aparelhos do Marcelo)
+
+| Dado | Número | O que isso diz sobre a ideia |
+|---|---|---|
+| Aparelhos que estudaram algum cartão | 23 de 86 (27%) | O problema está no **primeiro contato**: três quartos nunca respondem um cartão |
+| Estudaram em mais de um dia | 5 | Quase ninguém chega à "sessão 2". Se a liberação depender de sessões, **quase todo mundo vai ficar só no modo simples** |
+| Origem dos aparelhos novos | Link: 29 de 39 (12 estudaram). Direto: 0 de 7 | Quem chega já vem com um baralho. O caminho que mais importa simplificar é **link → primeiro cartão → fim da sessão** |
+| Modo de estudo | Acertos: 31 sessões. Livre: 1 | Escolher o modo antes de estudar quase não muda nada para a pessoa |
+| App instalado | 0 usuários reais | Os convites (instalar, lembrete, compartilhar) ainda não converteram |
+| Base | ~40 aparelhos novos por semana | Um teste A/B não teria número para dar resposta. O efeito vai ser lido no antes e depois |
+
+## 2. Onde quem começa esbarra hoje
+
+| Momento | O que aparece (inventário) | Peso para um iniciante |
+|---|---|---|
+| Folha "Baralho recebido" | Começar a estudar · Só adicionar · Agora não | Já está enxuta (P147) |
+| Tela do baralho → "Como estudar?" | Modo (3, com 4 metas cada) · Conteúdo · "Só os que nunca vi" · Temas · Favoritos | **Alto**: 6 decisões antes do primeiro cartão, e os dados mostram que todo mundo usa o padrão |
+| Sessão | Cartão + Não sei / Mostrar · 3 notas · Pular · Corrigir · Arquivar · Favoritar · Enviar · chip do tema | Médio: a P106 já enxugou, mas ainda sobram 5 ações em volta do cartão |
+| **Fim da sessão** | Placar, %, confete, ofensiva, folga, conquista, Compartilhar, "Amanhã N cartões voltam", Me lembrar, Instalar, Mais cartões, Mais uma rodada, Voltar | **Muito alto**: até 6 chamadas competindo no momento em que se decide voltar amanhã (P148) |
+| Tela inicial (com baralho) | Ofensiva, sync, frase do dia, "Falta uma sessão", campo Começar, instalar, lista, Organizar, Arquivados, Novo baralho, rodapé com 4 itens | Médio |
+| Tela do baralho | Configurar, Enviar, resumo, Estudar, subir de nível, rodapé | Baixo |
+
+## 3. Argumentos a favor
+
+| # | Argumento | Base |
+|---|---|---|
+| F1 | Menos escolhas, decisão mais rápida e menos abandono (lei de Hick, excesso de escolhas). O gargalo do app é justamente o primeiro cartão | 73% nunca respondem; "Como estudar?" pede 6 escolhas e todos ficam no padrão |
+| F2 | O app já faz isso, e deu certo. A tela sem baralho (P146) esconde quase tudo; Favoritos só aparece com 5 favoritos; "Subir de nível" só com 80% dominados; a dica de favoritos aparece uma vez | `primeiraVez` em `src/ui/Baralhos.tsx:246`, `MINIMO_FAVORITOS`, `tatino-dica-favorito` |
+| F3 | É a premissa original do produto, e as últimas decisões do Marcelo foram nessa direção | P106, P111, P123, P146 e os princípios do design system |
+| F4 | Uma feature liberada vira **motivo para voltar** ("na próxima sessão você desbloqueia…"), que é o problema número 1 hoje (U8: só 5 estudaram em 2 dias) | Combina com a ofensiva e as conquistas que já existem (`src/core/conquistas.ts`) |
+| F5 | Feature apresentada no momento em que faz sentido é entendida; num menu, ela passa despercebida. Ex.: "Lembrar todo dia" logo depois do 1º "Amanhã 9 cartões voltam" | Padrão de jogos e apps de estudo: um recurso de cada vez, liberado em marcos |
+| F6 | O fim da sessão fica limpo, e a chamada que mais importa ("amanhã N cartões voltam" + lembrete) ganha força | Fim com até 6 chamadas |
+| F7 | Quem chega por link quer estudar aquele baralho, não configurar. Um modo simples deixa link → cartão quase sem atrito | 29 de 39 vêm por link |
+| F8 | Dá para medir: hoje há eventos para quase todo botão, e o efeito aparece em "estudou" e "estudou em 2 dias" | `src/core/telemetria.ts` |
+
+## 4. Argumentos contra e riscos
+
+| # | Argumento | Como amenizar |
+|---|---|---|
+| C1 | Quase ninguém passa da 1ª sessão: liberar "depois de N sessões" na prática esconde as features para sempre da maioria | Liberar por **momento** (gatilho de contexto), não por contagem. Ou seja: a pergunta real é *quais features o iniciante precisa*, e não *quando ele ganha as outras* |
+| C2 | Esconder **Enviar** pode cortar o motor de crescimento: o link traz 3/4 dos aparelhos novos | Enviar nunca fica escondido. Ou fica, mas aparece já no fim da 1ª sessão |
+| C3 | São dois modos para manter. Cada feature nova precisa de um "nível", e os testes e conferências dobram. Para um projeto de uma pessoa (com IA), é custo contínuo | Um só registro de "o que está liberado" (ex.: `src/core/liberadas.ts`), com regra simples e teste unitário |
+| C4 | A pessoa experiente, ou quem reinstala, se sente travada. A sincronização entre aparelhos precisa levar o nível | "Mostrar tudo" em Preferências; quem já tem uso (aparelhos atuais) começa com tudo liberado; o nível vai na sync |
+| C5 | Aviso de "nova função liberada" costuma ser ignorado. Tudo de uma vez num só aviso vira mais um pop-up | Liberar em silêncio, com no máximo um destaque leve no lugar onde a feature aparece |
+| C6 | Talvez o problema não seja o número de features, e sim o **valor percebido** antes do 1º cartão (prévia do link, P153), ou a falta de motivo para voltar (P148, recém-publicada) | Ler o efeito da P147/P148/P153 antes, para não misturar as causas |
+| C7 | Alternativa mais simples: **cortar** o que ninguém usa (como foi com "Desafiar amigos") em vez de criar modos. O modo Livre teve 1 sessão | Levantar o uso real de cada feature no PostHog e decidir: cortar, esconder ou manter |
+| C8 | Ajuda, prints e mensagens entre usuários passam a descrever telas diferentes | Pouco relevante hoje (não há tutoriais nem comunidade) |
+
+## 5. Formas de fazer (para o debate, não é decisão)
+
+| Opção | Como funciona | A favor | Contra |
+|---|---|---|---|
+| A. Enxugar para todos | Cortar ou juntar o que pouco se usa; um só modo | Sem custo de manutenção; vale para todos | Perde features de quem usa |
+| B. Liberar por contexto (recomendada para estudar mais a fundo) | Cada feature tem um gatilho: Favoritos após X respostas, Progresso após o 2º dia, Temas após o 2º tema, Renovar após dominar Y… | Resolve C1 e F5; já é o padrão do app | Muitas regras pequenas |
+| C. Liberar por sessões | Simples até N sessões concluídas, depois um aviso "liberamos tudo" | Simples de explicar e de programar | C1 e C5: a maioria nunca chega lá |
+| D. Níveis / trilha | 3 ou 4 níveis com marcos (como conquistas) | Vira motivo para voltar (F4) | Mais design e mais texto; risco de parecer jogo forçado |
+
+Em qualquer opção: "Mostrar tudo" em Preferências, aparelhos atuais com tudo liberado, e Enviar e a sincronização à vista de quem precisa.
+
+## 6. Proposta de "essencial" para o debate
+
+| Fica no modo simples | Sai até ser liberado |
+|---|---|
+| Receber baralho, criar com IA (sem material nem "Já tenho as perguntas"), Estudar direto (10 acertos, sem a folha "Como estudar?"), cartão + Não sei / Mostrar / notas, fim com placar + "Amanhã N cartões voltam" + Mais uma rodada + **Enviar**, Preferências | Folha "Como estudar?", temas, favoritos, pular / arquivar / corrigir na sessão, Progresso, ofensiva e conquistas, compartilhar imagem, lembrete (até a 1ª sessão concluída), instalar, backup, sync, configurar baralho, renovar, organizar, arquivados |
+
+## 7. O que você precisa decidir (para seguir o estudo)
+
+| # | Pergunta | Opções |
+|---|---|---|
+| D1 | O problema é "muitas features" ou "pouco motivo para estudar"? | Ler antes o efeito da P147/P148 (leitura de 5/12) · seguir já |
+| D2 | Enxugar para todos (A) ou modo para iniciantes (B/C/D)? | — |
+| D3 | Se for liberar: por contexto, por sessões ou por níveis? | B · C · D |
+| D4 | Enviar fica sempre visível? | Sim (recomendado) · Só depois da 1ª sessão |
+| D5 | Quer que eu levante no PostHog o uso real de cada feature (quantos aparelhos reais tocaram em cada uma)? | Sim, antes de decidir · Depois |
+
