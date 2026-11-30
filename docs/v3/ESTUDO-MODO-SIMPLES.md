@@ -15,7 +15,7 @@ Este documento junta os argumentos para o debate.
 | Aparelhos que estudaram algum cartão | 23 de 86 (27%) | O problema está no **primeiro contato**: três quartos nunca respondem um cartão |
 | Estudaram em mais de um dia | 5 | Quase ninguém chega à "sessão 2". Se a liberação depender de sessões, **quase todo mundo vai ficar só no modo simples** |
 | Origem dos aparelhos novos | Link: 29 de 39 (12 estudaram). Direto: 0 de 7 | Quem chega já vem com um baralho. O caminho que mais importa simplificar é **link → primeiro cartão → fim da sessão** |
-| Modo de estudo | Acertos: 31 sessões. Livre: 1 | Escolher o modo antes de estudar quase não muda nada para a pessoa |
+| Modo de estudo | Acertos: 31 sessões. Livre: 1. Mas metade dos aparelhos que estudaram (13 de 26) mudou a meta ou marcou "Só os que nunca vi" ao menos uma vez (seção 8) | O modo quase não importa; a meta e "só os novos" importam para metade |
 | App instalado | 0 usuários reais | Os convites (instalar, lembrete, compartilhar) ainda não converteram |
 | Base | ~40 aparelhos novos por semana | Um teste A/B não teria número para dar resposta. O efeito vai ser lido no antes e depois |
 
@@ -24,7 +24,7 @@ Este documento junta os argumentos para o debate.
 | Momento | O que aparece (inventário) | Peso para um iniciante |
 |---|---|---|
 | Folha "Baralho recebido" | Começar a estudar · Só adicionar · Agora não | Já está enxuta (P147) |
-| Tela do baralho → "Como estudar?" | Modo (3, com 4 metas cada) · Conteúdo · "Só os que nunca vi" · Temas · Favoritos | **Alto**: 6 decisões antes do primeiro cartão, e os dados mostram que todo mundo usa o padrão |
+| Tela do baralho → "Como estudar?" | Modo (3, com 4 metas cada) · Conteúdo · "Só os que nunca vi" · Temas · Favoritos | **Alto**: 6 decisões antes do primeiro cartão. Metade não mexe; a outra metade usa a meta e "só os novos" |
 | Sessão | Cartão + Não sei / Mostrar · 3 notas · Pular · Corrigir · Arquivar · Favoritar · Enviar · chip do tema | Médio: a P106 já enxugou, mas ainda sobram 5 ações em volta do cartão |
 | **Fim da sessão** | Placar, %, confete, ofensiva, folga, conquista, Compartilhar, "Amanhã N cartões voltam", Me lembrar, Instalar, Mais cartões, Mais uma rodada, Voltar | **Muito alto**: até 6 chamadas competindo no momento em que se decide voltar amanhã (P148) |
 | Tela inicial (com baralho) | Ofensiva, sync, frase do dia, "Falta uma sessão", campo Começar, instalar, lista, Organizar, Arquivados, Novo baralho, rodapé com 4 itens | Médio |
@@ -34,7 +34,7 @@ Este documento junta os argumentos para o debate.
 
 | # | Argumento | Base |
 |---|---|---|
-| F1 | Menos escolhas, decisão mais rápida e menos abandono (lei de Hick, excesso de escolhas). O gargalo do app é justamente o primeiro cartão | 73% nunca respondem; "Como estudar?" pede 6 escolhas e todos ficam no padrão |
+| F1 | Menos escolhas, decisão mais rápida e menos abandono (lei de Hick, excesso de escolhas). O gargalo do app é justamente o primeiro cartão | 73% nunca respondem; "Como estudar?" pede 6 escolhas, e só a meta e "só os novos" são usadas |
 | F2 | O app já faz isso, e deu certo. A tela sem baralho (P146) esconde quase tudo; Favoritos só aparece com 5 favoritos; "Subir de nível" só com 80% dominados; a dica de favoritos aparece uma vez | `primeiraVez` em `src/ui/Baralhos.tsx:246`, `MINIMO_FAVORITOS`, `tatino-dica-favorito` |
 | F3 | É a premissa original do produto, e as últimas decisões do Marcelo foram nessa direção | P106, P111, P123, P146 e os princípios do design system |
 | F4 | Uma feature liberada vira **motivo para voltar** ("na próxima sessão você desbloqueia…"), que é o problema número 1 hoje (U8: só 5 estudaram em 2 dias) | Combina com a ofensiva e as conquistas que já existem (`src/core/conquistas.ts`) |
@@ -81,5 +81,64 @@ Em qualquer opção: "Mostrar tudo" em Preferências, aparelhos atuais com tudo 
 | D2 | Enxugar para todos (A) ou modo para iniciantes (B/C/D)? | — |
 | D3 | Se for liberar: por contexto, por sessões ou por níveis? | B · C · D |
 | D4 | Enviar fica sempre visível? | Sim (recomendado) · Só depois da 1ª sessão |
-| D5 | Quer que eu levante no PostHog o uso real de cada feature (quantos aparelhos reais tocaram em cada uma)? | Sim, antes de decidir · Depois |
+| D5 | ~~Levantar no PostHog o uso real de cada feature~~ | Feito em 30/11 (seção 8) |
 
+
+## 8. Uso real de cada feature (PostHog, 16/11 a 30/11/2026)
+
+Consulta só de leitura no projeto 740606. Saíram os eventos com `teste: true`, os aparelhos marcados como teste e os 2 aparelhos do Marcelo. Os 2 Android que podem ser da esposa (`4aaae243…`, `8baf6be5…`) ainda não estão identificados: a coluna "sem eles" mostra o número sem os dois. Base: **89 aparelhos**, **23 responderam algum cartão** (21 sem os 2 Android).
+
+**Usadas** (aparelhos que dispararam o evento)
+
+| Feature | Evento | Aparelhos | Sem os 2 Android | Leitura |
+|---|---|---|---|---|
+| Abrir um link de baralho | `link_aberto` | 46 | 44 | A porta de entrada |
+| Estudar (sessão iniciada) | `sessao_iniciada` | 26 | 24 | — |
+| Responder cartões | `resposta` | 23 | 21 | 785 respostas |
+| Guardar baralho recebido | `recebido_baralho` | 22 | 20 | — |
+| Abrir "Criar com IA" | `aprender_aberto` | 15 | 15 | Funil: 15 abrem → 10 nível → 9 copiam → 7 criam o baralho |
+| Concluir a sessão | `sessao_concluida` | 12 | 10 | Metade de quem inicia |
+| Conquista (marco) | `marco` | 11 | 9 | Aparece sozinha, sem toque |
+| Ofensiva do dia | `ofensiva_dia` | 10 | 8 | Idem |
+| Folga ganha | `folga_ganha` | 7 | 7 | Idem |
+| Estudar pelo cartão "Falta uma sessão" | `ofensiva_estudar` | 6 | 5 | — |
+| Pular cartão | `cartao_pulado` | 5 | 4 | 23 pulos |
+| "Agora não" no baralho recebido | `recebido_adiado` | 5 | 5 | — |
+| Não sei | `nao_sei` | 4 | 2 | 27 toques |
+| "Que tal mais cartões?" | `sugestao_mais_cartoes` | 4 | 4 | — |
+| Material anexo na IA | `aprender_material` | 3 | 3 | — |
+| **Enviar baralho** | `enviar` | 3 | 2 | Pouca gente envia, mas os links trouxeram 46 aparelhos |
+| "Minha semana" | `semana_aberta` | 2 | 2 | — |
+| Compartilhar imagem, duplicar baralho, mais cartões com IA num baralho, trocar tema de cor, corrigir à mão, Progresso | vários | 1 cada | 1 cada | — |
+
+**Na folha "Como estudar?"** (65 sessões de 26 aparelhos): 13 aparelhos mudaram a meta (5, 15 ou 30 acertos) ou marcaram "Só os que nunca vi" ao menos uma vez (26 das 65 sessões). Modo por tempo: nenhum. Livre: 1. Favoritos: nenhum.
+
+**Nunca usadas por aparelho real** (o evento existe e chega dos aparelhos de teste e do Marcelo)
+
+| Feature | Evento | Disponível desde |
+|---|---|---|
+| Favoritar cartão | `cartao_favoritado` | 27/11 |
+| Arquivar cartão | `cartao_arquivado` | 24/11 |
+| Sincronizar aparelhos | `sync_aberto` | 25/11 |
+| Backup | `backup_salvo` | antes de 16/11 |
+| Renovar com IA | `renovar_aberto` | 28/11 |
+| Corrigir cartão com IA | `corrigir_aberto` | antes de 19/11 |
+| Escrever cartão / colar lista | `cartao_salvo`, `lista_colada` | antes de 21/11 |
+| Organizar baralhos | `baralhos_ordenados` | antes de 21/11 |
+| Meta da semana | `meta_semana_definida` | 29/11 |
+| Lembrete na agenda | `lembrete_aberto` | 29/11 (cedo para ler) |
+| Continuar no celular (QR) | `enviar_qr` | antes de 25/11 |
+| Estilo Suave/Clássico | `estilo_escolhido` | antes de 24/11 |
+| Instalar (pedido) | `instalar_pedido` | antes de 21/11 (oferecido a 2 aparelhos) |
+| Desafio recebido | `desafio_aberto` | — |
+
+**O que isso muda no debate**
+
+| # | Achado | Efeito nos argumentos |
+|---|---|---|
+| U1 | O que é usado é o caminho essencial: link → guardar → estudar → responder, e criar com IA. Quase tudo o mais tem 0 ou 1 aparelho real | Reforça F1 e F3: para quem usa de verdade, o app já é o "modo simples"; o resto só ocupa tela |
+| U2 | A meta e "Só os que nunca vi" são usadas por metade de quem estuda | A folha "Como estudar?" não pode sumir inteira: no máximo, enxugar para meta + "só os novos" e esconder modo, conteúdo, temas e favoritos |
+| U3 | Ofensiva, conquista e folga chegam a 7–11 aparelhos sem ninguém tocar | São automáticas: não pesam na escolha, mas pesam no fim da sessão (F6) |
+| U4 | Pular e Não sei são usados (4–5 aparelhos); Arquivar, Favoritar e Corrigir, não | Na sessão, ficam Pular e Não sei; Arquivar, Favoritar e Corrigir podem ir para um menu "…" |
+| U5 | Base pequena e features recentes (favoritos, renovar, meta da semana, lembrete têm menos de 1 semana) | Para essas, "nunca usada" ainda não é veredito. Para backup, organizar, escrever cartão, corrigir com IA e QR, que existem há mais de uma semana, já é sinal |
+| U6 | O C7 ganha força: há candidatos claros a sair ou a ficar escondidos para todos | A opção A (enxugar para todos) passa a ser viável, sem precisar de dois modos |
