@@ -123,3 +123,32 @@ export function lerLembrete(valor: string | null): LembreteGuardado | null {
     return null
   }
 }
+
+/** Convite "Me lembrar todo dia" no fim da sessão (P156): quantas vezes já apareceu e quando. */
+export interface OfertaLembrete {
+  vezes: number
+  ultima: number
+}
+
+export const DIAS_ENTRE_OFERTAS_LEMBRETE = 7
+export const MAX_OFERTAS_LEMBRETE = 3
+const DIA_MS = 24 * 60 * 60 * 1000
+
+/**
+ * Oferecer o lembrete no fim da sessão? Só a partir do 2º dia de estudo (quem voltou num outro dia),
+ * no máximo 1 vez a cada 7 dias e 3 vezes no total, e nunca com o lembrete já criado.
+ */
+export function deveOferecerLembrete(diasEstudados: number, oferta: OfertaLembrete | null, temLembrete: boolean, agora = Date.now()): boolean {
+  if (temLembrete || diasEstudados < 2) return false
+  if (!oferta) return true
+  return oferta.vezes < MAX_OFERTAS_LEMBRETE && agora - oferta.ultima >= DIAS_ENTRE_OFERTAS_LEMBRETE * DIA_MS
+}
+
+export function lerOfertaLembrete(valor: string | null): OfertaLembrete | null {
+  try {
+    const o = JSON.parse(valor ?? 'null') as Partial<OfertaLembrete> | null
+    return o && typeof o.vezes === 'number' && typeof o.ultima === 'number' ? { vezes: o.vezes, ultima: o.ultima } : null
+  } catch {
+    return null
+  }
+}

@@ -35,7 +35,7 @@ export function Importar({ plano, nav, fechar, adiar }: { plano: PlanoImportacao
     nav.ir({ nome: 'baralho', id: b.id })
     if (!estudar) return
     evento('sessao_iniciada', { por: 'acertos', meta: RODADA_RECEBIDO, temas: 0, temas_total: recebido.temas.length, cartoes: recebido.cartoes.length, so_novos: false, so_favoritos: false, favoritos: 0, nunca_vistos: recebido.cartoes.length, origem_baralho: 'recebido', de: 'recebido' })
-    nav.ir({ nome: 'sessao', id: b.id, modo: 'prova', opcoes: {}, limite: { tipo: 'acertos', n: Math.min(RODADA_RECEBIDO, recebido.cartoes.length) } })
+    nav.ir({ nome: 'sessao', id: b.id, modo: 'prova', opcoes: {}, limite: { tipo: 'acertos', n: Math.min(RODADA_RECEBIDO, recebido.cartoes.length) }, comemorar: true })
   }
 
   return (

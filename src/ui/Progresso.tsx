@@ -274,7 +274,7 @@ export function Progresso({ baralhos, nav }: { baralhos: Baralho[]; nav: Navegac
               )}
             </p>
             <p class="dica painel-dica">
-              {plural(painel.acertos.erros, 'erro', 'erros')} · {painel.acertos.chutes} no chute
+              {plural(painel.acertos.erros, 'erro', 'erros')}{painel.acertos.chutes > 0 && ` · ${painel.acertos.chutes} no chute`}
               {painel.acertos.diferenca !== null && ` · comparado aos ${filtro.periodo} dias anteriores`}
             </p>
           </section>

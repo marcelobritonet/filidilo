@@ -32,7 +32,7 @@ export function Folha({ titulo, tom = 'neutro', pergunta, rodape, children }: { 
       <div ref={ref} class={`folha ${tom} ${recolhida ? 'recolhida' : ''}`} role="dialog" aria-modal={!recolhida} aria-labelledby="folha-titulo">
         <button class="folha-alca" aria-expanded={!recolhida} aria-label={recolhida ? 'Mostrar o resultado' : 'Recolher para ver o cartão'} onClick={() => setRecolhida(!recolhida)}>
           <span aria-hidden="true" />
-          <small aria-hidden="true">{recolhida ? 'Ver o resultado' : 'Ver o cartão'}</small>
+          {recolhida && <small aria-hidden="true">Ver o resultado</small>}
         </button>
         <h2 id="folha-titulo" class="folha-titulo" aria-live="polite">
           {titulo}

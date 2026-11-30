@@ -2,6 +2,17 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.50.0] — 2026-11-30
+
+### Novidades
+
+- **Estudar ficou mais direto.** O botão Estudar já começa a rodada com a sua última escolha, que aparece embaixo dele ("10 acertos · todos os temas"). Para mudar, toque em "Mudar".
+- **Tela do cartão mais limpa.** Saíram a dica de teclado e a linha Pular · Corrigir · Arquivar. Pular, Favoritar, Arquivar e Enviar este cartão ficam no "⋯" do topo. Corrigir continua no resultado, depois de responder.
+- **Respostas mais simples.** Na pergunta e resposta, só Acertei ou Errei. Nas alternativas, só Continuar. O "no chute" saiu.
+- **Fim de sessão mais objetivo.** Um resultado ("5 de 5 certos"), o compartilhar logo abaixo, quantos cartões voltam amanhã e Mais uma rodada. O pavão comemora a primeira rodada de um baralho recebido.
+- **"Que tal mais cartões?" só quando faz sentido:** quando você já viu o baralho todo e foi bem, ou quando um tema do seu baralho ficou com poucos cartões. No máximo uma vez por semana em cada baralho.
+- **O convite para o lembrete diário aparece de vez em quando**, a partir do segundo dia de estudo. E o lembrete ganhou um lugar em Preferências, para trocar o horário ou parar de lembrar.
+
 ## [3.49.1] — 2026-11-30
 
 ### Correções

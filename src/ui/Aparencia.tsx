@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks'
 import { evento, ligarTelemetria, telemetriaDisponivel, telemetriaLigada } from '../core/telemetria'
 import type { Navegacao } from './App'
 import { InstalarBloco } from './InstalarCard'
+import { LembretePreferencias } from './Lembrete'
 import { pecaConvite } from '../core/artes'
 import { CompartilharImagem, urlApp } from './CompartilharImagem'
 import { lerEstilo, lerPreferencia, salvarEstilo, salvarPreferencia, type Estilo, type Tema } from './tema'
@@ -76,6 +77,7 @@ export function Aparencia({ nav }: { nav: Navegacao }) {
           </label>
         ))}
       </fieldset>
+      <LembretePreferencias />
       <InstalarBloco />
       {telemetriaDisponivel() && (
         <label class="opcao-estatisticas">

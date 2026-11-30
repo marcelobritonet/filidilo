@@ -1,6 +1,6 @@
 import './lembrete.css'
 import { useState } from 'preact/hooks'
-import { HORA_PADRAO, HORAS_LEMBRETE, lerLembrete, linkGoogleAgenda, montarIcs, type LembreteGuardado } from '../core/lembrete'
+import { deveOferecerLembrete, HORA_PADRAO, HORAS_LEMBRETE, lerLembrete, lerOfertaLembrete, linkGoogleAgenda, montarIcs, type LembreteGuardado } from '../core/lembrete'
 import { urlPublicaDoApp } from '../core/link'
 import { evento } from '../core/telemetria'
 
@@ -11,6 +11,32 @@ export function lembreteGuardado(): LembreteGuardado | null {
     return lerLembrete(localStorage.getItem(CHAVE))
   } catch {
     return null
+  }
+}
+
+const CHAVE_OFERTA = 'tatino-lembrete-oferta'
+
+/**
+ * Mostrar o convite no fim desta sessão? (P156: a partir do 2º dia de estudo, 1 vez a cada 7 dias, 3 no total.)
+ * Quando sim, já conta esta vez. Chame uma vez por fim de sessão.
+ */
+export function oferecerLembreteAgora(diasEstudados: number, agora = Date.now()): boolean {
+  try {
+    const oferta = lerOfertaLembrete(localStorage.getItem(CHAVE_OFERTA))
+    if (!deveOferecerLembrete(diasEstudados, oferta, !!lembreteGuardado(), agora)) return false
+    localStorage.setItem(CHAVE_OFERTA, JSON.stringify({ vezes: (oferta?.vezes ?? 0) + 1, ultima: agora }))
+    return true
+  } catch {
+    return false
+  }
+}
+
+/** Esquece o lembrete neste aparelho (o evento continua na agenda: quem tira é a pessoa, na agenda). */
+function esquecer() {
+  try {
+    localStorage.removeItem(CHAVE)
+  } catch {
+    /* nada a fazer */
   }
 }
 
@@ -50,7 +76,7 @@ async function entregarIcs(texto: string): Promise<void> {
  * Janela "Lembrar todo dia": escolhe o horário e manda o evento diário para a agenda.
  * O lembrete vive na agenda da pessoa (funciona em qualquer aparelho, sem servidor e sem permissão de notificação).
  */
-export function LembreteModal({ onde, fechar, pronto }: { onde: 'fim_sessao' | 'inicio'; fechar: () => void; pronto: (l: LembreteGuardado) => void }) {
+export function LembreteModal({ onde, fechar, pronto }: { onde: 'fim_sessao' | 'inicio' | 'preferencias'; fechar: () => void; pronto: (l: LembreteGuardado) => void }) {
   const [hora, setHora] = useState<number>(HORA_PADRAO)
   const iphone = ehIphone()
   const url = urlPublicaDoApp('lembrete')
@@ -112,7 +138,7 @@ export function LembreteModal({ onde, fechar, pronto }: { onde: 'fim_sessao' | '
 }
 
 /** Botão discreto que abre a janela; depois de criado, vira a confirmação com o horário. */
-export function OfertaLembrete({ onde }: { onde: 'fim_sessao' | 'inicio' }) {
+export function OfertaLembrete({ onde }: { onde: 'fim_sessao' | 'inicio' | 'preferencias' }) {
   const [lembrete, setLembrete] = useState(lembreteGuardado)
   const [aberto, setAberto] = useState(false)
   if (lembrete)
@@ -143,5 +169,48 @@ export function OfertaLembrete({ onde }: { onde: 'fim_sessao' | 'inicio' }) {
         />
       )}
     </>
+  )
+}
+
+/** Preferências → Lembrete diário (P156): criar, trocar o horário ou deixar de lembrar. */
+export function LembretePreferencias() {
+  const [lembrete, setLembrete] = useState(lembreteGuardado)
+  const [aberto, setAberto] = useState(false)
+  const [tirado, setTirado] = useState(false)
+  return (
+    <section class="bloco lembrete-pref">
+      <strong>Lembrete diário</strong>
+      {lembrete ? (
+        <>
+          <p class="dica">Todo dia às {lembrete.hora}h, na sua agenda.</p>
+          <div class="lembrete-pref-acoes">
+            <button class="btn secundario" onClick={() => { evento('lembrete_aberto', { onde: 'preferencias' }); setAberto(true) }}>
+              Trocar o horário
+            </button>
+            <button class="btn terciario" onClick={() => { esquecer(); setLembrete(null); setTirado(true); evento('lembrete_tirado') }}>
+              Não lembrar mais
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p class="dica">{tirado ? 'Pronto. Para parar os avisos, apague o evento "Estudar no Filidilo" da sua agenda.' : 'Um aviso por dia na sua agenda, no horário que você escolher.'}</p>
+          <button class="btn secundario" onClick={() => { evento('lembrete_aberto', { onde: 'preferencias' }); setAberto(true) }}>
+            Me lembrar todo dia
+          </button>
+        </>
+      )}
+      {aberto && (
+        <LembreteModal
+          onde="preferencias"
+          fechar={() => setAberto(false)}
+          pronto={(l) => {
+            setAberto(false)
+            setTirado(false)
+            setLembrete(l)
+          }}
+        />
+      )}
+    </section>
   )
 }

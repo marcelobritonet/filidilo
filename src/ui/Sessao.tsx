@@ -9,7 +9,7 @@ import { acertouColunas, sortearPares } from '../core/colunas'
 import { chave, registrar, semAlternativas } from '../core/srs'
 import { origemBaralho } from '../core/metricas'
 import { evento, registrarErro } from '../core/telemetria'
-import { temaComPoucosCartoes } from '../core/sugestao'
+import { motivoMaisCartoes, temaComPoucosCartoes, type MotivoMaisCartoes } from '../core/sugestao'
 import { formasAceitas, NIVEIS_COM_ALTERNATIVAS, partesDaFrente } from '../core/lacunas'
 import type { Baralho, Cartao, CartaoAssociacao, CartaoCalculo, CartaoColunas, CartaoLacunas, CartaoVF, Objetivo } from '../core/types'
 import { LAYOUTS_FIM, pecaFimSessao } from '../core/artes'
@@ -27,11 +27,10 @@ import { conteudoCartao } from './enviar'
 import { EnviarModal } from './EnviarModal'
 import { Folha } from './Folha'
 import './atalhos.css'
-import { botaoDoAtalho, ehComputador, ignorarTecla, lerTecla } from './atalhos'
+import { botaoDoAtalho, ignorarTecla, lerTecla } from './atalhos'
 import { Icone, IconeFavorito } from './Icone'
 import { DesenhoOfensiva } from './Marca'
-import { OfertaLembrete } from './Lembrete'
-import { InstalarCard } from './InstalarCard'
+import { OfertaLembrete, oferecerLembreteAgora } from './Lembrete'
 import { voltamAmanha } from '../core/lembrete'
 import { Tex } from './Tex'
 import type { Aviso } from './App'
@@ -72,7 +71,7 @@ function BotaoCorrigir({ acoes }: { acoes: Acoes }) {
   )
 }
 
-export function Sessao({ baralho: inicial, modo, opcoes, limite, sair, criarMais, mudou, avisar }: { baralho: Baralho; modo: Modo; opcoes: OpcoesFila; limite?: Limite; sair: () => void; criarMais: (assunto?: string, temaId?: string) => void; mudou?: () => void; avisar?: (a: Aviso) => void }) {
+export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair, criarMais, mudou, avisar }: { baralho: Baralho; modo: Modo; opcoes: OpcoesFila; limite?: Limite; comemorar?: boolean; sair: () => void; criarMais: (assunto?: string, temaId?: string) => void; mudou?: () => void; avisar?: (a: Aviso) => void }) {
   // Cópia local: correções feitas durante a sessão entram aqui sem reiniciar a sessão.
   const [baralho, setBaralho] = useState(inicial)
   const [corrigindo, setCorrigindo] = useState(false)
@@ -123,6 +122,8 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, sair, criarMais
   const [terminou, setTerminou] = useState(false)
   // Livre: tocou em Terminar com poucas respostas; pergunta se quer sair sem concluir.
   const [avisoSair, setAvisoSair] = useState(false)
+  /** Menu "⋯" do topo: Pular, Favoritar, Arquivar e Enviar ficam fora da tela do cartão. */
+  const [menu, setMenu] = useState(false)
 
   // Tempo de estudo da sessão (painel Seu progresso): só com a tela visível; grava uma vez, no fim ou ao sair.
   const estudo = useRef<{ relogio: Cronometro; inicio: number; gravada: boolean } | null>(null)
@@ -382,7 +383,36 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, sair, criarMais
             Terminar
           </button>
         )}
+        {cartao && (
+          <button class="icone-btn mais-acoes" aria-label="Mais opções do cartão" aria-haspopup="dialog" onClick={() => setMenu(true)}>
+            ⋯
+          </button>
+        )}
       </header>
+      {menu && cartao && (
+        <>
+          <div class="folha-fundo" aria-hidden="true" onClick={() => setMenu(false)} />
+          <div class="folha menu-cartao" role="dialog" aria-modal="true" aria-labelledby="titulo-menu-cartao">
+            <span class="folha-alca" aria-hidden="true">
+              <span />
+            </span>
+            <h2 id="titulo-menu-cartao" class="folha-titulo">
+              Este cartão
+            </h2>
+            <div class="folha-corpo lista-menu">
+              <button class="btn secundario" onClick={() => { setMenu(false); pular() }}>Pular</button>
+              <button class="btn secundario" onClick={() => { setMenu(false); favoritar() }}>{favorito ? 'Tirar dos favoritos' : 'Favoritar'}</button>
+              <button class="btn secundario" onClick={() => { setMenu(false); arquivar() }}>Arquivar</button>
+              <button class="btn secundario" onClick={() => { setMenu(false); setEnviando(cartao) }}>Enviar este cartão</button>
+            </div>
+            <div class="folha-acoes">
+              <button class="btn terciario" onClick={() => setMenu(false)}>
+                Fechar
+              </button>
+            </div>
+          </div>
+        </>
+      )}
       {avisoSair && (
         <>
           <div class="folha-fundo" aria-hidden="true" onClick={() => setAvisoSair(false)} />
@@ -433,6 +463,7 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, sair, criarMais
           modo={modo}
           tempo={porTempo ? (esgotou ? 'esgotado' : relogio(totalMs - restante)) : undefined}
           bateuMeta={bateuMeta}
+          comemorar={!!comemorar && rodada === 0}
           outra={() => setRodada((r) => r + 1)}
           sair={sair}
           temaFraco={fracoId ? nomeTema(baralho, fracoId) : undefined}
@@ -448,32 +479,9 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, sair, criarMais
         <>
           <div class="meta-cartao">
             <span class="tema-chip">{nomeTema(baralho, cartao.tema)}</span>
-            <button class="icone-btn" aria-label="Enviar este cartão" title="Enviar este cartão" onClick={() => setEnviando(cartao)}>
-              <Icone nome="enviar" />
-            </button>
+            {favorito && <IconeFavorito ligado colado />}
           </div>
-          <div class="cartao-com-favorito">
-            <CartaoView key={`${pos}-${vez}-${cartao.id}`} cartao={cartao} acoes={acoes} semAlternativas={semAlt.has(cartao.id)} facil={!!baralho.objetivo?.nivel && (NIVEIS_COM_ALTERNATIVAS as readonly string[]).includes(baralho.objetivo.nivel)} distratores={respostasDoBaralho(baralho)} />
-            <button class="icone-btn botao-favorito" aria-pressed={favorito} aria-label={favorito ? 'Tirar dos favoritos' : 'Favoritar'} title={favorito ? 'Tirar dos favoritos' : 'Favoritar'} onClick={favoritar}>
-              <IconeFavorito ligado={favorito} colado />
-            </button>
-          </div>
-          {ehComputador() && (
-            <p class="dica atalhos-teclado" aria-hidden="true">
-              <kbd>espaço</kbd> mostra e segue · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>… escolhem na ordem · <kbd>N</kbd> não sei
-            </p>
-          )}
-          <div class="acoes-cartao">
-            <button class="btn terciario" onClick={pular}>
-              Pular
-            </button>
-            <button class="btn terciario" onClick={() => setCorrigindo(true)}>
-              Corrigir
-            </button>
-            <button class="btn terciario" onClick={arquivar}>
-              Arquivar
-            </button>
-          </div>
+          <CartaoView key={`${pos}-${vez}-${cartao.id}`} cartao={cartao} acoes={acoes} semAlternativas={semAlt.has(cartao.id)} facil={!!baralho.objetivo?.nivel && (NIVEIS_COM_ALTERNATIVAS as readonly string[]).includes(baralho.objetivo.nivel)} distratores={respostasDoBaralho(baralho)} />
           {corrigindo && <CorrigirCartao baralho={baralho} cartao={cartao} aoSalvar={corrigido} fechar={() => setCorrigindo(false)} corrigirEuMesmo={abrirEditor} />}
           {enviando && <EnviarModal conteudo={conteudoCartao(baralho, enviando)} onde="estudo" fechar={() => setEnviando(null)} />}
         </>
@@ -488,6 +496,28 @@ function temaFracoId(fracos: Record<string, number>): string | undefined {
   return id
 }
 
+const CHAVE_SUGESTAO_IA = 'tatino-sugestao-ia'
+
+/** Decide o "Que tal mais cartões?" e, quando sim, guarda o dia (no máximo 1 vez por baralho a cada 7 dias). */
+function sugerirMaisCartoes(baralho: Baralho, respostas: number, acertos: number, nuncaVistosRestantes: number, temaPoucos: boolean): MotivoMaisCartoes | null {
+  let vistas: Record<string, number> = {}
+  try {
+    vistas = JSON.parse(localStorage.getItem(CHAVE_SUGESTAO_IA) ?? '{}') ?? {}
+  } catch {
+    /* começa do zero */
+  }
+  const origem = origemBaralho(baralho)
+  const m = motivoMaisCartoes({ respostas, acertos, nuncaVistosRestantes, temaPoucos, criadoPelaPessoa: origem === 'aprender' || origem === 'ia', ultimaVez: vistas[baralho.id] })
+  if (m) {
+    try {
+      localStorage.setItem(CHAVE_SUGESTAO_IA, JSON.stringify({ ...vistas, [baralho.id]: Date.now() }))
+    } catch {
+      /* sem armazenamento: pode aparecer de novo */
+    }
+  }
+  return m
+}
+
 function Fim(props: {
   fimMotivo: string
   placar: { certos: number; errados: number; chutes: number; pulados: number }
@@ -495,6 +525,8 @@ function Fim(props: {
   modo: Modo
   tempo?: string
   bateuMeta?: boolean
+  /** Pavão no fim: só na 1ª rodada de um baralho recebido, para incentivar (P156). */
+  comemorar?: boolean
   temaFraco?: string
   /** Tema com poucos cartões, sugerido depois da primeira sessão de um baralho novo (tem prioridade). */
   temaPoucos?: { id: string; nome: string }
@@ -508,14 +540,16 @@ function Fim(props: {
   nuncaVistos?: { antes: number; faltam: number }
   soNovos?: boolean
 }) {
-  const { placar, vazio, modo, tempo, bateuMeta, temaFraco, temaPoucos, objetivo, outra, sair, criarMais, baralho } = props
-  const temaId = temaPoucos?.id ?? props.temaId
-  const tema = temaPoucos?.nome ?? temaFraco
-  // Sem tema sugerido: se há foco no objetivo, a IA aprofunda nele; senão, o assunto fica em branco.
-  const assuntoSugerido = tema ?? (objetivo?.foco?.length ? `Aprofundar: ${objetivo.foco.join(', ')}` : undefined)
+  const { placar, vazio, modo, tempo, bateuMeta, temaPoucos, objetivo, outra, sair, criarMais, baralho } = props
+  // Baralho visto por inteiro: se há foco no objetivo, a IA aprofunda nele; senão, o assunto fica em branco.
+  const assuntoAcabou = objetivo?.foco?.length ? `Aprofundar: ${objetivo.foco.join(', ')}` : undefined
   useEffect(() => evento('sessao_concluida', { motivo: props.fimMotivo, ...placar }), [])
   const total = placar.certos + placar.errados + placar.chutes
   const pct = total ? Math.round((100 * placar.certos) / total) : 0
+  // "Que tal mais cartões?" só quando faz sentido (P156); decidido uma vez, ao abrir o fim.
+  const [maisCartoes] = useState(() => sugerirMaisCartoes(baralho, total, placar.certos, props.nuncaVistos?.faltam ?? 1, !!temaPoucos))
+  // "Me lembrar todo dia": a partir do 2º dia de estudo, de vez em quando (P156).
+  const [oferecerLembrete, setOferecerLembrete] = useState(false)
   // Sequência de dias e marco novo (cada marco comemora uma vez só).
   const [conquista, setConquista] = useState<{ sequencia: number; marco?: Marco } | null>(null)
   // Ofensiva: a sessão concluída garante o dia (antes das conquistas, que usam a mesma sequência).
@@ -526,6 +560,7 @@ function Fim(props: {
     concluirSessao()
       .then((r) => {
         setOfensiva(r)
+        setOferecerLembrete(oferecerLembreteAgora(r.ofensiva.concluidos.length))
         if (r.primeiraHoje) evento('ofensiva_dia', { sequencia: r.sequencia })
         if (r.usadas) evento('folga_usada', { n: r.usadas })
         if (r.folgaGanha) evento('folga_ganha', { motivo: 'semana' })
@@ -571,77 +606,57 @@ function Fim(props: {
     peca: (comNome) =>
       pecaFimSessao({ ...placar, baralho: baralho.titulo, comNome, bateuMeta, tempo: tempo && tempo !== 'esgotado' ? tempo : undefined, sequencia: ofensiva?.sequencia ?? sequencia, urlApp: urlApp(), marco }, layout),
   }))
+  const mostrarPavao = !!motivo && !!props.comemorar
   return (
-    <section class={`fim ${motivo ? 'comemorando' : ''}`}>
-      {motivo && <Confete />}
-      {motivo ? <Pavao /> : <span class="icone-fim"><Icone nome="avancar" tamanho={48} /></span>}
-      <h2>{bateuMeta ? 'Meta atingida!' : motivo === 'acerto' ? 'Mandou bem!' : tempo === 'esgotado' ? 'Tempo esgotado' : 'Sessão concluída'}</h2>
-      <p>
-        {placar.certos} {placar.certos === 1 ? 'acerto' : 'acertos'}, {placar.errados} {placar.errados === 1 ? 'erro' : 'erros'}
-        {placar.chutes > 0 && <> e {placar.chutes} {placar.chutes === 1 ? 'chute' : 'chutes'}</>} em {total} {total === 1 ? 'resposta' : 'respostas'}
-        {placar.pulados > 0 && <>; {placar.pulados} {placar.pulados === 1 ? 'pulo' : 'pulos'}</>}.
+    <section class={`fim ${mostrarPavao ? 'comemorando' : ''}`}>
+      {mostrarPavao && <Confete />}
+      {mostrarPavao ? <Pavao /> : <span class="icone-fim"><Icone nome="avancar" tamanho={48} /></span>}
+      <h2>{bateuMeta ? 'Meta atingida!' : tempo === 'esgotado' ? 'Tempo esgotado' : 'Rodada concluída'}</h2>
+      <p class="resultado-fim">
+        <strong>{placar.certos} de {total} {total === 1 ? 'certo' : 'certos'}</strong>
+        {ofensiva?.primeiraHoje && (
+          <span class="ofensiva-linha">
+            {' · '}
+            <DesenhoOfensiva dias={ofensiva.sequencia} aceso tamanho={18} /> {ofensiva.sequencia === 1 ? '1º dia de ofensiva' : `${ofensiva.sequencia} dias seguidos`}
+          </span>
+        )}
       </p>
-      {total > 0 && <p class="placar-final">{Math.round((100 * placar.certos) / total)}% de acerto</p>}
-      {tempo && tempo !== 'esgotado' && <p class="dica">Terminou os cartões em {tempo}.</p>}
-      {props.nuncaVistos && props.nuncaVistos.antes > 0 && (
-        <p class="dica vistos" role="status">
-          {props.nuncaVistos.faltam === 0
-            ? '✓ Agora você já passou por todos os cartões deste baralho.'
-            : `Faltam ${props.nuncaVistos.faltam} ${props.nuncaVistos.faltam === 1 ? 'cartão que você nunca viu' : 'cartões que você nunca viu'} neste baralho.`}
-        </p>
-      )}
-      {ofensiva?.primeiraHoje ? (
-        <p class="ofensiva-fim" role="status">
-          <strong><DesenhoOfensiva dias={ofensiva.sequencia} aceso tamanho={28} /> {ofensiva.sequencia} {ofensiva.sequencia === 1 ? 'dia' : 'dias'}</strong>
-          <span>{ofensiva.sequencia === 1 ? 'Ofensiva começada. Volte amanhã para crescer.' : 'Hoje garantido.'}</span>
-        </p>
-      ) : (
-        sequencia >= 2 && <p class="sequencia"><DesenhoOfensiva dias={sequencia} aceso tamanho={18} /> {sequencia} dias seguidos</p>
-      )}
-      {ofensiva?.folgaGanha && <p class="aviso-folga">+1 folga guardada por {ofensiva.sequencia} dias seguidos</p>}
       {marco && (
-        <section class="conquista" role="status">
-          <span class="selo-conquista">Conquista!</span>
-          <strong class="destaque">{marco.destaque}</strong>
-          <span>{marco.legenda}</span>
-        </section>
+        <p class="conquista-linha" role="status">
+          <span class="selo-conquista">Conquista!</span> {marco.destaque} {marco.legenda}
+        </p>
       )}
       {total > 0 && (
         <button class="btn secundario" onClick={() => setCompartilhando(true)}>
           <span class="com-icone"><Icone nome="enviar" /> Compartilhar {marco ? 'conquista' : 'resultado'}</span>
         </button>
       )}
-      <section class="volta-amanha" aria-label="Amanhã">
-        <p>
-          {amanha > 0
-            ? <>Amanhã, <strong>{amanha} {amanha === 1 ? 'cartão volta' : 'cartões voltam'}</strong> para revisar. É a hora certa de rever, antes de esquecer.</>
-            : 'Os cartões errados voltam primeiro na próxima rodada.'}
+      {amanha > 0 && (
+        <p class="amanha-fim">
+          Amanhã, {amanha} {amanha === 1 ? 'cartão volta' : 'cartões voltam'} para revisar.
         </p>
-        <OfertaLembrete onde="fim_sessao" />
-      </section>
-      {total > 0 && <InstalarCard onde="fim_sessao" />}
-      <section class="incentivo-ia">
-        <Icone nome="entender" />
-        <div>
-          <strong>Que tal mais cartões?</strong>
-          <p>
-            {temaPoucos
-              ? `Seu baralho ainda tem poucos cartões sobre “${temaPoucos.nome}”. A IA cria mais cartões sobre esse tema em poucos minutos.`
-              : temaFraco
-              ? `Você teve mais dificuldade em “${temaFraco}”. A IA cria cartões novos sobre esse tema em poucos minutos.`
-              : objetivo?.resumo
-                ? `Quer avançar em ${objetivo.resumo}? A IA cria mais cartões em poucos minutos.`
-                : 'Variar as perguntas ajuda a fixar. Use outra aula ou um resumo para a IA criar cartões novos.'}
-          </p>
-        </div>
-        <button class="btn secundario" onClick={() => { evento('sugestao_mais_cartoes', { motivo: temaPoucos ? 'poucos' : temaFraco ? 'fraco' : 'objetivo' }); criarMais(assuntoSugerido, temaId) }}>
-          {tema ? `Criar cartões sobre ${tema}` : 'Criar mais cartões com IA'}
-        </button>
-      </section>
+      )}
+      {oferecerLembrete && <OfertaLembrete onde="fim_sessao" />}
+      {maisCartoes && (
+        <section class="incentivo-ia">
+          <Icone nome="entender" />
+          <div>
+            <strong>Que tal mais cartões?</strong>
+            <p>
+              {maisCartoes === 'poucos' && temaPoucos
+                ? `Seu baralho tem poucos cartões sobre “${temaPoucos.nome}”. A IA cria mais em poucos minutos.`
+                : 'Você já passou por todos os cartões deste baralho. A IA cria cartões novos em poucos minutos.'}
+            </p>
+          </div>
+          <button class="btn secundario" onClick={() => { evento('sugestao_mais_cartoes', { motivo: maisCartoes }); criarMais(maisCartoes === 'poucos' ? temaPoucos?.nome : assuntoAcabou, maisCartoes === 'poucos' ? temaPoucos?.id : undefined) }}>
+            {maisCartoes === 'poucos' && temaPoucos ? `Criar cartões sobre ${temaPoucos.nome}` : 'Criar mais cartões com IA'}
+          </button>
+        </section>
+      )}
       <button class="btn principal" onClick={outra}>
         <span class="com-icone"><Icone nome="praticar" /> Mais uma rodada</span>
       </button>
-      <button class="btn secundario" onClick={sair}>Voltar ao início</button>
+      <button class="link voltar-fim" onClick={sair}>Voltar ao início</button>
       {compartilhando && <CompartilharImagem opcoes={opcoesImagem} onde="fim_sessao" fechar={() => setCompartilhando(false)} />}
     </section>
   )
@@ -670,9 +685,9 @@ function Fonte({ c }: { c: Cartao }) {
 }
 
 /**
- * Como foi a resposta. Pergunta e resposta: Acertei, Acertei no chute ou Errei ("Não sei" fica antes de revelar).
- * Alternativas, V/F e cálculo já sabem se acertou: se acertou, Continuar ou Foi no chute; se errou, só Continuar.
- * Notas do agendamento: acertou = 3, no chute = 2 (não conta acerto), não sabia/errei = 1.
+ * Como foi a resposta. Pergunta e resposta: Acertei ou Errei ("Não sei" fica antes de revelar).
+ * Alternativas, V/F e cálculo já sabem se acertou: só Continuar.
+ * Notas do agendamento: acertou = 3, não sabia/errei = 1. O histórico ainda tem notas 2 (chute, antes da P156).
  * A nota 2 sem chute ("com dificuldade") saiu da tela; o histórico ainda tem notas 2.
  */
 function BotoesNota({ avaliar, acertou }: { avaliar: (n: Nota, chute?: boolean) => void; acertou?: boolean }) {
@@ -685,24 +700,19 @@ function BotoesNota({ avaliar, acertou }: { avaliar: (n: Nota, chute?: boolean) 
         </button>
       </div>
     )
+  // "Foi no chute" / "Acertei no chute" saíram (P156): 10 de 785 respostas usavam.
   if (acertou)
     return (
-      <div class="notas duas" role="group" aria-label="Como foi?">
+      <div class="notas" role="group" aria-label="Como foi?">
         <button class="btn nota n4" onClick={() => avaliar(3)}>
           Continuar
-        </button>
-        <button class="btn nota n2" onClick={() => avaliar(2, true)}>
-          Foi no chute
         </button>
       </div>
     )
   return (
-    <div class="notas tres" role="group" aria-label="Como foi?">
+    <div class="notas duas" role="group" aria-label="Como foi?">
       <button class="btn nota n4" onClick={() => avaliar(3)}>
         Acertei
-      </button>
-      <button class="btn nota n2" onClick={() => avaliar(2, true)}>
-        Acertei no chute
       </button>
       <button class="btn nota n1" onClick={() => avaliar(1)}>
         Errei
@@ -907,7 +917,7 @@ function Lacunas({ c, acoes, facil, distratores }: { c: CartaoLacunas; acoes: Ac
           <Folha
             titulo={naoSabia ? 'Tudo bem, veja a resposta' : 'Resposta'}
             tom={naoSabia ? 'neutro' : undefined}
-            rodape={naoSabia ? <BotoesNota avaliar={acoes.avaliar} acertou={false} /> : <><p class="dica centro">Como foi?</p><BotoesNota avaliar={acoes.avaliar} /></>}
+            rodape={naoSabia ? <BotoesNota avaliar={acoes.avaliar} acertou={false} /> : <BotoesNota avaliar={acoes.avaliar} />}
           >
             {fraseComRespostas}
             {c.explicacao && <Explicacao texto={c.explicacao} />}
@@ -994,7 +1004,7 @@ function Conceito({ c, acoes, verso, frente: frenteDada, rotulo = 'Pergunta' }: 
           titulo={naoSabia ? 'Tudo bem, veja a resposta' : 'Resposta'}
           tom={naoSabia ? 'neutro' : undefined}
           pergunta={<Tex texto={frente} />}
-          rodape={naoSabia ? <BotoesNota avaliar={acoes.avaliar} acertou={false} /> : <><p class="dica centro">Como foi?</p><BotoesNota avaliar={acoes.avaliar} /></>}
+          rodape={naoSabia ? <BotoesNota avaliar={acoes.avaliar} acertou={false} /> : <BotoesNota avaliar={acoes.avaliar} />}
         >
           <Tex class="verso" texto={verso ?? (c.tipo === 'conceito' ? c.verso : '')} />
           {c.explicacao && <Explicacao texto={c.explicacao} />}

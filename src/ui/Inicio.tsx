@@ -102,16 +102,31 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
   const alternarTema = (t: string) => setEscolha({ ...escolha, soFavoritos: false, temas: escolha.temas.includes(t) ? escolha.temas.filter((x) => x !== t) : [...escolha.temas, t] })
   const todosMarcados = temasComCartoes.every((t) => escolha.temas.includes(t.id))
   // Nunca vistos nos temas marcados e no conteúdo escolhido: é o que "Só os que nunca vi" vai estudar.
-  const filtroAtual: Filtro = temCalculo ? escolha.conteudo : 'tudo'
-  const novosMarcados = estados ? cartoesDoRecorte(cartoes, { temas: escolha.temas, soFavoritos, filtro: filtroAtual }).filter((c) => !visto(estados.get(chave(id, c.id)))).length : 0
+  const nuncaVistosEm = (e: Escolha, favs: boolean) => (estados ? cartoesDoRecorte(cartoes, { temas: e.temas, soFavoritos: favs, filtro: temCalculo ? e.conteudo : 'tudo' }).filter((c) => !visto(estados.get(chave(id, c.id)))).length : 0)
+  const novosMarcados = nuncaVistosEm(escolha, soFavoritos)
   const podeComecar = soFavoritos || escolha.temas.length > 0
   const soNovos = escolha.soNovos && novosMarcados > 0
+
+  // Estudar começa direto com a última escolha (P156); a folha "Como estudar?" só abre por "Mudar".
+  const salva = lerEscolha(id)
+  const salvaFavs = salva.soFavoritos && linhaFavoritos
+  const salvaTemas = salva.temas.filter((t) => temasComCartoes.some((x) => x.id === t))
+  const escolhaDireta: Escolha = { ...salva, temas: salvaFavs ? [] : salvaTemas.length ? salvaTemas : temasComCartoes.map((t) => t.id), soFavoritos: salvaFavs }
+  const resumoRodada = [
+    escolhaDireta.por === 'tempo' ? `${escolhaDireta.minutos} min` : escolhaDireta.por === 'livre' ? 'Livre' : `${escolhaDireta.acertos} acertos`,
+    salvaFavs ? 'favoritos' : temasComCartoes.length > 1 ? (escolhaDireta.temas.length === temasComCartoes.length ? 'todos os temas' : `${escolhaDireta.temas.length} de ${temasComCartoes.length} temas`) : '',
+    escolhaDireta.soNovos && nuncaVistosEm(escolhaDireta, salvaFavs) > 0 ? 'só os nunca vistos' : '',
+  ].filter(Boolean).join(' · ')
 
   const [enviando, setEnviando] = useState<false | 'enviar' | 'celular'>(false)
   const enviar = () => setEnviando('enviar')
   const computador = ehComputador()
 
-  const comecar = () => {
+  const comecar = (e: Escolha = escolha, direto = false) => {
+    const soFavoritos = e.soFavoritos && linhaFavoritos
+    const soNovos = e.soNovos && nuncaVistosEm(e, soFavoritos) > 0
+    const filtroAtual: Filtro = temCalculo ? e.conteudo : 'tudo'
+    const escolha = e
     try {
       localStorage.setItem(chaveEscolha(id), JSON.stringify(escolha))
     } catch {
@@ -119,7 +134,7 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
     }
     setPerguntando(false)
     const todos = soFavoritos || escolha.temas.length === temasComCartoes.length
-    evento('sessao_iniciada', { por: escolha.por, meta: escolha.por === 'tempo' ? escolha.minutos : escolha.por === 'livre' ? 0 : escolha.acertos, temas: escolha.temas.length, temas_total: temasComCartoes.length, cartoes: total, so_novos: soNovos, so_favoritos: soFavoritos, favoritos: favs.length, nunca_vistos: total - vistosTotal, origem_baralho: origemBaralho(baralho) })
+    evento('sessao_iniciada', { por: escolha.por, meta: escolha.por === 'tempo' ? escolha.minutos : escolha.por === 'livre' ? 0 : escolha.acertos, temas: escolha.temas.length, temas_total: temasComCartoes.length, cartoes: total, so_novos: soNovos, so_favoritos: soFavoritos, favoritos: favs.length, nunca_vistos: total - vistosTotal, origem_baralho: origemBaralho(baralho), direto })
     nav.ir({
       nome: 'sessao',
       id,
@@ -219,10 +234,16 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
             )}
           </section>
 
-          <button class="btn principal grande" onClick={abrirPergunta}>
+          <button class="btn principal grande" onClick={() => comecar(escolhaDireta, true)}>
             Estudar
             {paraHoje > 0 && <small>{paraHoje} para revisar hoje</small>}
           </button>
+          <p class="dica resumo-rodada">
+            {resumoRodada} ·{' '}
+            <button class="link" onClick={abrirPergunta}>
+              Mudar
+            </button>
+          </p>
 
           {computador && (
             <button
@@ -388,7 +409,7 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
                   Marque pelo menos um tema.
                 </p>
               )}
-              <button class="btn principal" disabled={!podeComecar} onClick={comecar}>
+              <button class="btn principal" disabled={!podeComecar} onClick={() => comecar()}>
                 Começar
               </button>
             </div>

@@ -246,3 +246,120 @@ Por que B: corrigir, favoritar e arquivar só fazem sentido depois de ver a resp
 | 16 | Voltar ao início | Fica (voltar) |
 
 Resultado: título, "8 de 10 certos", uma linha de ofensiva (às vezes), "Amanhã, 9 cartões voltam." e 2 ou 3 botões: **Voltar ao início · Me lembrar (só sem lembrete) · Mais uma rodada**.
+
+## 11. Feito em localhost (30/11, aguardando o Marcelo testar)
+
+| Pedido do Marcelo | Como ficou |
+|---|---|
+| Tirar a dica de teclado e a linha Pular · Corrigir · Arquivar | Saíram. Os atalhos de teclado continuam funcionando, só a dica sumiu |
+| Corrigir não pode sumir | Fica onde já estava, na folha do resultado: "Cartão errado? Corrigir", depois de responder |
+| "⋯" no topo (D10, opção A) | Ao lado do contador. Abre a folha "Este cartão": Pular, Favoritar, Arquivar, Enviar este cartão. A estrela e o ícone de enviar saíram de cima do cartão; um cartão favorito mostra a estrela pequena ao lado do tema |
+| D6: Estudar direto | O Estudar começa a rodada com a última escolha. Embaixo: "10 acertos · todos os temas · Mudar"; o "Mudar" abre a folha "Como estudar?" de antes. O evento `sessao_iniciada` ganhou `direto` |
+| D8: sai o "no chute" | Pergunta e resposta: Acertei · Errei. Alternativas, V/F e cálculo: só Continuar. No Progresso, "N no chute" só aparece se houver |
+| Pavão só às vezes | Só no fim da 1ª rodada de um baralho recebido ("Começar a estudar"). Nas outras sessões, o ícone simples |
+
+Arquivos: `src/ui/Sessao.tsx`, `src/ui/Inicio.tsx`, `src/ui/Importar.tsx`, `src/ui/App.tsx`, `src/ui/Progresso.tsx`, `src/ui/estilo.css`. 393 testes e typecheck ok. Conferido no navegador do agente (375×812, pelo IP da rede): baralho recebido → rodada de 5 → menu "⋯" → só Continuar ao acertar → fim com pavão → tela do baralho com o resumo → Estudar direto → Acertei · Errei.
+
+## 12. Fim da sessão: proposta objetiva (D9)
+
+Hoje o fim tem até 14 coisas: pavão, título, placar em frase, "% de acerto", nunca vistos, ofensiva (2 linhas), folga, quadro de conquista, Compartilhar, "Amanhã…" (2 frases), Me lembrar, Instalar, "Que tal mais cartões?" (com texto e botão), Mais uma rodada e Voltar ao início.
+
+### Proposta: uma frase de resultado, uma de amanhã, até 3 botões
+
+```
+            (ícone; pavão só na 1ª rodada do recebido)
+                     Meta atingida!
+             5 de 5 certos · (leque) 2 dias seguidos
+
+           Amanhã, 5 cartões voltam para revisar.
+
+             [        Mais uma rodada        ]
+             [   Me lembrar amanhã às 9h     ]   ← só sem lembrete
+                     Voltar ao início
+```
+
+| Elemento | Fica? | Como |
+|---|---|---|
+| Título | Sim | "Meta atingida!" ou "Rodada concluída" |
+| Placar + % de acerto | Junta numa linha | "5 de 5 certos" |
+| Ofensiva | Junta na mesma linha | "· 2 dias seguidos", só na 1ª sessão do dia |
+| Amanhã | Sim, uma frase | "Amanhã, 5 cartões voltam para revisar." |
+| Mais uma rodada | Sim | Botão principal (avançar) |
+| Me lembrar | Só sem lembrete | Botão secundário, já com a hora padrão (9h); toque abre a escolha de agenda de hoje |
+| Voltar ao início | Sim | Link (voltar) |
+
+### Para onde vai o que sai
+
+| Sai do fim | Vai para | Já existe lá? |
+|---|---|---|
+| Placar detalhado (erros, chutes, pulos) | Progresso → Acertos | Sim |
+| "Faltam N cartões que você nunca viu" | Tela do baralho ("10 nunca vistos") e o resumo do Estudar | Sim |
+| Texto da ofensiva ("Ofensiva começada. Volte amanhã…") | Selo da ofensiva na tela inicial, que abre sozinho quando a ofensiva muda (P123) | Sim |
+| Folga ganha | Selo da ofensiva | Sim |
+| Quadro "Conquista!" | Selo da ofensiva (abre sozinho com a conquista nova) e Progresso → Ofensiva e conquistas | Parcial: o selo precisa mostrar a conquista nova |
+| Compartilhar resultado / conquista | Selo da ofensiva ("Minha semana") e cada bloco do Progresso | Sim |
+| Instalar | Tela inicial e Preferências | Sim |
+| "Que tal mais cartões?" (IA) | Tela do baralho: Configurar baralho → Criar com IA, e a caixa "subir de nível" | Sim |
+| Mudar ou tirar o lembrete depois de criado | Preferências → "Lembrete diário" | **Não**: hoje só existe no fim. Precisa de uma linha nova em Preferências |
+
+### Decisões
+
+| # | Pergunta | Recomendação |
+|---|---|---|
+| D11 | O fim fica com o desenho acima (título, 1 linha de resultado, 1 de amanhã, até 3 botões)? | Sim |
+| D12 | A conquista nova passa a aparecer no selo da ofensiva, e não mais no fim? | Sim |
+| D13 | O lembrete ganha uma linha em Preferências (mudar a hora, tirar)? | Sim |
+| D14 | O confete continua quando bate a meta, ou só junto com o pavão? | Só junto com o pavão |
+
+## 13. Ajustes pedidos (30/11, segunda rodada)
+
+| Pedido | Situação |
+|---|---|
+| Tirar textos de apoio como "Ver o cartão" (alça da folha) e "Como foi?" (acima de Acertei · Errei) | Feito em localhost. Com a folha recolhida, a alça ainda diz "Ver o resultado", porque é a única pista para abrir de novo |
+| "Que tal mais cartões?" aparece toda hora | Regra proposta abaixo |
+| "Me lembrar todo dia" não precisa ser no fim da 1ª sessão; pode aparecer de vez em quando | Regra proposta abaixo |
+| Ordem do fim de sessão com foco em compartilhar | A mensagem do Marcelo foi cortada em "a ordem pode ser". Falta ele mandar a ordem |
+
+### Regra hoje e proposta: "Que tal mais cartões?"
+
+Hoje aparece em **todo** fim de sessão: se não há tema com poucos cartões nem tema fraco, cai num texto genérico ("Variar as perguntas ajuda a fixar…").
+
+| Quando aparece (proposta) | Por quê |
+|---|---|
+| A. O baralho acabou: não sobra cartão nunca visto e a pessoa acertou 80% ou mais na sessão | É quando faltam cartões de verdade |
+| B. 1ª sessão de um baralho que **a própria pessoa** criou com IA, com um tema de poucos cartões (regra de hoje, `temaComPoucosCartoes`) | O plano da IA deixou um tema curto. Num baralho recebido, não: quem recebeu não pediu aquele baralho |
+| Nunca: no fim de uma rodada qualquer, por tema fraco ou pelo texto genérico | Errar muito pede estudar mais os mesmos cartões, não criar outros |
+| No máximo 1 vez por baralho a cada 7 dias | Para não virar rotina |
+
+### Regra hoje e proposta: "Me lembrar todo dia"
+
+Hoje aparece em todo fim de sessão até o lembrete ser criado, inclusive na primeira.
+
+| Quando aparece (proposta) | Por quê |
+|---|---|
+| A partir do **2º dia** em que a pessoa estudou | Quem voltou num outro dia já mostrou interesse; na 1ª sessão é cedo |
+| No máximo 1 vez por semana, e 3 vezes no total ("Agora não" conta) | Mesmo critério do convite para instalar (`src/ui/instalar.ts`) |
+| Criado o lembrete, não aparece mais no fim. Mudar ou tirar fica em Preferências (D13) | — |
+
+### Decisões
+
+| # | Pergunta | Recomendação |
+|---|---|---|
+| D15 | Regra do "Que tal mais cartões?": só A e B, no máximo 1 vez por baralho a cada 7 dias? | Sim |
+| D16 | Regra do lembrete: a partir do 2º dia de estudo, 1 vez por semana, 3 vezes no total? | Sim |
+| D17 | Qual é a ordem do fim de sessão com foco em compartilhar? (a mensagem foi cortada) | — |
+
+## 14. Feito em localhost (30/11, terceira rodada; aguardando o Marcelo testar)
+
+Decisões: D15 e D16 ok. D17: o Marcelo achou que a ordem do fim melhora com as regras; pediu para fazer tudo (D11, D13 e D14 com a recomendação; D12 ajustado ao "foco em compartilhar": a conquista fica no fim, numa linha só, junto do Compartilhar).
+
+| O quê | Como ficou |
+|---|---|
+| Fim da sessão | Ícone (pavão e confete só na 1ª rodada do baralho recebido) · título ("Meta atingida!", "Rodada concluída" ou "Tempo esgotado") · **"5 de 5 certos · 1º dia de ofensiva"** (a ofensiva só na 1ª sessão do dia) · conquista numa linha, quando há · **Compartilhar** · "Amanhã, N cartões voltam para revisar." · lembrete e "Que tal mais cartões?" só pela regra · **Mais uma rodada** · Voltar ao início (link) |
+| Saíram do fim | Placar em frase, "% de acerto", tempo, "faltam N nunca vistos", texto longo da ofensiva, folga, convite para instalar, "Os cartões errados voltam primeiro…" |
+| "Que tal mais cartões?" (D15) | `motivoMaisCartoes` em `src/core/sugestao.ts`: baralho visto por inteiro com 80% ou mais, ou tema com poucos cartões na 1ª sessão de um baralho criado pela pessoa. No máximo 1 vez por baralho a cada 7 dias (`tatino-sugestao-ia`). Sem tema fraco e sem texto genérico |
+| "Me lembrar todo dia" (D16) | `deveOferecerLembrete` em `src/core/lembrete.ts`: a partir do 2º dia de estudo, 1 vez a cada 7 dias, 3 no total (`tatino-lembrete-oferta`) |
+| Lembrete em Preferências (D13) | Bloco "Lembrete diário": criar, trocar o horário ou "Não lembrar mais" (avisa para apagar o evento da agenda). Evento novo `lembrete_tirado` |
+| Textos de apoio | Saíram "Ver o cartão" e "Como foi?" |
+
+Testes novos em `src/core/regrasFim.test.ts` (12). 405 testes, typecheck e build ok. Conferido no navegador do agente (375×812): 1ª rodada do recebido (pavão, conquista, Compartilhar, amanhã, mais cartões, sem lembrete) → 2ª rodada (só resultado, Compartilhar e botões) → 2º dia simulado (aparece o lembrete) → rodada seguinte (não repete) → Preferências com e sem lembrete.
