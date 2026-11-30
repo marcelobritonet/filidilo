@@ -2,6 +2,12 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.50.2] — 2026-11-30
+
+### Correções
+
+- **A marca de favorito voltou para o canto do cartão.** Um toque marca ou desmarca o cartão, como antes da v3.50.0.
+
 ## [3.50.1] — 2026-11-30
 
 ### Correções

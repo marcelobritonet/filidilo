@@ -124,7 +124,7 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair
   const [terminou, setTerminou] = useState(false)
   // Livre: tocou em Terminar com poucas respostas; pergunta se quer sair sem concluir.
   const [avisoSair, setAvisoSair] = useState(false)
-  /** Menu "⋯" do topo: Favoritar, Arquivar e Enviar (e Pular no cálculo, que não tem o botão ao lado do Não sei). */
+  /** Menu "⋯" do topo: Arquivar e Enviar (e Pular no cálculo, que não tem o botão ao lado do Não sei). Favoritar é a estrela no cartão. */
   const [menu, setMenu] = useState(false)
 
   // Tempo de estudo da sessão (painel Seu progresso): só com a tela visível; grava uma vez, no fim ou ao sair.
@@ -403,7 +403,6 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair
             </h2>
             <div class="folha-corpo lista-menu">
               {cartao.tipo === 'calculo' && <button class="btn secundario" onClick={() => { setMenu(false); pular() }}>Pular</button>}
-              <button class="btn secundario" onClick={() => { setMenu(false); favoritar() }}>{favorito ? 'Tirar dos favoritos' : 'Favoritar'}</button>
               <button class="btn secundario" onClick={() => { setMenu(false); arquivar() }}>Arquivar</button>
               <button class="btn secundario" onClick={() => { setMenu(false); setEnviando(cartao) }}>Enviar este cartão</button>
             </div>
@@ -481,9 +480,13 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair
         <>
           <div class="meta-cartao">
             <span class="tema-chip">{nomeTema(baralho, cartao.tema)}</span>
-            {favorito && <IconeFavorito ligado colado />}
           </div>
-          <CartaoView key={`${pos}-${vez}-${cartao.id}`} cartao={cartao} acoes={acoes} semAlternativas={semAlt.has(cartao.id)} facil={!!baralho.objetivo?.nivel && (NIVEIS_COM_ALTERNATIVAS as readonly string[]).includes(baralho.objetivo.nivel)} distratores={respostasDoBaralho(baralho)} />
+          <div class="cartao-com-favorito">
+            <CartaoView key={`${pos}-${vez}-${cartao.id}`} cartao={cartao} acoes={acoes} semAlternativas={semAlt.has(cartao.id)} facil={!!baralho.objetivo?.nivel && (NIVEIS_COM_ALTERNATIVAS as readonly string[]).includes(baralho.objetivo.nivel)} distratores={respostasDoBaralho(baralho)} />
+            <button class="icone-btn botao-favorito" aria-pressed={favorito} aria-label={favorito ? 'Tirar dos favoritos' : 'Favoritar'} title={favorito ? 'Tirar dos favoritos' : 'Favoritar'} onClick={favoritar}>
+              <IconeFavorito ligado={favorito} colado />
+            </button>
+          </div>
           {corrigindo && <CorrigirCartao baralho={baralho} cartao={cartao} aoSalvar={corrigido} fechar={() => setCorrigindo(false)} corrigirEuMesmo={abrirEditor} />}
           {enviando && <EnviarModal conteudo={conteudoCartao(baralho, enviando)} onde="estudo" fechar={() => setEnviando(null)} />}
         </>
