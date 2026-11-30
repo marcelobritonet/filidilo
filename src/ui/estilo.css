@@ -1292,3 +1292,6 @@ details.bloco > summary { font-weight: 650; }
 .amanha-fim { margin: 8px 0 0; color: var(--text-muted); }
 .fim .link.voltar-fim { margin-top: 4px; }
 .conquista-linha .selo-conquista { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); margin-right: 4px; }
+/* Não sei e Pular lado a lado, antes de responder. */
+.nao-sei-pular { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.nao-sei-pular .btn { flex: 1; max-width: 160px; margin-top: 0; color: var(--text-muted); font-size: 15px; font-weight: 600; }

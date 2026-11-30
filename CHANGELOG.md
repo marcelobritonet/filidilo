@@ -2,6 +2,12 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.50.1] — 2026-11-30
+
+### Correções
+
+- **O botão Pular voltou para a tela do cartão.** Ele fica ao lado do "Não sei", antes de responder, e manda o cartão para o fim da rodada.
+
 ## [3.50.0] — 2026-11-30
 
 ### Novidades

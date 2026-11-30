@@ -60,6 +60,8 @@ export interface Acoes {
   avaliar: (n: Nota, chute?: boolean) => void
   /** Sem ela (no desafio recebido), o botão "Corrigir" não aparece. */
   corrigir?: () => void
+  /** Pular o cartão (ele volta no fim da fila). Sem ela (no desafio recebido), o Pular não aparece. */
+  pular?: () => void
 }
 
 function BotaoCorrigir({ acoes }: { acoes: Acoes }) {
@@ -122,7 +124,7 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair
   const [terminou, setTerminou] = useState(false)
   // Livre: tocou em Terminar com poucas respostas; pergunta se quer sair sem concluir.
   const [avisoSair, setAvisoSair] = useState(false)
-  /** Menu "⋯" do topo: Pular, Favoritar, Arquivar e Enviar ficam fora da tela do cartão. */
+  /** Menu "⋯" do topo: Favoritar, Arquivar e Enviar (e Pular no cálculo, que não tem o botão ao lado do Não sei). */
   const [menu, setMenu] = useState(false)
 
   // Tempo de estudo da sessão (painel Seu progresso): só com a tela visível; grava uma vez, no fim ou ao sair.
@@ -286,7 +288,7 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair
     window.scrollTo(0, 0)
   }
 
-  const acoes: Acoes = { avaliar, corrigir: () => { evento('corrigir_aberto', { onde: 'estudo' }); setCorrigindo(true) } }
+  const acoes: Acoes = { avaliar, pular, corrigir: () => { evento('corrigir_aberto', { onde: 'estudo' }); setCorrigindo(true) } }
   const sairDaSessao = () => {
     if (cartao) evento('sessao_abandonada', { respondidos, por: porTempo ? 'tempo' : livre ? 'livre' : 'acertos' })
     sair()
@@ -400,7 +402,7 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair
               Este cartão
             </h2>
             <div class="folha-corpo lista-menu">
-              <button class="btn secundario" onClick={() => { setMenu(false); pular() }}>Pular</button>
+              {cartao.tipo === 'calculo' && <button class="btn secundario" onClick={() => { setMenu(false); pular() }}>Pular</button>}
               <button class="btn secundario" onClick={() => { setMenu(false); favoritar() }}>{favorito ? 'Tirar dos favoritos' : 'Favoritar'}</button>
               <button class="btn secundario" onClick={() => { setMenu(false); arquivar() }}>Arquivar</button>
               <button class="btn secundario" onClick={() => { setMenu(false); setEnviando(cartao) }}>Enviar este cartão</button>
@@ -722,11 +724,21 @@ function BotoesNota({ avaliar, acertou }: { avaliar: (n: Nota, chute?: boolean) 
 }
 
 /** "Não sei": mostra a resposta e conta como erro. Fica fora da resposta, antes de revelar. */
-function BotaoNaoSei({ tipo, aoTocar }: { tipo: Cartao['tipo']; aoTocar: () => void }) {
-  return (
+function BotaoNaoSei({ tipo, aoTocar, pular }: { tipo: Cartao['tipo']; aoTocar: () => void; pular?: () => void }) {
+  const naoSei = (
     <button class="btn terciario nao-sei" onClick={() => { evento('nao_sei', { tipo }); aoTocar() }}>
       Não sei
     </button>
+  )
+  if (!pular) return naoSei
+  // Pular ao lado do Não sei (pedido de quem testou, depois da v3.50.0).
+  return (
+    <div class="nao-sei-pular">
+      {naoSei}
+      <button class="btn terciario pular" onClick={pular}>
+        Pular
+      </button>
+    </div>
   )
 }
 
@@ -835,7 +847,7 @@ function Colunas({ c, acoes }: { c: CartaoColunas; acoes: Acoes }) {
           <button class="btn principal" disabled={!completo} onClick={() => setConferido(true)}>
             Conferir
           </button>
-          <BotaoNaoSei tipo={c.tipo} aoTocar={() => setNaoSabia(true)} />
+          <BotaoNaoSei tipo={c.tipo} pular={acoes.pular} aoTocar={() => setNaoSabia(true)} />
         </>
       )}
       {respondeu && (
@@ -910,7 +922,7 @@ function Lacunas({ c, acoes, facil, distratores }: { c: CartaoLacunas; acoes: Ac
             <button class="btn principal virar" onClick={mostrar}>
               Mostrar resposta
             </button>
-            <BotaoNaoSei tipo={c.tipo} aoTocar={() => { setNaoSabia(true); mostrar() }} />
+            <BotaoNaoSei tipo={c.tipo} pular={acoes.pular} aoTocar={() => { setNaoSabia(true); mostrar() }} />
           </>
         )}
         {virado && (
@@ -944,7 +956,7 @@ function Lacunas({ c, acoes, facil, distratores }: { c: CartaoLacunas; acoes: Ac
                 </button>
               ))}
             </div>
-            <BotaoNaoSei tipo={c.tipo} aoTocar={() => setNaoSabia(true)} />
+            <BotaoNaoSei tipo={c.tipo} pular={acoes.pular} aoTocar={() => setNaoSabia(true)} />
           </>
         )
       })()}
@@ -996,7 +1008,7 @@ function Conceito({ c, acoes, verso, frente: frenteDada, rotulo = 'Pergunta' }: 
           <button class="btn principal virar" onClick={() => setVirado(true)}>
             Mostrar resposta
           </button>
-          <BotaoNaoSei tipo={c.tipo} aoTocar={() => { setNaoSabia(true); setVirado(true) }} />
+          <BotaoNaoSei tipo={c.tipo} pular={acoes.pular} aoTocar={() => { setNaoSabia(true); setVirado(true) }} />
         </>
       )}
       {virado && (
@@ -1046,7 +1058,7 @@ function Escolha(props: { c: Cartao; pergunta: string; opcoes: string[]; correta
         })}
       </div>
       {!respondeu && (
-        <BotaoNaoSei tipo={c.tipo} aoTocar={() => setEscolhida(-1)} />
+        <BotaoNaoSei tipo={c.tipo} pular={acoes.pular} aoTocar={() => setEscolhida(-1)} />
       )}
       {respondeu && (
         <Folha
