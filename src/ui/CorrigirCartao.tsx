@@ -2,6 +2,7 @@ import { evento } from '../core/telemetria'
 import { useMemo, useState } from 'preact/hooks'
 import { gravarCartao } from '../core/cartoes'
 import { lerCartaoCorrigido, montarPedidoCorrecao } from '../core/ia/corrigir'
+import { avisoInstrucao, telemetriaInstrucao, type InstrucaoLida } from '../core/ia/versoes'
 import type { Baralho, Cartao } from '../core/types'
 import { AbrirIA } from './AbrirIA'
 import { Conteudo } from './Revisar'
@@ -15,7 +16,7 @@ export function CorrigirCartao({ baralho, cartao, aoSalvar, fechar, corrigirEuMe
   const [problema, setProblema] = useState('')
   const [copiado, setCopiado] = useState<'' | 'ok' | 'erro'>('')
   const [resposta, setResposta] = useState('')
-  const [lido, setLido] = useState<{ cartao: Cartao; erros: string[] } | null>(null)
+  const [lido, setLido] = useState<{ cartao: Cartao; erros: string[]; instrucao: InstrucaoLida } | null>(null)
   const [erro, setErro] = useState('')
   const [salvando, setSalvando] = useState(false)
   const pedido = useMemo(() => montarPedidoCorrecao(baralho, cartao, problema, baralho.objetivo), [baralho, cartao, problema])
@@ -41,7 +42,7 @@ export function CorrigirCartao({ baralho, cartao, aoSalvar, fechar, corrigirEuMe
   const salvar = async () => {
     if (!lido || lido.erros.length) return
     setSalvando(true)
-    evento('corrigir_salvo', { tipo: lido.cartao.tipo })
+    evento('corrigir_salvo', { tipo: lido.cartao.tipo, ...telemetriaInstrucao(lido.instrucao) })
     const b = await gravarCartao(baralho, lido.cartao)
     aoSalvar(lido.cartao, b)
   }
@@ -96,6 +97,7 @@ export function CorrigirCartao({ baralho, cartao, aoSalvar, fechar, corrigirEuMe
                 <Conteudo c={lido.cartao} />
               </div>
             </div>
+            {avisoInstrucao(lido.instrucao) && <p class="aviso-nivel" role="status">{avisoInstrucao(lido.instrucao)}</p>}
             {lido.erros.length > 0 && (
               <ul class="problemas" role="alert">
                 {lido.erros.map((e) => (

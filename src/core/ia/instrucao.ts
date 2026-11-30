@@ -4,8 +4,9 @@ import type { Baralho, Cartao, Objetivo, Tema } from '../types'
 import { infoNivel } from '../types'
 import { jaCobertos } from './cobertos'
 import { textoProporcaoExata, textoProporcaoPorcentagem } from './proporcao'
+import { codigoInstrucao, regraCodigo, type TipoInstrucao } from './versoes'
 
-export const VERSAO_INSTRUCAO = 19
+export { VERSAO_INSTRUCAO } from './versoes'
 
 export type Origem = 'arquivo' | 'texto' | 'tema'
 export type Mistura = 'misto' | 'teoria' | 'calculo'
@@ -138,13 +139,13 @@ export const REGRA_COLUNAS = `- "colunas" (ligar colunas): "frente" (o comando, 
 export const REGRA_CONCEITO_VF = `- "conceito": "frente" (pergunta), "verso" (resposta) e "outrasFrentes" (3 ou 4 outros enunciados da mesma pergunta; veja "Variações").
 - "vf": "frente" (afirmação), "resposta" (true ou false) e "variantes" (3 ou 4 outras afirmações sobre o mesmo fato, cada uma { "frente", "resposta", "explicacao" }). Misture verdadeiras e falsas: pelo menos uma variante com a resposta oposta à da principal. Toda afirmação falsa, a principal ou uma variante, precisa de "explicacao" dizendo o que está errado.`
 
-export const REGRA_ASSOCIACAO = `- "associacao": "frente" (pergunta), "outrasFrentes" (3 ou 4 outros enunciados da mesma pergunta), "opcoes" (1 certa e até 12 erradas plausíveis, sem repetir), "correta" (índice da certa, começando em 0) e "outrasFormas" (lista com até 2 outras formas de dizer a resposta certa, com palavras diferentes e o mesmo sentido; pode ficar vazia). Crie só erradas boas: da mesma categoria da certa e que alguém que estuda poderia escolher. Se o assunto não tiver 12 assim (ex.: as 6 peças do xadrez), crie as que houver, no mínimo 5: é melhor 6 erradas boas que 12 com itens fracos ou de outra categoria (luas numa pergunta sobre planetas, grupos de outra época). A certa tem de 1 a 3 formas: a principal e, só quando houver uma boa, até 2 outras. Cada outra forma tem o tamanho da certa e só diz o mesmo de outro jeito ("Mantém a velocidade" → "Segue com velocidade constante"): nunca acrescente descrição ("Júpiter, o gigante gasoso"). As formas da certa têm a mesma construção das erradas: mesma classe de palavra, mesmo tempo verbal, mesmo começo (se as erradas começam com um verbo no gerúndio, como "Atravessando…", as formas da certa também; se as erradas não têm artigo nem símbolo entre parênteses, as formas também não têm). Quem não sabe a resposta não pode achá-la pelo jeito da frase. Resposta que é um nome (de pessoa, grupo, lugar, planeta, obra, lei, batalha, documento) não tem outra forma: deixe "outrasFormas" vazio. Inventar uma entrega a resposta: "Grupo jacobino" entre "Girondinos", "Bonapartistas"…; "Confronto de Waterloo" entre "Batalha de Austerlitz", "Batalha de Jena"…; "O planeta onde vivemos" entre "Marte", "Vênus"… Nas outras respostas, confira cada forma: ponha-a no lugar da certa, junto com 3 erradas, e veja se ela começa diferente, tem mais palavras ou outro número (singular ou plural). Se destoar, tire-a: uma forma só é melhor que uma que destoa. O app mostra 4 de cada vez (uma das formas da certa e 3 erradas sorteadas), então nenhuma errada pode ser obviamente absurda e nenhuma forma da certa pode ser maior nem mais detalhada que as erradas. Varie a posição da correta. Confira cada errada: nenhuma pode também responder à pergunta, nem num caso particular.`
+export const REGRA_ASSOCIACAO = `- "associacao": "frente" (pergunta que se responde sem ver as opções; veja "Enunciado que vale sem as alternativas"), "outrasFrentes" (3 ou 4 outros enunciados da mesma pergunta, com a mesma exigência), "opcoes" (1 certa e até 12 erradas plausíveis, sem repetir), "correta" (índice da certa, começando em 0) e "outrasFormas" (lista com até 2 outras formas de dizer a resposta certa, com palavras diferentes e o mesmo sentido; pode ficar vazia). Crie só erradas boas: da mesma categoria da certa e que alguém que estuda poderia escolher. Se o assunto não tiver 12 assim (ex.: as 6 peças do xadrez), crie as que houver, no mínimo 5: é melhor 6 erradas boas que 12 com itens fracos ou de outra categoria (luas numa pergunta sobre planetas, grupos de outra época). A certa tem de 1 a 3 formas: a principal e, só quando houver uma boa, até 2 outras. Cada outra forma tem o tamanho da certa e só diz o mesmo de outro jeito ("Mantém a velocidade" → "Segue com velocidade constante"): nunca acrescente descrição ("Júpiter, o gigante gasoso"). As formas da certa têm a mesma construção das erradas: mesma classe de palavra, mesmo tempo verbal, mesmo começo (se as erradas começam com um verbo no gerúndio, como "Atravessando…", as formas da certa também; se as erradas não têm artigo nem símbolo entre parênteses, as formas também não têm). Quem não sabe a resposta não pode achá-la pelo jeito da frase. Resposta que é um nome (de pessoa, grupo, lugar, planeta, obra, lei, batalha, documento) não tem outra forma: deixe "outrasFormas" vazio. Inventar uma entrega a resposta: "Grupo jacobino" entre "Girondinos", "Bonapartistas"…; "Confronto de Waterloo" entre "Batalha de Austerlitz", "Batalha de Jena"…; "O planeta onde vivemos" entre "Marte", "Vênus"… Nas outras respostas, confira cada forma: ponha-a no lugar da certa, junto com 3 erradas, e veja se ela começa diferente, tem mais palavras ou outro número (singular ou plural). Se destoar, tire-a: uma forma só é melhor que uma que destoa. O app mostra 4 de cada vez (uma das formas da certa e 3 erradas sorteadas), então nenhuma errada pode ser obviamente absurda e nenhuma forma da certa pode ser maior nem mais detalhada que as erradas. Varie a posição da correta. Confira cada errada: nenhuma pode também responder à pergunta, nem num caso particular.`
 
 /** Regras de cada tipo de cartão. Usadas pela instrução de cartões e pela de planejamento (plano.ts). `fonte` é o trecho JSON da fonte. */
 export function regrasTipos(fonte: string): string {
   return `Cada cartão tem "id" (curto e único, ex.: "c1"), "tipo", "tema" (o id de um tema), "explicacao" (curta, opcional) e ${fonte}. Por tipo:
 ${REGRA_CONCEITO_VF}
-- Nunca ponha alternativas (A, B, C…) dentro de "frente" ou "verso": pergunta com alternativas é sempre "associacao", com cada alternativa em "opcoes". Questão que já vem com alternativas (de prova, de lista) é a exceção à regra abaixo: use só as alternativas dela, sem criar erradas novas, e sem "outrasFormas". Ela pode ganhar "outrasFrentes".
+- Nunca ponha alternativas (A, B, C…) dentro de "frente" ou "verso": pergunta com alternativas é sempre "associacao", com cada alternativa em "opcoes". Questão que já vem com alternativas (de prova, de lista) é a exceção à regra abaixo: use só as alternativas dela, sem criar erradas novas, e sem "outrasFormas". Ela pode ganhar "outrasFrentes", e leva "soComOpcoes": true quando o enunciado dela só faz sentido com a lista (veja "Enunciado que vale sem as alternativas").
 ${REGRA_ASSOCIACAO}
 - "lacunas": "frente" com ____ no lugar de cada palavra a completar (ex.: "A Terra gira em torno do ____.") e "respostas", uma por lacuna, na ordem. Use "/" para sinônimos aceitos ("Sol/astro-rei"). A frase precisa fazer sentido completa. Cada lacuna precisa ter uma resposta certa clara (mais os sinônimos); se várias palavras diferentes completassem bem, reescreva a frase.
 ${REGRA_COLUNAS}
@@ -193,15 +194,34 @@ O que a pessoa vê antes de responder ("frente", cada enunciado de "outrasFrente
 Teste cada cartão: leia só o que a pessoa vê antes de responder e pergunte "dá para acertar sem saber o conteúdo?". Se der, reescreva a pergunta.`
 }
 
+/**
+ * O enunciado de alternativas precisa valer sem elas (P161): depois de 2 acertos seguidos o app esconde as opções.
+ * Vai em todas as instruções que criam ou mexem em cartões de alternativas.
+ * `existentes`: renovação e correção de cartões que a pessoa já tem; aí o cartão que não tem conserto fica com as alternativas.
+ */
+export function regraEnunciadoSozinho(existentes = false): string {
+  const fora = existentes
+    ? 'Vale o mesmo para o cartão que já existe e cujo fato só dá para perguntar com a lista, porque pelo lado positivo haveria várias respostas certas ("Qual NÃO é um gás nobre?" viraria "Qual é um gás nobre?"): mantenha a "frente" como está, ponha "soComOpcoes": true e não crie "outrasFrentes". Use isso só quando não houver pergunta direta com uma resposta só.'
+    : 'Fora dessa exceção, não use "soComOpcoes".'
+  return `## Enunciado que vale sem as alternativas
+Quando a pessoa acerta um cartão de "associacao" duas vezes seguidas, o app passa a mostrar só o enunciado, SEM as opções: ela pensa na resposta, toca em "Mostrar resposta" e confere com a certa. Por isso, cada enunciado de "associacao" (a "frente" e cada um de "outrasFrentes") é uma pergunta completa, que quem sabe o conteúdo responde de cabeça, com uma resposta só:
+- Não cite a lista. Nada de "qual das alternativas", "qual das opções", "qual destes", "qual dos seguintes", "a seguir", "abaixo", "assinale", "marque" nem "é correto afirmar", e nada de "qual descrição", "qual frase" ou "qual afirmação" (pergunte direto). Errado: "Qual das alternativas descreve a mitose?", "Qual frase resume a mitose?". Certo: "O que acontece com a célula na mitose?". Errado: "Qual destes planetas é o maior do Sistema Solar?". Certo: "Qual é o maior planeta do Sistema Solar?"
+- Não pergunte pelo que NÃO é, pela exceção, pela incorreta ou pela falsa ("Qual NÃO é um gás nobre?", "Todos são mamíferos, exceto:"): sem a lista, a resposta pode ser qualquer coisa. Pergunte o fato pelo lado positivo, ou use "vf".
+- Não deixe a pergunta tão aberta que só a lista feche a resposta. Errado: "Qual é uma característica dos mamíferos?" (há várias). Certo: "Como os mamíferos alimentam os filhotes recém-nascidos?"
+- A resposta certa também vale sozinha: nunca "Todas as anteriores", "Nenhuma das anteriores", "A e B" ou "As duas primeiras".
+Teste cada enunciado: cubra as opções e responda de cabeça. Se a resposta que vem é a certa (com estas ou com outras palavras), está bom. Se vier "depende", "de qual lista?" ou mais de uma resposta possível, reescreva o enunciado.
+Exceção: questão que já vem com alternativas (de prova, de lista). A "frente" fica com as palavras originais; se ela só fizer sentido com a lista ("Assinale a alternativa incorreta", "Qual das opções…", "exceto"), ponha "soComOpcoes": true no cartão, e o app nunca esconde as alternativas dele. Cartão com "soComOpcoes": true não leva "outrasFrentes": outro enunciado acabaria pedindo outra resposta. Se a "frente" original já vale sem a lista, não marque nada, e os "outrasFrentes" que você criar seguem a regra acima. ${fora}`
+}
+
 /** Regras de formato do texto (LaTeX, negrito) e de entrega do JSON. Usadas pelas instruções de cartões e de plano. */
 export function regrasTextoJson(): string {
   return `- Fórmulas podem ir entre $...$ em LaTeX, sempre com os dois $. **Negrito** com dois asteriscos é permitido. Nada de HTML.
-- Antes de responder, revise cada cartão como um professor que corrige prova: a resposta marcada está certa? A pergunta parte de uma premissa possível? O enunciado entrega a resposta? Se achar erro, corrija o cartão ou tire-o. Nunca deixe no texto dúvidas ou correções ("Espere", "vamos corrigir").
+- Antes de responder, revise cada cartão como um professor que corrige prova: a resposta marcada está certa? A pergunta parte de uma premissa possível? O enunciado entrega a resposta? O enunciado de "associacao" se responde sem ver as opções? Se achar erro, corrija o cartão ou tire-o. Nunca deixe no texto dúvidas ou correções ("Espere", "vamos corrigir").
 
 ## Entrega
 ${regraEntrega()}
 - Antes de responder, confira se o JSON abre num parser.
-- Se não couber numa resposta só, divida em blocos de até 15 cartões, cada bloco um JSON completo no mesmo formato (com "temas" e "cartoes"). Avise no fim que há mais blocos.`
+- Se não couber numa resposta só, divida em blocos de até 15 cartões, cada bloco um JSON completo no mesmo formato (com "instrucao", "temas" e "cartoes"). Avise no fim que há mais blocos.`
 }
 
 /** Como entregar o JSON: bloco único na conversa, escapes certos. Também vai no pedido de correção e no Corrigir cartão. */
@@ -287,10 +307,13 @@ ${objetivo}## Temas
 ${temasTexto(p)}
 
 ${coberturaSecao}## Formato da resposta
-Um objeto JSON com "temas" e "cartoes":
-{ "temas": [ { "id": "...", "nome": "..." } ], "cartoes": [ ... ] }
+Um objeto JSON com "instrucao", "temas" e "cartoes":
+{ "instrucao": "${codigoInstrucao('criar')}", "temas": [ { "id": "...", "nome": "..." } ], "cartoes": [ ... ] }
+${regraCodigo('criar')}
 
 ${regrasTipos(fonte)}
+
+${regraEnunciadoSozinho()}
 
 ${regraNaoEntregar()}
 
@@ -329,10 +352,13 @@ ${REGRA_COLUNAS}
 
 ${regraVariacoes()}
 
+${regraEnunciadoSozinho()}
+
 ${regraRespostaCurta()}
 
 ## Entrega
-Depois da quantidade, responda SOMENTE com um objeto JSON {"temas": [...], "cartoes": [...]}, sem texto antes ou depois.
+Depois da quantidade, responda SOMENTE com um objeto JSON {"instrucao": "${codigoInstrucao('criar')}", "temas": [...], "cartoes": [...]}, sem texto antes ou depois.
+${regraCodigo('criar')}
 ${regraEntrega()}
 `
 }
@@ -369,17 +395,21 @@ ${p.texto.trim()}
   - "opcoes": o texto de cada alternativa, sem a letra, na ordem original. Use só as alternativas originais: não crie erradas novas.
   - "correta": o índice (começando em 0) da alternativa certa segundo o gabarito, que pode estar junto da questão ou numa lista no fim ("31-B", "Gabarito: B").
   - Sem gabarito, resolva a questão com conhecimento consolidado, marque a certa e diga em "explicacao" por que ela é a certa. Nunca mande uma questão de múltipla escolha para "naoConvertidos" por falta de gabarito.
-  - Não use "outrasFormas" aqui: as alternativas já vêm da questão, e uma outra forma da certa (mais longa ou com palavras da pergunta) entregaria a resposta. Crie só "outrasFrentes" (outros enunciados da mesma pergunta, que funcionem com as mesmas alternativas).
+  - Não use "outrasFormas" aqui: as alternativas já vêm da questão, e uma outra forma da certa (mais longa ou com palavras da pergunta) entregaria a resposta. Crie só "outrasFrentes" (outros enunciados da mesma pergunta, que funcionem com as mesmas alternativas e também sem elas).
+  - Se a pergunta original só faz sentido com a lista à vista ("Assinale a alternativa incorreta", "Qual das opções…", "exceto"), mantenha-a como está, ponha "soComOpcoes": true no cartão e não crie "outrasFrentes" (veja "Enunciado que vale sem as alternativas").
 - Fora as questões de múltipla escolha, crie as variações de cada tipo (veja "Variações"): "outrasFrentes" e, no V/F, "variantes". Elas só reescrevem o que o item já diz, sem acrescentar fato novo; a resposta continua a da pessoa.
 - A "frente" é a pergunta da pessoa: não a troque por outra. No tipo "conceito" (pergunta aberta), não crie "outrasFrentes": outro enunciado costuma pedir outra coisa que não a resposta que a pessoa escreveu (ex.: pedir o nome quando ela respondeu com a definição).
 - Se um item não couber em nenhum tipo ou não tiver resposta (fora a questão de múltipla escolha sem gabarito, que você resolve), não crie cartão para ele: liste o texto dele em "naoConvertidos".
 - Se o item tiver fonte (página, aula), mantenha; senão use "Perguntas próprias".
 
 ${coberturaSecao}## Formato da resposta
-{ ${baralhoFormato}"temas": [ { "id": "...", "nome": "..." } ], "cartoes": [ ... ], "naoConvertidos": [ "texto do item que ficou de fora" ] }
+{ "instrucao": "${codigoInstrucao('formatar')}", ${baralhoFormato}"temas": [ { "id": "...", "nome": "..." } ], "cartoes": [ ... ], "naoConvertidos": [ "texto do item que ficou de fora" ] }
+${regraCodigo('formatar')}
 ${baralhoRegra}Crie de 2 a 8 temas que organizem os itens (id em minúsculas, sem acento, com hífens).
 
 ${regrasTipos(fonte)}
+
+${regraEnunciadoSozinho()}
 
 ${regraNaoEntregar()}
 
@@ -394,11 +424,13 @@ ${JSON.stringify(EXEMPLOS, null, 1)}
 `
 }
 
-/** Mensagem para colar no Gemini quando alguns cartões vieram com problema. */
-export function montarCorrecao(problemas: { id: string; erros: string[] }[], erroGeral?: string): string {
+/** Mensagem para colar na IA quando alguns cartões vieram com problema. `tipo` é a instrução da conversa: o código dela volta na correção. */
+export function montarCorrecao(problemas: { id: string; erros: string[] }[], erroGeral?: string, tipo?: TipoInstrucao): string {
+  const codigo = tipo ? `"instrucao": "${codigoInstrucao(tipo)}", ` : ''
+  const formato = tipo === 'renovar' ? `{${codigo}"cartoes": [...]}` : `{${codigo}"temas": [...], "cartoes": [...]}`
   const linhas = ['Alguns cartões da sua resposta não passaram na validação do app Filidilo.']
   if (erroGeral) linhas.push(`Problema geral: ${erroGeral}`)
   for (const p of problemas) linhas.push(`- Cartão "${p.id}": ${p.erros.join('; ')}`)
-  linhas.push('', 'Corrija e devolva SOMENTE um bloco JSON no mesmo formato ({"temas": [...], "cartoes": [...]}), apenas com os cartões corrigidos.', regraEntrega())
+  linhas.push('', `Corrija e devolva SOMENTE um bloco JSON no mesmo formato (${formato}), apenas com os cartões corrigidos.`, regraEntrega())
   return linhas.join('\n')
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'preact/hooks'
 import { renovarCartoes } from '../core/cartoes'
 import { montarCorrecao } from '../core/ia/instrucao'
 import { cartoesParaRenovar, juntarRenovacao, lerRenovacao, montarRenovacao, resumoPorTema, TAMANHO_BLOCO, type RenovacaoLida } from '../core/ia/renovar'
+import { avisoInstrucao, codigoInstrucao, telemetriaInstrucao } from '../core/ia/versoes'
 import { evento } from '../core/telemetria'
 import type { Baralho } from '../core/types'
 import type { Navegacao } from './App'
@@ -45,7 +46,7 @@ export function RenovarCartoes({ baralho, nav }: { baralho: Baralho; nav: Navega
     try {
       await navigator.clipboard.writeText(texto)
       setCopiado(qual)
-      if (qual === 'pedido') evento('renovar_bloco_copiado', { bloco: feitos + 1, cartoes: bloco.length, primeiro: feitos === 0 })
+      if (qual === 'pedido') evento('renovar_bloco_copiado', { bloco: feitos + 1, cartoes: bloco.length, primeiro: feitos === 0, versao_instrucao: codigoInstrucao('renovar') })
     } catch {
       setCopiado('erro')
     }
@@ -67,7 +68,7 @@ export function RenovarCartoes({ baralho, nav }: { baralho: Baralho; nav: Navega
       setDesmarcados(new Set())
       setErroLeitura('')
       setResposta('')
-      evento('renovar_lido', { cartoes: r.renovados.length, novos: r.novos.length, erros: [...r.renovados, ...r.novos].filter((x) => x.erros.length).length, faltando: r.faltando.length })
+      evento('renovar_lido', { cartoes: r.renovados.length, novos: r.novos.length, erros: [...r.renovados, ...r.novos].filter((x) => x.erros.length).length, faltando: r.faltando.length, ...telemetriaInstrucao(r.instrucao) })
       conf.abrir()
     } catch (e) {
       setErroLeitura((e as Error).message)
@@ -101,7 +102,7 @@ export function RenovarCartoes({ baralho, nav }: { baralho: Baralho; nav: Navega
     if (!escolhidos.length && !novosEscolhidos.length) return
     setSalvando(true)
     await renovarCartoes(baralho, escolhidos.map((r) => r.cartao), novosEscolhidos.map((n) => n.cartao))
-    evento('renovar_salvo', { cartoes: escolhidos.length, novos: novosEscolhidos.length, desmarcados: validos.length + novosValidos.length - escolhidos.length - novosEscolhidos.length, bloco: feitos + 1 })
+    evento('renovar_salvo', { ...(lida ? telemetriaInstrucao(lida.instrucao) : {}), cartoes: escolhidos.length, novos: novosEscolhidos.length, desmarcados: validos.length + novosValidos.length - escolhidos.length - novosEscolhidos.length, bloco: feitos + 1 })
     nav.mudou()
     nav.avisar({ texto: `${plural(escolhidos.length, 'cartão renovado', 'cartões renovados')}${novosEscolhidos.length ? ` e ${plural(novosEscolhidos.length, 'novo', 'novos')}` : ''}.` })
     conf.fechar(() => {
@@ -127,6 +128,7 @@ export function RenovarCartoes({ baralho, nav }: { baralho: Baralho; nav: Navega
 
       {conf.conferindo && lida ? (
         <section class="bloco passo conferencia" aria-live="polite">
+          {avisoInstrucao(lida.instrucao) && <p class="aviso-nivel" role="status">{avisoInstrucao(lida.instrucao)}</p>}
           <p>
             {plural(validos.length, 'cartão renovado', 'cartões renovados')}
             {novosValidos.length > 0 && <>, {plural(novosValidos.length, 'cartão novo', 'cartões novos')}</>}
@@ -147,7 +149,7 @@ export function RenovarCartoes({ baralho, nav }: { baralho: Baralho; nav: Navega
                   </li>
                 ))}
               </ul>
-              <button class="btn secundario" onClick={() => copiar(montarCorrecao(comErro), 'correcao')}>
+              <button class="btn secundario" onClick={() => copiar(montarCorrecao(comErro, undefined, 'renovar'), 'correcao')}>
                 {copiado === 'correcao' ? '✓ Pedido de correção copiado' : 'Copiar pedido de correção'}
               </button>
               <p class="dica">Cole na mesma conversa com a IA e cole a nova resposta aqui.</p>
@@ -204,7 +206,7 @@ export function RenovarCartoes({ baralho, nav }: { baralho: Baralho; nav: Navega
       ) : !temaId ? (
         <section class="bloco passo">
           <p class="dica">
-            A IA acrescenta aos cartões que você já tem outros enunciados, outras formas da resposta certa e outras alternativas, para eles não voltarem sempre iguais. O progresso de cada cartão continua.
+            A IA acrescenta aos cartões que você já tem outros enunciados, outras formas da resposta certa e outras alternativas, para eles não voltarem sempre iguais, e reescreve as perguntas que só fazem sentido com as alternativas à vista. O progresso de cada cartão continua.
           </p>
           {faltamTotal === 0 ? (
             <p class="resultado ok" role="status">✓ Todos os cartões deste baralho já estão renovados.</p>

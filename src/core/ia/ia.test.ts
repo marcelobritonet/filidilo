@@ -126,7 +126,7 @@ describe('lendo a resposta', () => {
 
 describe('instrução v3 (objetivo e cobertos)', () => {
   it('versão 3', () => {
-    expect(VERSAO_INSTRUCAO).toBe(19)
+    expect(VERSAO_INSTRUCAO).toBe(20)
   })
 
   it('outras formas da certa: de 1 a 3, e nenhuma para nomes (teste no ChatGPT)', () => {

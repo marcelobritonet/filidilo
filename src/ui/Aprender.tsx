@@ -5,6 +5,7 @@ import { montarCorrecao, montarInstrucaoFormatacao } from '../core/ia/instrucao'
 import { EXEMPLO_PLANO, montarPlano, VERSAO_PLANO } from '../core/ia/plano'
 import { contarTipos } from '../core/ia/proporcao'
 import { extrairJson, lerPlano, parecePerguntas, type PlanoLido } from '../core/ia/resposta'
+import { avisoInstrucao, codigoInstrucao, telemetriaInstrucao } from '../core/ia/versoes'
 import { evento } from '../core/telemetria'
 import { NIVEIS, type Baralho, type Cartao, type Nivel, type Objetivo } from '../core/types'
 import type { Navegacao } from './App'
@@ -86,7 +87,7 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
       await navigator.clipboard.writeText(conteudo)
       setFalha(null)
       setCopiado(qual)
-      evento('ia_copiado', { qual: qual === 'instrucao' ? (formatar ? 'formatacao' : 'plano') : 'correcao', origem: formatar ? 'perguntas' : (origemMaterial ?? 'tema'), modo })
+      evento('ia_copiado', { qual: qual === 'instrucao' ? (formatar ? 'formatacao' : 'plano') : 'correcao', origem: formatar ? 'perguntas' : (origemMaterial ?? 'tema'), modo, versao_instrucao: codigoInstrucao(formatar ? 'formatar' : 'plano') })
     } catch {
       setCopiado('')
       setFalha({ qual, texto: conteudo })
@@ -120,6 +121,7 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
         com_baralho: !!r.baralho.objetivo,
         modo,
         versao_plano: VERSAO_PLANO,
+        ...telemetriaInstrucao(r.instrucao),
         // P141: quantos de cada tipo vieram, para ver se as IAs cumprem a proporção pedida.
         ...contarTipos(r.cartoes.map((c) => c.cartao)),
       })
@@ -192,6 +194,7 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
       desmarcados: validos.length - escolhidos.length,
       nivel: cfg.nivel || 'nenhum',
       modo,
+      ...telemetriaInstrucao(lido.instrucao),
     })
     await salvar(b)
     // Criar baralho guarda uma folga da ofensiva (uma por dia, até 2).
@@ -218,6 +221,7 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
 
       {conf.conferindo && lido ? (
         <Conferencia
+          aviso={avisoInstrucao(lido.instrucao)}
           topo={
             <>
               <p>
@@ -258,7 +262,7 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
           desmarcados={desmarcados}
           alternar={alternar}
           nivel={cfg.nivel}
-          copiarCorrecao={() => copiar(montarCorrecao(comErro.map((c) => ({ id: c.idIA, erros: c.erros }))), 'correcao')}
+          copiarCorrecao={() => copiar(montarCorrecao(comErro.map((c) => ({ id: c.idIA, erros: c.erros })), undefined, formatar ? 'formatar' : 'plano'), 'correcao')}
           correcaoCopiada={copiado === 'correcao'}
           falhaCorrecao={falha?.qual === 'correcao' ? falha.texto : undefined}
           lerCorrecao={(t) => lerTexto(t)?.texto ?? null}

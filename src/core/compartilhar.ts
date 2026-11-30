@@ -171,7 +171,7 @@ export interface PlanoImportacao {
 }
 
 const semMeta = (c: Cartao) => {
-  const { atualizadoEm: _a, editado: _e, origem: _o, arquivadoEm: _arq, favoritoEm: _fav, ...resto } = c
+  const { atualizadoEm: _a, editado: _e, origem: _o, arquivadoEm: _arq, favoritoEm: _fav, instrucao: _i, ...resto } = c
   return JSON.stringify(resto)
 }
 

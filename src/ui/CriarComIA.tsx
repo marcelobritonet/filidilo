@@ -6,6 +6,7 @@ import { avaliarBaralho, type Avaliacao } from '../core/desempenho'
 import { EXEMPLOS, VERSAO_INSTRUCAO, montarCorrecao, montarInstrucao, montarInstrucaoFormatacao, montarMaisDoMaterial, type Mistura, type Origem } from '../core/ia/instrucao'
 import { contarTipos } from '../core/ia/proporcao'
 import { extrairJson, lerResposta, parecePerguntas, type RespostaLida } from '../core/ia/resposta'
+import { avisoInstrucao, telemetriaInstrucao } from '../core/ia/versoes'
 import { infoNivel, normalizarNivel, type Baralho } from '../core/types'
 import type { Navegacao } from './App'
 import { AbrirIA } from './AbrirIA'
@@ -111,9 +112,10 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
         if (!ant) return r
         const temas = [...ant.temasNovos]
         for (const t of r.temasNovos) if (!temas.some((x) => x.id === t.id)) temas.push(t)
-        return { temasNovos: temas, cartoes: [...ant.cartoes.filter((c) => !c.erros.length), ...r.cartoes] }
+        // O aviso de versão é o da primeira resposta: a correção costuma voltar sem o código.
+        return { temasNovos: temas, cartoes: [...ant.cartoes.filter((c) => !c.erros.length), ...r.cartoes], instrucao: ant.instrucao }
       })
-      evento('ia_resposta_lida', { cartoes: r.cartoes.length, com_erro: r.cartoes.filter((c) => c.erros.length).length, versao_instrucao: VERSAO_INSTRUCAO, formatar, ...contarTipos(r.cartoes.map((c) => c.cartao)) })
+      evento('ia_resposta_lida', { cartoes: r.cartoes.length, com_erro: r.cartoes.filter((c) => c.erros.length).length, versao_instrucao: VERSAO_INSTRUCAO, ...telemetriaInstrucao(r.instrucao), formatar, ...contarTipos(r.cartoes.map((c) => c.cartao)) })
       return null
     } catch (e) {
       evento('ia_resposta_invalida')
@@ -147,7 +149,7 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
   const adicionar = async () => {
     if (!lida || !escolhidos.length) return
     setSalvando(true)
-    evento('ia_cartoes_salvos', { cartoes: escolhidos.length, desmarcados: validos.length - escolhidos.length, com_objetivo: comObjetivo, versao_instrucao: VERSAO_INSTRUCAO })
+    evento('ia_cartoes_salvos', { cartoes: escolhidos.length, desmarcados: validos.length - escolhidos.length, com_objetivo: comObjetivo, versao_instrucao: VERSAO_INSTRUCAO, ...telemetriaInstrucao(lida.instrucao) })
     const usados = new Set(escolhidos.map((c) => c.cartao.tema))
     const temasNovos = lida.temasNovos.filter((t) => usados.has(t.id) && !baralho.temas.some((x) => x.id === t.id))
     await adicionarCartoes(baralho, escolhidos.map((c) => c.cartao), temasNovos)
@@ -170,13 +172,14 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
 
       {conf.conferindo && lida ? (
         <Conferencia
+          aviso={avisoInstrucao(lida.instrucao)}
           validos={validos}
           comErro={comErro}
           naoConvertidos={naoConvertidos}
           desmarcados={desmarcados}
           alternar={alternar}
           nivel={formatar ? undefined : nivelUsado}
-          copiarCorrecao={() => copiar(montarCorrecao(comErro.map((c) => ({ id: c.idIA, erros: c.erros }))), 'correcao')}
+          copiarCorrecao={() => copiar(montarCorrecao(comErro.map((c) => ({ id: c.idIA, erros: c.erros })), undefined, formatar ? 'formatar' : 'criar'), 'correcao')}
           correcaoCopiada={copiado === 'correcao'}
           lerCorrecao={lerTexto}
           rotuloSalvar={`Salvar ${escolhidos.length} ${escolhidos.length === 1 ? 'cartão' : 'cartões'}`}

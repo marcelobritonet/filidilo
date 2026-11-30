@@ -78,6 +78,8 @@ export function useAbrirTodos() {
 /** Passo 4: os cartões que a IA devolveu, para a pessoa conferir e salvar. */
 export function Conferencia(p: {
   topo?: ComponentChildren
+  /** Aviso sobre a resposta inteira (ex.: feita com uma instrução antiga). Os cartões entram do mesmo jeito. */
+  aviso?: string
   validos: CartaoLido[]
   comErro: CartaoLido[]
   naoConvertidos: string[]
@@ -108,6 +110,7 @@ export function Conferencia(p: {
   return (
     <section class="bloco passo conferencia" aria-live="polite">
       {p.topo}
+      {p.aviso && <p class="aviso-nivel" role="status">{p.aviso}</p>}
       <p>
         {plural(p.validos.length, 'cartão pronto', 'cartões prontos')}
         {p.comErro.length > 0 && <>, {p.comErro.length} com problema</>}. Toque num cartão para ver a resposta; desmarque o que não quiser.

@@ -1,8 +1,10 @@
 // Lê a resposta da IA: extrai o JSON, ajusta temas e ids e valida cartão a cartão.
 import { problemasDoCartao, novoIdCartao } from '../cartoes'
 import { normalizarNivel, type Baralho, type Cartao, type Objetivo, type Tema } from '../types'
+import { marcarSoComOpcoes, problemasDeEnunciado } from './enunciado'
 import { consertarMultipla } from './multipla'
 import { problemasDeTamanho } from './tamanho'
+import { conferirInstrucao, type InstrucaoLida } from './versoes'
 
 export interface CartaoLido {
   cartao: Cartao
@@ -14,6 +16,8 @@ export interface CartaoLido {
 export interface RespostaLida {
   temasNovos: Tema[]
   cartoes: CartaoLido[]
+  /** O código da instrução que veio na resposta e se ele é o da instrução atual (P161). */
+  instrucao: InstrucaoLida
 }
 
 /** Acha o JSON na resposta: dentro de ```json … ```, ou do primeiro { ao último }. */
@@ -107,10 +111,23 @@ function faltaFechar(s: string): boolean {
 
 const booleano = (v: unknown) => (typeof v === 'string' ? v.trim().toLowerCase() === 'true' : v)
 
+/** O cartão com o código da instrução que veio na resposta; sem código (ou com um que o app não conhece), sem o campo. */
+export function carimbar<T extends Cartao>(c: T, i: InstrucaoLida): T {
+  if (i.codigo) c.instrucao = i.codigo
+  else delete c.instrucao
+  return c
+}
+
 /** Consertos de forma que a IA às vezes erra: texto solto onde vai uma lista, "true" entre aspas. Muda o cartão. */
 export function normalizarCampos(c: Cartao): void {
   const r = c as unknown as Record<string, unknown>
   for (const campo of ['outrasFormas', 'outrasFrentes']) if (typeof r[campo] === 'string') r[campo] = [r[campo]]
+  // "soComOpcoes" só existe como true, e só no cartão de alternativas.
+  // Quem marca é a IA, numa questão de prova que só vale com a lista: aí outro enunciado pediria outra resposta, e sai.
+  if (c.tipo === 'associacao' && booleano(r.soComOpcoes) === true) {
+    r.soComOpcoes = true
+    delete r.outrasFrentes
+  } else delete r.soComOpcoes
   if (c.tipo === 'vf') {
     r.resposta = booleano(r.resposta)
     if (Array.isArray(c.variantes)) c.variantes = c.variantes.map((v) => (v && typeof v === 'object' ? { ...v, resposta: booleano(v.resposta) as boolean } : v))
@@ -125,9 +142,13 @@ const slug = (s: string) =>
  * - temas: reaproveita os existentes (por id ou nome) e cria os novos;
  * - ids novos e únicos; `origem: "ia"`; fonte padrão quando faltar;
  * - pergunta com as alternativas no texto vira "associacao" (ou é recusada com o motivo);
- * - cada cartão validado separadamente (um cartão ruim não derruba os outros).
+ * - cada cartão validado separadamente (um cartão ruim não derruba os outros);
+ * - `conferirTamanho` vale para os cartões que a IA criou: resposta longa volta no pedido de correção, e também o
+ *   enunciado que depende das alternativas, quando a resposta é da instrução atual. Nas perguntas da própria pessoa
+ *   (formatação), o enunciado fica como ela escreveu e o cartão é marcado com `soComOpcoes` quando só vale com a lista.
  */
 export function lerResposta(dados: unknown, destino: Pick<Baralho, 'id' | 'titulo' | 'versao' | 'temas'>, fontePadrao?: string, opcoes: { conferirTamanho?: boolean } = {}): RespostaLida {
+  const instrucao = conferirInstrucao(dados)
   const d = dados as { temas?: unknown; cartoes?: unknown; cards?: unknown } | unknown[]
   const lista = (Array.isArray(d) ? d : (d.cartoes ?? d.cards)) as unknown
   if (!Array.isArray(lista) || !lista.length) throw new Error('A resposta não tem uma lista "cartoes".')
@@ -170,15 +191,23 @@ export function lerResposta(dados: unknown, destino: Pick<Baralho, 'id' | 'titul
       origem: 'ia',
       fonte: bruto?.fonte ?? (fontePadrao ? { apostila: fontePadrao } : undefined),
     } as Cartao
+    carimbar(c, instrucao)
     normalizarCampos(c)
     // Alternativas (A, B, C…) dentro da pergunta: vira "associacao" ou volta no pedido de correção.
     const multipla = consertarMultipla(c)
     baralhoTeste.temas = temas
     // Resposta longa volta para a IA dividir (P142); as perguntas da própria pessoa ficam como ela escreveu.
-    const erros = [...problemasDoCartao(baralhoTeste, multipla.cartao), ...(opcoes.conferirTamanho ? problemasDeTamanho(multipla.cartao) : [])]
-    return { cartao: multipla.cartao, idIA, erros: multipla.erro ? [multipla.erro, ...erros] : erros }
+    const cartao = opcoes.conferirTamanho ? multipla.cartao : marcarSoComOpcoes(multipla.cartao)
+    // Enunciado que depende das alternativas só volta para correção na resposta da instrução atual: a antiga (ou sem código)
+    // não conhecia a regra, e os cartões dela entram como os antigos (o app não esconde as alternativas deles).
+    const erros = [
+      ...problemasDoCartao(baralhoTeste, cartao),
+      ...(opcoes.conferirTamanho ? problemasDeTamanho(cartao) : []),
+      ...(opcoes.conferirTamanho && instrucao.situacao === 'atual' ? problemasDeEnunciado(cartao) : []),
+    ]
+    return { cartao, idIA, erros: multipla.erro ? [multipla.erro, ...erros] : erros }
   })
-  return { temasNovos, cartoes }
+  return { temasNovos, cartoes, instrucao }
 }
 
 export interface PlanoLido extends RespostaLida {
@@ -223,7 +252,7 @@ export function lerPlano(dados: unknown, pedido: string, fontePadrao = 'Gerado p
     : d.temas
   // O id só existe para o validador (que exige id e título); o baralho ainda não foi criado.
   const r = lerResposta({ ...d, temas }, { id: 'novo', titulo, versao: 1, temas: [] }, fontePadrao, opcoes)
-  return { baralho: objetivo ? { titulo, objetivo } : { titulo }, temasNovos: r.temasNovos, cartoes: r.cartoes }
+  return { baralho: objetivo ? { titulo, objetivo } : { titulo }, temasNovos: r.temasNovos, cartoes: r.cartoes, instrucao: r.instrucao }
 }
 
 /** A IA respondeu com perguntas (sem JSON) em vez do plano? */

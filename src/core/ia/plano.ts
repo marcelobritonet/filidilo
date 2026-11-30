@@ -1,10 +1,11 @@
 // Harness "Aprender uma coisa nova hoje": monta a instrução que a pessoa cola na IA para planejar um baralho.
 // Versão da instrução: mude ao alterar regras (como em VERSAO_INSTRUCAO).
 import { infoNivel, type Cartao, type Nivel, type Tema } from '../types'
-import { fonteDe, origemTexto, quantidadeArquivo, regraNaoEntregar, regraPagina, regraRespostaCurta, regrasTextoJson, regrasTipos } from './instrucao'
+import { fonteDe, origemTexto, quantidadeArquivo, regraEnunciadoSozinho, regraNaoEntregar, regraPagina, regraRespostaCurta, regrasTextoJson, regrasTipos } from './instrucao'
 import { textoProporcaoExata, textoProporcaoPorcentagem } from './proporcao'
+import { codigoInstrucao, regraCodigo } from './versoes'
 
-export const VERSAO_PLANO = 16
+export { VERSAO_PLANO } from './versoes'
 
 export interface PedidoPlano {
   /** O que a pessoa digitou em "Aprender uma coisa nova hoje". Com arquivo, pode ficar vazio. */
@@ -122,12 +123,15 @@ Se o pedido for vago demais para montar um bom plano (não dá para saber o obje
 ${arquivo ? `${quantidadeArquivo()} ${textoProporcaoPorcentagem(false)}` : `Crie 15 cartões. ${textoProporcaoExata(15, false)}`} ${CALCULO_NO_PLANO} Distribua os cartões pelos temas, começando pelos primeiros. Adeque a dificuldade ao nível da pessoa. Para idiomas, use "colunas" para palavra e tradução e não crie "calculo".
 
 ## Formato da resposta
-Um objeto JSON com "baralho", "temas" e "cartoes":
-{ "baralho": { "titulo": "...", "objetivo": "...", "nivel": "...", "foco": [ ... ], "evitar": [ ... ] }, "temas": [ { "id": "...", "nome": "...", "descricao": "..." } ], "cartoes": [ ... ] }
+Um objeto JSON com "instrucao", "baralho", "temas" e "cartoes":
+{ "instrucao": "${codigoInstrucao('plano')}", "baralho": { "titulo": "...", "objetivo": "...", "nivel": "...", "foco": [ ... ], "evitar": [ ... ] }, "temas": [ { "id": "...", "nome": "...", "descricao": "..." } ], "cartoes": [ ... ] }
 - "baralho.titulo": até 40 caracteres. "objetivo": 1 frase, até 160 caracteres. "nivel": um de "zero", "iniciante", "nocoes", "bastante", "expert" ou "extremo"${nivel ? ` (use "${nivel.valor}")` : ''}. "foco" e "evitar": até 5 itens, de até 60 caracteres cada.
 - "temas[].descricao": até 120 caracteres.
+${regraCodigo('plano')}
 
 ${regrasTipos(fonte)}
+
+${regraEnunciadoSozinho()}
 
 ${regraNaoEntregar()}
 

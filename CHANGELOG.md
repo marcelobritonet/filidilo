@@ -2,6 +2,19 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.52.0] — 2026-11-30
+
+### Novidades
+
+- **A IA cria perguntas de alternativas que valem sem as alternativas.** Depois de dois acertos seguidos, o cartão aparece só com a pergunta, para você responder de cabeça. As instruções de Criar com IA, Aprender, Renovar e Corrigir agora pedem perguntas que funcionam assim: nada de "qual das alternativas", "qual destes", "assinale" ou "qual NÃO é".
+- **Renovar com IA reescreve as perguntas que dependiam das alternativas.** Os cartões antigos assim aparecem na lista de renovar.
+- **Aviso de instrução antiga.** A instrução leva um código que a IA devolve. Se você colar uma resposta feita com uma instrução antiga, o app avisa; os cartões entram do mesmo jeito.
+
+### Correções
+
+- **Pergunta que só faz sentido com as alternativas não aparece mais sem elas.** Cartões como "Qual das alternativas…", "Assinale a incorreta" ou "…exceto:" continuam com as alternativas, mesmo depois de dois acertos. Vale para os cartões que você já tem.
+- **Questão de prova não é reescrita ao renovar.** A pergunta, as alternativas e a resposta de uma questão que pede a incorreta ou a exceção ficam como você colou.
+
 ## [3.51.0] — 2026-11-30
 
 ### Novidades

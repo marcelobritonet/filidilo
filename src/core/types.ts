@@ -107,6 +107,8 @@ interface CartaoBase {
   favoritoEm?: number
   /** Quando a IA renovou o cartão (variações acrescentadas, P139): não volta para a lista de renovar. */
   renovadoEm?: number
+  /** Código da instrução da IA que criou, renovou ou corrigiu o cartão, como veio na resposta (ex.: "criar-20"; P161). */
+  instrucao?: string
 }
 
 export interface CartaoConceito extends CartaoBase {
@@ -143,6 +145,8 @@ export interface CartaoAssociacao extends CartaoBase {
   outrasFormas?: string[]
   /** Outros enunciados da mesma pergunta; a cada vez o app sorteia um. */
   outrasFrentes?: string[]
+  /** O enunciado só faz sentido com a lista à vista ("Assinale a incorreta"): nunca aparece sem as alternativas (P161). */
+  soComOpcoes?: boolean
 }
 
 /** Parâmetro sorteado: faixa numérica ou lista de opções com rótulo. */

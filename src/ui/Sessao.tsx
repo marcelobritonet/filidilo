@@ -7,6 +7,7 @@ import { filaEspacada, filaProva, posicaoReinsercao, type OpcoesFila } from '../
 import { formaDaCerta, sortearAlternativas, sortearFrente, sortearVF } from '../core/alternativas'
 import { acertouColunas, sortearPares } from '../core/colunas'
 import { chave, registrar, semAlternativas } from '../core/srs'
+import { frentesSozinhas, valeSemAlternativas } from '../core/ia/enunciado'
 import { origemBaralho } from '../core/metricas'
 import { evento, registrarErro } from '../core/telemetria'
 import { motivoMaisCartoes, temaComPoucosCartoes, type MotivoMaisCartoes } from '../core/sugestao'
@@ -211,7 +212,8 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair
       const f = modo === 'espacada' ? filaEspacada(baralho, m, { ...opcoes, tamanho }, porTempo ? 100 : Math.min(tamanho, 15)) : filaProva(baralho, m, { ...opcoes, tamanho })
       setFila(f)
       const sem = semAlternativas(revisoes)
-      setSemAlt(new Set(baralho.cartoes.filter((c) => sem.has(chave(baralho.id, c.id))).map((c) => c.id)))
+      // Só perde as alternativas o cartão que tem um enunciado que vale sem elas (P161).
+      setSemAlt(new Set(baralho.cartoes.filter((c) => sem.has(chave(baralho.id, c.id)) && valeSemAlternativas(c)).map((c) => c.id)))
       setNaoVistos(new Set(ativos(baralho).filter((c) => !m.has(chave(baralho.id, c.id))).map((c) => c.id)))
       setRespondidosIds(new Set())
       setPos(0)
@@ -261,7 +263,7 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair
       console.error('Não foi possível salvar o progresso', e) // a sessão continua mesmo assim
     }
     estudo.current?.relogio.tocar(Date.now())
-    evento('resposta', { tipo: cartao.tipo, nota, chute, sem_alternativas: semAlt.has(cartao.id) })
+    evento('resposta', { tipo: cartao.tipo, nota, chute, sem_alternativas: cartao.tipo === 'associacao' && semAlt.has(cartao.id) })
     setRespondidosIds((r) => new Set(r).add(cartao.id))
     setPlacar((p) => (nota === 1 ? { ...p, errados: p.errados + 1 } : chute ? { ...p, chutes: p.chutes + 1 } : { ...p, certos: p.certos + 1 }))
     if (nota === 1 || chute) {
@@ -996,12 +998,15 @@ function Lacunas({ c, acoes, facil, distratores }: { c: CartaoLacunas; acoes: Ac
 /**
  * Alternativas: a cada vez, uma forma da certa e 3 erradas sorteadas.
  * Com 2 acertos seguidos, aparece sem alternativas: pensar na resposta e conferir.
+ * Sem alternativas, só entram os enunciados que valem sozinhos; sem nenhum, as alternativas ficam (P161).
  */
 function Associacao({ c, acoes, semAlternativas }: { c: CartaoAssociacao; acoes: Acoes; semAlternativas?: boolean }) {
   const sorteio = useMemo(() => sortearAlternativas(c), [c])
   const resposta = useMemo(() => formaDaCerta(c), [c])
-  const frente = useMemo(() => sortearFrente(c), [c])
-  if (semAlternativas) return <Conceito c={c} verso={resposta} frente={frente} rotulo="Sem alternativas" acoes={acoes} />
+  const sozinhas = useMemo(() => frentesSozinhas(c), [c])
+  const semOpcoes = !!semAlternativas && sozinhas.length > 0
+  const frente = useMemo(() => (semOpcoes ? sortearFrente({ frente: sozinhas[0], outrasFrentes: sozinhas.slice(1) }) : sortearFrente(c)), [c, semOpcoes])
+  if (semOpcoes) return <Conceito c={c} verso={resposta} frente={frente} rotulo="Sem alternativas" acoes={acoes} />
   return <Escolha c={c} pergunta={frente} opcoes={sorteio.opcoes} correta={sorteio.correta} acoes={acoes} />
 }
 

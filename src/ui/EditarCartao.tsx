@@ -53,6 +53,8 @@ export function EditarCartao({ baralho, cartaoId, temaInicial, nav, naSessao }: 
       explicacao: explicacao.trim() || undefined,
       fonte: lerFonte(fonte),
       origem: original?.origem,
+      // O código da instrução acompanha o cartão, como a origem. `soComOpcoes` não: a pergunta pode ter mudado, e o app confere o texto de novo.
+      instrucao: original?.instrucao,
     }
     if (ehCalculo) return { ...original!, tema }
     // Os outros enunciados e as variantes do V/F ainda não se editam aqui: ficam como estavam.
