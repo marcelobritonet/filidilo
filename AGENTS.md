@@ -20,6 +20,7 @@ O app manda eventos anônimos ao PostHog (`src/core/telemetria.ts`). Teste não 
 | Computador: `npm run dev` ou `npm run preview` (localhost) | **Não.** Sem `VITE_POSTHOG_KEY` a telemetria fica desligada | Nada. É o lugar preferido para testar. Nunca crie um `.env` com `VITE_POSTHOG_KEY`. |
 | Site publicado (https://marcelobritonet.github.io/filidilo/) num celular ou navegador | **Sim** | Antes, marque o aparelho como de teste: abra uma vez `https://marcelobritonet.github.io/filidilo/?teste=1`. O rodapé passa a mostrar "aparelho de teste" e todo evento vai com `teste: true`. `?teste=0` desmarca. No Android, o app instalado divide os dados com o Chrome; no iPhone, o app da tela inicial é separado do Safari (marque nos dois). |
 | Navegador do agente (painel do Claude, Playwright etc.) no site publicado | **Sim** | Prefira o localhost. Se precisar do site publicado, abra primeiro com `?teste=1`. |
+| Celular de verdade na rede local: `filidilo-celular` + `links-celular` do `.claude/launch.json` (`vite.celular.config.ts`) | **Não**, como no localhost | Celular no mesmo Wi-Fi; abra `http://<IP do Mac>:5180/filidilo/` (o IP sai de `ipconfig getifaddr en0` e pode mudar). Os links usam o worker local por `/dev-links`. Sem HTTPS: copiar para a área de transferência e instalar podem não funcionar |
 | Testes automáticos (`npm test`) | Não | Nada. |
 | Conversas com a IA (Gemini, ChatGPT…) para testar instruções | Não | Nada: elas não passam pelo app. Para levar a resposta ao app, use o localhost. |
 

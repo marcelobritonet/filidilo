@@ -200,3 +200,49 @@ Decisão do Marcelo (30/11): **não** esconder features para liberar depois, por
 | D8 | Sai o "no chute"? | Sim |
 | D9 | No fim, só "Voltar ao início · Me lembrar · Mais uma rodada"? | Sim |
 | D10 | As ações do cartão vão para um "⋯" no topo da sessão? | Sim. É o único item além dos 3, mas fica fora da área de resposta |
+
+### Respostas do Marcelo (30/11)
+
+| # | Decisão |
+|---|---|
+| Corrigir | Fica. O Marcelo gosta de ter a opção de corrigir o cartão: não remover nem esconder |
+| D6 | Sim: o Estudar começa direto, e a folha de opções só abre por "Mudar" |
+| D7 | O Enviar **do cartão** vai para o "⋯"; o Enviar **do baralho** continua à vista |
+| D8 | Sai o "no chute" |
+| D9 | O fim da sessão precisa ficar **muito** mais simples. Detalhar junto com o Marcelo (seção 10) |
+| D10 | Ele perguntou se há outra opção além do "⋯" no topo (seção 10) |
+
+## 10. Em discussão (30/11)
+
+### D10: onde ficam as ações do cartão
+
+| Opção | Antes de ver a resposta | Depois de ver | Pular, Favoritar, Arquivar, Enviar cartão |
+|---|---|---|---|
+| A. "⋯" no topo | ← · Mostrar · Não sei, e Corrigir à vista embaixo | Errei · Acertei | No "⋯" do topo, ao lado do contador |
+| **B. Ações só depois de ver (recomendada)** | **← · Mostrar · Não sei** (exatamente 3) | Errei · Acertei, e embaixo uma linha discreta "Corrigir · ⋯" | No "⋯" ao lado do Corrigir. O Pular sai: o "Não sei" faz o papel dele |
+| C. Tocar e segurar o cartão | ← · Mostrar · Não sei | Errei · Acertei | Folha "Este cartão" (Corrigir, Pular, Favoritar, Arquivar, Enviar), aberta segurando o cartão. Não se descobre sozinho |
+
+Por que B: corrigir, favoritar e arquivar só fazem sentido depois de ver a resposta, e a tela da pergunta fica limpa. O custo é perder o Pular (5 aparelhos, 23 pulos). O "Não sei" conta como erro e o cartão volta na sessão.
+
+### D9: o fim da sessão, elemento por elemento
+
+| # | Elemento hoje | Proposta |
+|---|---|---|
+| 1 | Pavão e confete (quando bate a meta, conquista ou ≥80%) | Fica, só quando bate a meta |
+| 2 | Título ("Meta atingida!", "Mandou bem!", "Sessão concluída") | Fica |
+| 3 | Placar em texto ("8 acertos, 2 erros e 1 chute em 11 respostas; 1 pulo") | Sai |
+| 4 | "% de acerto" grande | Vira o único número: "8 de 10 certos" |
+| 5 | Tempo ("Terminou os cartões em…") | Sai |
+| 6 | "Faltam N cartões que você nunca viu" | Sai (o resumo do Estudar já diz) |
+| 7 | Ofensiva ("3 dias · Hoje garantido") | Uma linha curta, só na 1ª sessão do dia |
+| 8 | Folga ganha | Sai (fica no selo da ofensiva) |
+| 9 | Conquista (marco) | Sai daqui (fica no selo da ofensiva e no Progresso) |
+| 10 | Compartilhar resultado | Sai (fica no selo e no Progresso) |
+| 11 | "Amanhã, N cartões voltam para revisar…" | Fica, mais curto: "Amanhã, 9 cartões voltam." |
+| 12 | Me lembrar todo dia | Fica só enquanto não há lembrete |
+| 13 | Instalar | Sai (tela inicial e Preferências) |
+| 14 | "Que tal mais cartões?" (IA) | Sai (menu "⋯" do baralho) |
+| 15 | Mais uma rodada | Fica (avançar) |
+| 16 | Voltar ao início | Fica (voltar) |
+
+Resultado: título, "8 de 10 certos", uma linha de ofensiva (às vezes), "Amanhã, 9 cartões voltam." e 2 ou 3 botões: **Voltar ao início · Me lembrar (só sem lembrete) · Mais uma rodada**.
