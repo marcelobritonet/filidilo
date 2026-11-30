@@ -35,5 +35,11 @@ describe('motivoMaisCartoes (P156)', () => {
     expect(motivoMaisCartoes({ ...base, ultimaVez: agora - 2 * DIA })).toBeNull()
     expect(motivoMaisCartoes({ ...base, ultimaVez: agora - 7 * DIA })).toBe('acabou')
   })
+  it('subir de nível vem antes de "acabou", depois de "poucos"', () => {
+    expect(motivoMaisCartoes({ ...base, subir: true })).toBe('subir')
+    expect(motivoMaisCartoes({ ...base, nuncaVistosRestantes: 4, subir: true })).toBe('subir')
+    expect(motivoMaisCartoes({ ...base, temaPoucos: true, criadoPelaPessoa: true, subir: true })).toBe('poucos')
+    expect(motivoMaisCartoes({ ...base, subir: true, ultimaVez: agora - DIA })).toBeNull()
+  })
   it('sem respostas, nada', () => expect(motivoMaisCartoes({ ...base, respostas: 0, acertos: 0 })).toBeNull())
 })

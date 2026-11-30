@@ -19,6 +19,16 @@ export interface Avaliacao {
   nivel?: Nivel
 }
 
+/** Acertou quase tudo e a maioria veio "fácil": pede um degrau acima. Mesma régua na tela do baralho e no Criar com IA. */
+export function pedeSubir(a: Pick<Avaliacao, 'amostra' | 'taxaAcerto' | 'taxaFacil'>): boolean {
+  return a.amostra >= MINIMO && a.taxaAcerto >= 0.85 && a.taxaFacil >= 0.5
+}
+
+/** Convite "Quer subir de nível?" da tela do baralho: pede subir e ainda há um nível acima (sem nível no objetivo, também vale). */
+export function convidaSubir(a: Avaliacao, nivelAtual: Nivel | undefined): boolean {
+  return pedeSubir(a) && nivelAtual !== NIVEIS[NIVEIS.length - 1].valor
+}
+
 /** Regra pura: recebe as notas recentes (mais nova primeiro) e o nível atual. */
 export function decidir(notas: Nota[], nivelAtual: Nivel | undefined): Avaliacao {
   const amostra = notas.length
@@ -37,7 +47,7 @@ export function decidir(notas: Nota[], nivelAtual: Nivel | undefined): Avaliacao
     return { ...base, sugestao: abaixo === nivelAtual ? 'manter' : 'descer', nivel: abaixo }
   }
   // Acertou quase tudo e a maioria veio "fácil": um degrau acima.
-  if (taxaAcerto >= 0.85 && taxaFacil >= 0.5) {
+  if (pedeSubir(base)) {
     const acima = NIVEIS[Math.min(NIVEIS.length - 1, i + 1)].valor
     return { ...base, sugestao: acima === nivelAtual ? 'manter' : 'subir', nivel: acima }
   }

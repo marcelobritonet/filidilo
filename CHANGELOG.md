@@ -2,6 +2,17 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.51.0] — 2026-11-30
+
+### Novidades
+
+- **Tela do baralho mais limpa.** Ficaram só o título, uma linha de progresso, o botão Estudar e "Mudar a rodada". A meta da rodada aparece dentro do botão ("13 para rever · 10 acertos"). Configurar baralho, os cartões arquivados e, no computador, Continuar no celular foram para o menu "⋯" do topo, ao lado do Enviar.
+- **"Que tal subir de nível?" no fim da sessão.** Quando você acerta quase tudo com facilidade, o convite para criar cartões um nível acima aparece no fim da rodada, e não mais na tela do baralho.
+
+### Correções
+
+- **O convite para subir de nível não contradiz mais o Criar com IA.** Ele usa a mesma régua (as últimas respostas, com acerto e facilidade); antes podia convidar a subir e, logo depois, a IA sugerir algo mais fácil.
+
 ## [3.50.2] — 2026-11-30
 
 ### Correções

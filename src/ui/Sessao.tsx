@@ -11,7 +11,8 @@ import { origemBaralho } from '../core/metricas'
 import { evento, registrarErro } from '../core/telemetria'
 import { motivoMaisCartoes, temaComPoucosCartoes, type MotivoMaisCartoes } from '../core/sugestao'
 import { formasAceitas, NIVEIS_COM_ALTERNATIVAS, partesDaFrente } from '../core/lacunas'
-import type { Baralho, Cartao, CartaoAssociacao, CartaoCalculo, CartaoColunas, CartaoLacunas, CartaoVF, Objetivo } from '../core/types'
+import { normalizarNivel, type Baralho, type Cartao, type CartaoAssociacao, type CartaoCalculo, type CartaoColunas, type CartaoLacunas, type CartaoVF, type Objetivo } from '../core/types'
+import { avaliarBaralho, convidaSubir } from '../core/desempenho'
 import { LAYOUTS_FIM, pecaFimSessao } from '../core/artes'
 import { fecharSessao, type Marco } from '../core/conquistas'
 import { concluirSessao, type Conclusao } from '../core/ofensiva'
@@ -504,7 +505,7 @@ function temaFracoId(fracos: Record<string, number>): string | undefined {
 const CHAVE_SUGESTAO_IA = 'tatino-sugestao-ia'
 
 /** Decide o "Que tal mais cartões?" e, quando sim, guarda o dia (no máximo 1 vez por baralho a cada 7 dias). */
-function sugerirMaisCartoes(baralho: Baralho, respostas: number, acertos: number, nuncaVistosRestantes: number, temaPoucos: boolean): MotivoMaisCartoes | null {
+function sugerirMaisCartoes(baralho: Baralho, respostas: number, acertos: number, nuncaVistosRestantes: number, temaPoucos: boolean, subir: boolean): MotivoMaisCartoes | null {
   let vistas: Record<string, number> = {}
   try {
     vistas = JSON.parse(localStorage.getItem(CHAVE_SUGESTAO_IA) ?? '{}') ?? {}
@@ -512,7 +513,7 @@ function sugerirMaisCartoes(baralho: Baralho, respostas: number, acertos: number
     /* começa do zero */
   }
   const origem = origemBaralho(baralho)
-  const m = motivoMaisCartoes({ respostas, acertos, nuncaVistosRestantes, temaPoucos, criadoPelaPessoa: origem === 'aprender' || origem === 'ia', ultimaVez: vistas[baralho.id] })
+  const m = motivoMaisCartoes({ respostas, acertos, nuncaVistosRestantes, temaPoucos, criadoPelaPessoa: origem === 'aprender' || origem === 'ia', subir, ultimaVez: vistas[baralho.id] })
   if (m) {
     try {
       localStorage.setItem(CHAVE_SUGESTAO_IA, JSON.stringify({ ...vistas, [baralho.id]: Date.now() }))
@@ -552,7 +553,18 @@ function Fim(props: {
   const total = placar.certos + placar.errados + placar.chutes
   const pct = total ? Math.round((100 * placar.certos) / total) : 0
   // "Que tal mais cartões?" só quando faz sentido (P156); decidido uma vez, ao abrir o fim.
-  const [maisCartoes] = useState(() => sugerirMaisCartoes(baralho, total, placar.certos, props.nuncaVistos?.faltam ?? 1, !!temaPoucos))
+  // "Subir de nível" (P160, antes na tela do baralho): mesma régua do Criar com IA, nas últimas respostas, já com as desta sessão.
+  const [maisCartoes, setMaisCartoes] = useState<MotivoMaisCartoes | null>(null)
+  useEffect(() => {
+    let vivo = true
+    const decidir = (subir: boolean) => vivo && setMaisCartoes(sugerirMaisCartoes(baralho, total, placar.certos, props.nuncaVistos?.faltam ?? 1, !!temaPoucos, subir))
+    avaliarBaralho(baralho.id, baralho.objetivo?.nivel)
+      .then((a) => decidir(convidaSubir(a, normalizarNivel(baralho.objetivo?.nivel))))
+      .catch(() => decidir(false))
+    return () => {
+      vivo = false
+    }
+  }, [])
   // "Me lembrar todo dia": a partir do 2º dia de estudo, de vez em quando (P156).
   const [oferecerLembrete, setOferecerLembrete] = useState(false)
   // Sequência de dias e marco novo (cada marco comemora uma vez só).
@@ -646,15 +658,17 @@ function Fim(props: {
         <section class="incentivo-ia">
           <Icone nome="entender" />
           <div>
-            <strong>Que tal mais cartões?</strong>
+            <strong>{maisCartoes === 'subir' ? 'Que tal subir de nível?' : 'Que tal mais cartões?'}</strong>
             <p>
-              {maisCartoes === 'poucos' && temaPoucos
+              {maisCartoes === 'subir'
+                ? 'Você acertou quase tudo, e com facilidade. A IA cria cartões um nível acima em poucos minutos.'
+                : maisCartoes === 'poucos' && temaPoucos
                 ? `Seu baralho tem poucos cartões sobre “${temaPoucos.nome}”. A IA cria mais em poucos minutos.`
                 : 'Você já passou por todos os cartões deste baralho. A IA cria cartões novos em poucos minutos.'}
             </p>
           </div>
-          <button class="btn secundario" onClick={() => { evento('sugestao_mais_cartoes', { motivo: maisCartoes }); criarMais(maisCartoes === 'poucos' ? temaPoucos?.nome : assuntoAcabou, maisCartoes === 'poucos' ? temaPoucos?.id : undefined) }}>
-            {maisCartoes === 'poucos' && temaPoucos ? `Criar cartões sobre ${temaPoucos.nome}` : 'Criar mais cartões com IA'}
+          <button class="btn secundario" onClick={() => { evento('sugestao_mais_cartoes', { motivo: maisCartoes }); criarMais(maisCartoes === 'subir' ? 'Cartões um nível acima do atual' : maisCartoes === 'poucos' ? temaPoucos?.nome : assuntoAcabou, maisCartoes === 'poucos' ? temaPoucos?.id : undefined) }}>
+            {maisCartoes === 'subir' ? 'Criar cartões um nível acima' : maisCartoes === 'poucos' && temaPoucos ? `Criar cartões sobre ${temaPoucos.nome}` : 'Criar mais cartões com IA'}
           </button>
         </section>
       )}

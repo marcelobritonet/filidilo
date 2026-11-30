@@ -14,7 +14,6 @@ import './atalhos.css'
 import { ehComputador } from './atalhos'
 import { useEstados } from './estado'
 import { Icone, IconeFavorito } from './Icone'
-import { Marca } from './Marca'
 import { MINIMO_LIVRE } from './Sessao'
 
 /** Última escolha de como estudar, guardada por baralho. */
@@ -51,6 +50,8 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
   const id = baralho.id
   const [escolha, setEscolha] = useState<Escolha>(() => lerEscolha(id))
   const [perguntando, setPerguntando] = useState(false)
+  /** Menu "⋯" do topo (P160): Configurar baralho, arquivados e, no computador, Continuar no celular. */
+  const [menu, setMenu] = useState(false)
 
   // Cartões arquivados ficam fora do estudo e das contagens.
   const cartoes = useMemo(() => ativos(baralho), [baralho])
@@ -85,8 +86,6 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
   const vistosTotal = estados ? cartoes.filter((c) => visto(estados.get(chave(id, c.id)))).length : 0
   const paraHoje = estados ? cartoes.filter((c) => estados.has(chave(id, c.id)) && vencido(estados.get(chave(id, c.id)))).length : 0
   const temCalculo = cartoes.some((c) => c.tipo === 'calculo')
-  // Quase tudo dominado (80% ou mais, com pelo menos 10 cartões): sugere cartões de um nível acima.
-  const subirNivel = total >= 10 && dominadosTotal >= 0.8 * total
 
   // Temas marcados na pergunta: os da última vez que ainda existem; senão, todos.
   const marcadosSalvos = escolha.temas.filter((t) => temasComCartoes.some((x) => x.id === t))
@@ -114,7 +113,7 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
   const escolhaDireta: Escolha = { ...salva, temas: salvaFavs ? [] : salvaTemas.length ? salvaTemas : temasComCartoes.map((t) => t.id), soFavoritos: salvaFavs }
   const resumoRodada = [
     escolhaDireta.por === 'tempo' ? `${escolhaDireta.minutos} min` : escolhaDireta.por === 'livre' ? 'Livre' : `${escolhaDireta.acertos} acertos`,
-    salvaFavs ? 'favoritos' : temasComCartoes.length > 1 ? (escolhaDireta.temas.length === temasComCartoes.length ? 'todos os temas' : `${escolhaDireta.temas.length} de ${temasComCartoes.length} temas`) : '',
+    salvaFavs ? 'favoritos' : temasComCartoes.length > 1 && escolhaDireta.temas.length < temasComCartoes.length ? `${escolhaDireta.temas.length} de ${temasComCartoes.length} temas` : '',
     escolhaDireta.soNovos && nuncaVistosEm(escolhaDireta, salvaFavs) > 0 ? 'só os nunca vistos' : '',
   ].filter(Boolean).join(' · ')
 
@@ -158,19 +157,19 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
           <button class="voltar" aria-label="Voltar para Meus baralhos" onClick={nav.voltar}>
             ←
           </button>
-          <Marca />
-          <button class="btn terciario compacto" onClick={() => nav.ir({ nome: 'config', id })}>
-            Configurar baralho
-          </button>
-        </div>
-        <div class="titulo-acoes">
-          <h1>{baralho.titulo}</h1>
-          {baralho.cartoes.length > 0 && (
-            <button class="icone-btn" aria-label="Enviar baralho" title="Enviar baralho" onClick={enviar}>
-              <Icone nome="enviar" />
+          <span />
+          <div class="topo-acoes">
+            {baralho.cartoes.length > 0 && (
+              <button class="icone-btn" aria-label="Enviar baralho" title="Enviar baralho" onClick={enviar}>
+                <Icone nome="enviar" />
+              </button>
+            )}
+            <button class="icone-btn mais-acoes" aria-label="Mais opções do baralho" aria-haspopup="dialog" onClick={() => setMenu(true)}>
+              ⋯
             </button>
-          )}
+          </div>
         </div>
+        <h1>{baralho.titulo}</h1>
         {baralho.arquivadoEm && (
           <p class="dica arquivado-aviso">
             Baralho arquivado ·{' '}
@@ -206,85 +205,57 @@ export function Inicio({ baralho, nav, versao }: { baralho: Baralho; nav: Navega
         </section>
       ) : (
         <>
-          <section class="cartao-resumo">
-            <p>
-              <strong>{dominadosTotal}</strong> de {total} {total === 1 ? 'cartão dominado' : 'cartões dominados'}
-            </p>
-            <div class="barra" aria-hidden="true">
+          <section class="resumo-baralho" aria-label="Progresso">
+            <div class="barra fina" aria-hidden="true">
               <div style={{ width: `${(100 * dominadosTotal) / Math.max(total, 1)}%` }} />
             </div>
-            {estados && (
-              <p class="dica vistos">
-                {vistosTotal === total ? (
-                  <>✓ Você já passou por todos os cartões</>
-                ) : (
-                  <>
-                    Já passou por <strong>{vistosTotal}</strong> de {total} · {total - vistosTotal} {total - vistosTotal === 1 ? 'nunca visto' : 'nunca vistos'}
-                  </>
-                )}
-              </p>
-            )}
-            {nArquivados > 0 && (
-              <p class="dica">
-                {nArquivados} {nArquivados === 1 ? 'cartão arquivado' : 'cartões arquivados'} ·{' '}
-                <button class="link" onClick={() => nav.ir({ nome: 'revisar', id, arquivados: true })}>
-                  Ver
-                </button>
-              </p>
-            )}
+            <p>
+              {dominadosTotal === total
+                ? `${total} ${total === 1 ? 'cartão · dominado' : 'cartões · todos dominados'}`
+                : `${dominadosTotal} de ${total} dominados`}
+              {estados && vistosTotal < total && ` · ${total - vistosTotal} ${total - vistosTotal === 1 ? 'nunca visto' : 'nunca vistos'}`}
+            </p>
           </section>
 
           <button class="btn principal grande" onClick={() => comecar(escolhaDireta, true)}>
             Estudar
-            {paraHoje > 0 && <small>{paraHoje} para revisar hoje</small>}
+            <small>{[paraHoje > 0 ? `${paraHoje} para rever` : '', resumoRodada].filter(Boolean).join(' · ')}</small>
           </button>
-          <p class="dica resumo-rodada">
-            {resumoRodada} ·{' '}
-            <button class="link" onClick={abrirPergunta}>
-              Mudar
-            </button>
-          </p>
-
-          {computador && (
-            <button
-              class="link estudar-celular"
-              onClick={() => {
-                evento('estudar_no_celular')
-                setEnviando('celular')
-              }}
-            >
-              Continuar no celular (QR code)
-            </button>
-          )}
-
-          {subirNivel && (
-            <section class="incentivo-ia">
-              <Icone nome="entender" />
-              <div>
-                <p>Você já domina quase tudo. Quer subir de nível?</p>
-              </div>
-              <button
-                class="btn secundario"
-                onClick={() => {
-                  evento('sugestao_subir_nivel')
-                  nav.ir({ nome: 'ia', id, assunto: 'Cartões um nível acima do atual' })
-                }}
-              >
-                Criar cartões um nível acima
-              </button>
-            </section>
-          )}
+          <button class="link mudar-rodada" onClick={abrirPergunta}>
+            Mudar a rodada
+          </button>
         </>
       )}
 
-      <nav class="rodape" aria-label="Mais opções">
-        <button class="btn terciario" onClick={() => nav.ir({ nome: 'backup' })}>
-          Backup
-        </button>
-        <button class="btn terciario" onClick={() => nav.ir({ nome: 'aparencia' })}>
-          Preferências
-        </button>
-      </nav>
+      {menu && (
+        <>
+          <div class="folha-fundo" aria-hidden="true" onClick={() => setMenu(false)} />
+          <div class="folha menu-cartao" role="dialog" aria-modal="true" aria-labelledby="titulo-menu-baralho">
+            <span class="folha-alca" aria-hidden="true">
+              <span />
+            </span>
+            <h2 id="titulo-menu-baralho" class="folha-titulo">
+              Este baralho
+            </h2>
+            <div class="folha-corpo lista-menu">
+              <button class="btn secundario" onClick={() => { setMenu(false); nav.ir({ nome: 'config', id }) }}>Configurar baralho</button>
+              {nArquivados > 0 && total > 0 && (
+                <button class="btn secundario" onClick={() => { setMenu(false); nav.ir({ nome: 'revisar', id, arquivados: true }) }}>
+                  Ver arquivados ({nArquivados})
+                </button>
+              )}
+              {computador && total > 0 && (
+                <button class="btn secundario" onClick={() => { setMenu(false); evento('estudar_no_celular'); setEnviando('celular') }}>Continuar no celular</button>
+              )}
+            </div>
+            <div class="folha-acoes">
+              <button class="btn terciario" onClick={() => setMenu(false)}>
+                Fechar
+              </button>
+            </div>
+          </div>
+        </>
+      )}
 
       {perguntando && (
         <>
