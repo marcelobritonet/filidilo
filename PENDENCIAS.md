@@ -108,7 +108,6 @@ Atualizado em 27/11/2026. Ordem: mais recente em cima (número maior primeiro); 
 | P54 | v3 · Sugerir o primeiro tema com poucos cartões depois da primeira sessão de um baralho novo (SPEC-V3 §6). Regra: baralho com objetivo, nenhum cartão estudado antes; tema abaixo da média do baralho e com menos de 8 cartões, na ordem do plano | ✅ Testada no navegador e publicada na v3.9.0 (21/11) | Claude |
 | P53 | v3 · E8 Tirar a data da prova de todo o app (campo, contagem "Faltam N dias", textos, instrução à IA); o campo `prova` de arquivos antigos é ignorado | ✅ Publicada na v3.0.0 (16/11): único lugar com a data era o formulário de criar baralho | Claude |
 | P52 | v3 · E7 Testar o fluxo novo com gente de verdade (um baralho com PDF de aula e um de assunto livre) | Adiado: o Marcelo decidiu deixar para depois (29/11/2026) | Marcelo / estudante |
-| P51 | v3 · One Piece com objetivo e "evitar spoilers" | ⏸ Não se aplica: Marcelo decidiu manter como está (V13-B, 16/11) | — |
 | P50 | v3 · E6 Mote "Aprenda qualquer coisa" e textos genéricos (sem tocar em `marketing/`) | ✅ Publicada na v3.0.0 (16/11) | Claude |
 | P49 | v3 · E5 Incentivo usando o objetivo ("Que tal mais cartões?" e "Quer subir de nível?") | ✅ Publicada na v3.0.0 (16/11) | Claude |
 | P48 | v3 · E4 Editar objetivo, nível, foco e evitar em Configurar baralho | ✅ Publicada na v3.0.0 (16/11) | Claude |
@@ -127,11 +126,7 @@ Atualizado em 27/11/2026. Ordem: mais recente em cima (número maior primeiro); 
 | P35 | Tirar de Meus baralhos o aviso "Recebeu um cartão ou baralho? No WhatsApp, segure o arquivo → Compartilhar → tatino." | ✅ Removido na v2.1.2 (16/11) | — |
 | P34 | Baralho de exemplo One Piece (Going Merry, Lore, Marinha) no lugar do antigo | ✅ Publicada na v2.1.0 (16/11) | — |
 | P33 | **v2.0.0** — cada um monta o seu: criar baralho num passo, IA por copiar e colar (Gemini, ChatGPT, Claude, Copilot), enviar cartão/baralho, corrigir cartão com IA, Estudar por tempo ou até acertar, novas respostas e "Não sei", incentivo a criar mais cartões; Gemini direto, reportes e "cai na prova" removidos | ✅ Publicada (16/11) | — |
-| P32 | E7 (sincronização pelo Drive) substituída pela fase 3; sincronização de progresso adiada (C10). Retomada na P131, por código e sem Drive | Informativo | — |
-| P31 | ~~Central de baralhos~~ (Firebase, papéis, sugestões, despublicar) | ❌ Descartada (21/11): o tatino não vai ter central de baralhos. Baralhos continuam só no aparelho, compartilhados por link ou arquivo. Plano antigo guardado em `docs/futuro/central/` só como histórico | — |
-| P30 | ~~Central: cadastrar admin e criadora~~ | ❌ Descartada com a central (P31, 21/11) | — |
-| P29 | ~~Central: segredo de publicação do Firebase no GitHub~~ | ❌ Descartada com a central (P31, 21/11) | — |
-| P28 | ~~Central: criar projeto Firebase (Spark), Auth e Firestore~~ | ❌ Descartada com a central (P31, 21/11) | — |
+| P31 | ~~Central de baralhos~~ (Firebase, papéis, sugestões, despublicar; incluía P28 a P30) | ❌ Descartada por enquanto (30/11): sem backend agora. Baralhos continuam só no aparelho, compartilhados por link ou arquivo. Plano antigo guardado em `docs/futuro/central/` só como histórico | — |
 | P27 | E6 Avaliação da instrução com PDFs de aula reais (rodar numa IA e medir % de cartões válidos) | ✅ Feito (16/11) | Claude + Marcelo |
 | P26 | Botão "Abrir baralho recebido" removido a pedido do Marcelo | ✅ v1.6.1 (15/11) | Claude |
 | P25 | Testar o Compartilhar → tatino. no Android dela (app instalado) — agora é o único jeito de receber baralho | ✅ Funcionou, enviando e recebendo (16/11) | Marcelo / estudante |
@@ -144,8 +139,6 @@ Atualizado em 27/11/2026. Ordem: mais recente em cima (número maior primeiro); 
 | P18 | Fase 2 · E3 Compartilhar e atualizar baralho por arquivo | ✅ Publicada na v1.3.0 (15/11) | Claude |
 | P17 | Fase 2 · E2 Editor de cartões + colar lista | ✅ Publicada (15/11) | Claude |
 | P16 | Fase 2 · E1 Vários baralhos | ✅ Publicada (15/11) | Claude |
-| P15 | Projeto no Google Cloud para a sincronização (E7) | ❌ Não se aplica: substituída pelo Firebase da central, que foi descartada (P31) | — |
-| P14 | Chave do Gemini no app | ⏸ Não se aplica: Gemini direto removido na v1.8 (copiar e colar não precisa de chave) | — |
 | P13 | Fase 2: aprovar SPEC-FASE2.md e PLANO-FASE2.md | ✅ Aprovado (15/11) | Marcelo |
 | P8 | Entrega 1: app + baralho de exemplo | ✅ Publicada | Claude |
 | P7 | Fase 2 · Criar cartões por formulário e compartilhar por arquivo | ✅ Decidido (E2 e E3) | — |
