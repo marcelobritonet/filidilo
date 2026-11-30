@@ -142,3 +142,61 @@ Consulta só de leitura no projeto 740606. Saíram os eventos com `teste: true`,
 | U4 | Pular e Não sei são usados (4–5 aparelhos); Arquivar, Favoritar e Corrigir, não | Na sessão, ficam Pular e Não sei; Arquivar, Favoritar e Corrigir podem ir para um menu "…" |
 | U5 | Base pequena e features recentes (favoritos, renovar, meta da semana, lembrete têm menos de 1 semana) | Para essas, "nunca usada" ainda não é veredito. Para backup, organizar, escrever cartão, corrigir com IA e QR, que existem há mais de uma semana, já é sinal |
 | U6 | O C7 ganha força: há candidatos claros a sair ou a ficar escondidos para todos | A opção A (enxugar para todos) passa a ser viável, sem precisar de dois modos |
+
+## 9. Nova linha (30/11): caminho feliz com no máximo 3 opções
+
+Decisão do Marcelo (30/11): **não** esconder features para liberar depois, porque isso traz complexidade. Em vez disso, o caminho feliz fica leve e direto: **receber baralho → estudar → escolher opções → responder → finalizar**. Em cada passo, no máximo 3 opções, na ordem **voltar · ação do estudo · avançar**. Durante o estudo, nada interrompe a pessoa nem a convida a sair do app. As outras features continuam no app, fora do caminho (menu "⋯", tela do baralho, tela inicial, Preferências).
+
+**Regra de contagem:** conta tudo o que se pode tocar na tela, menos o conteúdo do cartão (as alternativas são a própria resposta). O "←" do topo é o "voltar".
+
+### Passo a passo
+
+| Passo | Hoje (o que se pode tocar) | Proposta: voltar · ação · avançar | Para onde vai o resto |
+|---|---|---|---|
+| 1. Receber baralho (folha) | Agora não · Só adicionar · Começar a estudar (+ "Veio junto o progresso", quando vem) | **Agora não · Só adicionar · Começar a estudar**: já cumpre a regra (P147) | — |
+| 2. Estudar (tela do baralho) | ← · Configurar · Enviar · Estudar · QR (computador) · Ver arquivados · Subir de nível · Backup · Preferências | **← · ⋯ · Estudar**. O botão Estudar já começa com a última escolha ("10 acertos · todos os temas", escrito embaixo) | No "⋯": Configurar, Enviar, Ver cartões, Continuar no celular, Criar mais com IA / subir de nível. Backup e Preferências ficam só na tela inicial |
+| 3. Escolher opções (folha "Como estudar?") | Fechar · 3 modos · 4 metas · Conteúdo · Só os novos · Temas (marcar todos, cada tema, Favoritos) · Começar | **Fechar · Rodada (5 · 10 · 30 acertos) · Começar**. Abre por "Mudar", ao lado do resumo da rodada, e não é mais obrigatória | Num "Mais opções" fechado dentro da folha: Por tempo, Livre, Só os que nunca vi, Temas, Conteúdo, Favoritos |
+| 4a. Responder (antes de ver) | ← · chip do tema · Enviar cartão · Favoritar · Mostrar resposta / alternativas · Não sei · Pular · Corrigir · Arquivar | **← · Mostrar resposta (ou alternativas) · Não sei** | Num "⋯" discreto no topo, ao lado do contador: Pular, Favoritar, Corrigir, Arquivar, Enviar cartão. O chip do tema vira texto, sem toque |
+| 4b. Responder (depois de ver) | Acertei · Acertei no chute · Errei (alternativas: Continuar · Foi no chute) | **Errei · Acertei** (alternativas: só **Continuar**). Sai o "no chute" | — |
+| 5. Finalizar (fim da sessão) | Compartilhar · Me lembrar todo dia · Instalar · Criar mais cartões com IA · Mais uma rodada · Voltar ao início, mais confete, ofensiva, folga, conquista e placar | **Voltar ao início · Me lembrar amanhã · Mais uma rodada**. Placar, ofensiva, conquista e "Amanhã N cartões voltam" ficam como texto, sem botão. Com o lembrete já criado, a ação do meio some (2 opções) | Compartilhar resultado: selo da ofensiva e Progresso (já existem). Instalar: tela inicial e Preferências. Mais cartões com IA: "⋯" do baralho |
+
+### Por que cada corte
+
+| Corte | Dado ou argumento |
+|---|---|
+| Folha de opções deixa de ser obrigatória | 44 das 65 sessões saíram com 10 acertos (o padrão), e metade dos aparelhos nunca mudou nada. O "Estudar" direto tira um passo inteiro de quem chega; quem gosta de mudar continua a um toque ("Mudar") |
+| Metas 5 · 10 · 30 | 10 é o padrão; 30 foi escolhido por 6 aparelhos e 5 por 4; 15 por 1 e 20 por nenhum. Por tempo: nenhum. Livre: 2 |
+| "Só os que nunca vi" e Temas em "Mais opções" | "Só os novos": 5 aparelhos. Favoritos: nenhum. Temas: não há evento que diga se alguém desmarcou um tema (o `sessao_iniciada` só traz quantos foram) |
+| Sai o "no chute" | 10 de 785 respostas (1,3%). Dá para medir o mesmo de outra forma depois, se fizer falta |
+| Pular, Favoritar, Corrigir, Arquivar e Enviar no "⋯" | Pular: 5 aparelhos. Os outros quatro: 0 ou 1. Continuam a um toque e meio |
+| Fim sem Compartilhar, Instalar e IA | Os três levam para fora do app (outro app, a loja, o site da IA) no momento em que a pessoa deveria fechar o ciclo e voltar amanhã. Compartilhar: 1 aparelho. Instalar: 0. Mais cartões: 4 tocaram, 1 salvou |
+| "Me lembrar" fica no fim | É a ação que puxa a volta, que é o problema número 1 (só 5 estudaram em 2 dias) |
+
+### Riscos
+
+| # | Risco | Como amenizar |
+|---|---|---|
+| R1 | Quem envia baralhos perde o botão Enviar à vista (o link traz 3/4 dos aparelhos) | O Enviar fica como o primeiro item do "⋯" do baralho. Ou fica como ícone ao lado do título, e o "⋯" junta o resto (ver D7) |
+| R2 | O "⋯" vira gaveta de tudo e esconde o que é útil | Ordem fixa e curta, no máximo 5 itens |
+| R3 | Sem a folha obrigatória, a pessoa não descobre "Só os que nunca vi" | O resumo embaixo do Estudar mostra a rodada e tem o "Mudar". Quando sobrarem cartões nunca vistos, o resumo diz "· 12 nunca vistos" |
+| R4 | O "no chute" alimenta a nota 2 da repetição espaçada | Sem ele, o acerto conta como 3. O efeito é pequeno com 1,3% de uso |
+| R5 | O fim fica sem a "comemoração social" | Confete, pavão e conquista continuam. Só o botão de compartilhar sai |
+
+### O que medir depois (antes e depois, por 2 semanas)
+
+| Medida | Hoje |
+|---|---|
+| Dos que abriram um link, quantos responderam o 1º cartão | 12 de 29 |
+| Sessões iniciadas que chegaram ao fim | 34 de 65 |
+| Aparelhos que estudaram em mais de um dia | 5 de 23 |
+| Lembretes criados | Começou em 29/11 |
+
+### Decisões
+
+| # | Pergunta | Recomendação |
+|---|---|---|
+| D6 | O "Estudar" começa direto, e a folha de opções só abre por "Mudar"? | Sim |
+| D7 | O Enviar fica no "⋯" do baralho ou como ícone ao lado do título? | Ícone ao lado do título, como hoje: é o que traz gente nova, e fica fora do estudo |
+| D8 | Sai o "no chute"? | Sim |
+| D9 | No fim, só "Voltar ao início · Me lembrar · Mais uma rodada"? | Sim |
+| D10 | As ações do cartão vão para um "⋯" no topo da sessão? | Sim. É o único item além dos 3, mas fica fora da área de resposta |
