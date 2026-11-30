@@ -2,6 +2,12 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.49.1] — 2026-11-30
+
+### Correções
+
+- **As alternativas dos cartões criados com IA entregavam menos a resposta.** Às vezes a IA escrevia a resposta certa de outro jeito que se destacava das erradas, como "Grupo jacobino" entre "Girondinos" e "Bonapartistas". Agora a instrução pede de 1 a 3 formas da certa, só quando houver uma boa, e nenhuma outra forma quando a resposta é um nome (de pessoa, grupo, lugar, obra…). Vale para os baralhos criados a partir de agora.
+
 ## [3.49.0] — 2026-11-29
 
 ### Novidades
