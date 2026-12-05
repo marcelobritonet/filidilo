@@ -15,7 +15,7 @@ import { formasAceitas, NIVEIS_COM_ALTERNATIVAS, partesDaFrente } from '../core/
 import { normalizarNivel, type Baralho, type Cartao, type CartaoAssociacao, type CartaoCalculo, type CartaoColunas, type CartaoLacunas, type CartaoVF, type Objetivo } from '../core/types'
 import { avaliarBaralho, convidaSubir } from '../core/desempenho'
 import { LAYOUTS_FIM, pecaFimSessao } from '../core/artes'
-import { fecharSessao, type Marco } from '../core/conquistas'
+import { fecharSessao, type Marco, motivoComemoracao } from '../core/conquistas'
 import { concluirSessao, type Conclusao } from '../core/ofensiva'
 import { Cronometro, fotografarDominio, gravarSessao } from '../core/sessoes'
 import { sincronizar } from '../core/sync'
@@ -75,7 +75,7 @@ function BotaoCorrigir({ acoes }: { acoes: Acoes }) {
   )
 }
 
-export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair, criarMais, mudou, avisar }: { baralho: Baralho; modo: Modo; opcoes: OpcoesFila; limite?: Limite; comemorar?: boolean; sair: () => void; criarMais: (assunto?: string, temaId?: string) => void; mudou?: () => void; avisar?: (a: Aviso) => void }) {
+export function Sessao({ baralho: inicial, modo, opcoes, limite, sair, criarMais, mudou, avisar }: { baralho: Baralho; modo: Modo; opcoes: OpcoesFila; limite?: Limite; sair: () => void; criarMais: (assunto?: string, temaId?: string) => void; mudou?: () => void; avisar?: (a: Aviso) => void }) {
   // Cópia local: correções feitas durante a sessão entram aqui sem reiniciar a sessão.
   const [baralho, setBaralho] = useState(inicial)
   const [corrigindo, setCorrigindo] = useState(false)
@@ -467,7 +467,6 @@ export function Sessao({ baralho: inicial, modo, opcoes, limite, comemorar, sair
           modo={modo}
           tempo={porTempo ? (esgotou ? 'esgotado' : relogio(totalMs - restante)) : undefined}
           bateuMeta={bateuMeta}
-          comemorar={!!comemorar && rodada === 0}
           outra={() => setRodada((r) => r + 1)}
           sair={sair}
           temaFraco={fracoId ? nomeTema(baralho, fracoId) : undefined}
@@ -533,8 +532,6 @@ function Fim(props: {
   modo: Modo
   tempo?: string
   bateuMeta?: boolean
-  /** Pavão no fim: só na 1ª rodada de um baralho recebido, para incentivar (P156). */
-  comemorar?: boolean
   temaFraco?: string
   /** Tema com poucos cartões, sugerido depois da primeira sessão de um baralho novo (tem prioridade). */
   temaPoucos?: { id: string; nome: string }
@@ -553,7 +550,6 @@ function Fim(props: {
   const assuntoAcabou = objetivo?.foco?.length ? `Aprofundar: ${objetivo.foco.join(', ')}` : undefined
   useEffect(() => evento('sessao_concluida', { motivo: props.fimMotivo, ...placar }), [])
   const total = placar.certos + placar.errados + placar.chutes
-  const pct = total ? Math.round((100 * placar.certos) / total) : 0
   // "Que tal mais cartões?" só quando faz sentido (P156); decidido uma vez, ao abrir o fim.
   // "Subir de nível" (P160, antes na tela do baralho): mesma régua do Criar com IA, nas últimas respostas, já com as desta sessão.
   const [maisCartoes, setMaisCartoes] = useState<MotivoMaisCartoes | null>(null)
@@ -601,7 +597,7 @@ function Fim(props: {
       .then((l) => setAmanha(voltamAmanha(baralho, new Map(l.map((e) => [e.id, e])))))
       .catch(() => undefined)
   }, [])
-  const motivo = conquista?.marco ? 'marco' : bateuMeta ? 'meta' : total >= 10 && pct >= 80 ? 'acerto' : ''
+  const motivo = motivoComemoracao(conquista?.marco, !!bateuMeta, total, placar.certos)
   useEffect(() => {
     if (!motivo) return
     evento('comemoracao', { motivo })
@@ -625,11 +621,10 @@ function Fim(props: {
     peca: (comNome) =>
       pecaFimSessao({ ...placar, baralho: baralho.titulo, comNome, bateuMeta, tempo: tempo && tempo !== 'esgotado' ? tempo : undefined, sequencia: ofensiva?.sequencia ?? sequencia, urlApp: urlApp(), marco }, layout),
   }))
-  const mostrarPavao = !!motivo && !!props.comemorar
   return (
-    <section class={`fim ${mostrarPavao ? 'comemorando' : ''}`}>
-      {mostrarPavao && <Confete />}
-      {mostrarPavao ? <Pavao /> : <span class="icone-fim"><Icone nome="avancar" tamanho={48} /></span>}
+    <section class={`fim ${motivo ? 'comemorando' : ''}`}>
+      {motivo && <Confete />}
+      {motivo ? <Pavao /> : <span class="icone-fim"><Icone nome="avancar" tamanho={48} /></span>}
       <h2>{bateuMeta ? 'Meta atingida!' : tempo === 'esgotado' ? 'Tempo esgotado' : 'Rodada concluída'}</h2>
       <p class="resultado-fim">
         <strong>{placar.certos} de {total} {total === 1 ? 'certo' : 'certos'}</strong>

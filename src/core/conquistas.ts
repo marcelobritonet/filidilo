@@ -159,6 +159,16 @@ export async function iniciarMarcos(baralhos: Baralho[]): Promise<void> {
   await gravarComemorados(new Set(ja.map((m) => m.id)))
 }
 
+/**
+ * Por que o pavão comemora no fim da sessão ('' = não comemora): conquista nova, meta atingida ou
+ * 80% ou mais com 10 respostas ou mais. Vale para toda rodada (P164).
+ */
+export function motivoComemoracao(marco: Marco | undefined, bateuMeta: boolean, respostas: number, acertos: number): 'marco' | 'meta' | 'acerto' | '' {
+  if (marco) return 'marco'
+  if (bateuMeta) return 'meta'
+  return respostas >= 10 && Math.round((100 * acertos) / respostas) >= 80 ? 'acerto' : ''
+}
+
 /** No fim da sessão: a sequência de agora e o marco novo (se houver), já marcado como comemorado. */
 export async function fecharSessao(baralhos: Baralho[], bateuMeta: boolean): Promise<{ sequencia: number; marco?: Marco }> {
   const s = await situacao(baralhos, bateuMeta)

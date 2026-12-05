@@ -2,6 +2,12 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.52.1] — 2026-12-04
+
+### Correções
+
+- **O pavão voltou a comemorar no fim da sessão.** Quando você bate a meta, ganha uma conquista ou acerta 80% ou mais (com 10 respostas ou mais), ele abre o leque e sacode a cauda junto com o confete, em qualquer rodada.
+
 ## [3.52.0] — 2026-11-30
 
 ### Novidades

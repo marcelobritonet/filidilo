@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { diaLocal, diasSeguidos, marcoNovo, marcosAtingidos, resumoSemana } from './conquistas'
+import { diaLocal, diasSeguidos, marcoNovo, marcosAtingidos, motivoComemoracao, resumoSemana } from './conquistas'
 
 const em = (s: string) => new Date(s).getTime()
 const AGORA = em('2026-11-21T10:00:00')
@@ -63,5 +63,17 @@ describe('marcos', () => {
   it('primeira sessão só depois de responder', () => {
     expect(marcosAtingidos(base)).toEqual([])
     expect(marcoNovo(marcosAtingidos({ ...base, respostas: 5 }), new Set()).mostrar?.tipo).toBe('primeira_sessao')
+  })
+})
+
+describe('comemoração do fim da sessão (P164)', () => {
+  const marco = marcosAtingidos({ sequencia: 0, respostas: 5, bateuMeta: false, dominados: [] })[0]
+  it('conquista nova comemora', () => expect(motivoComemoracao(marco, false, 5, 0)).toBe('marco'))
+  it('meta atingida comemora em qualquer rodada', () => expect(motivoComemoracao(undefined, true, 5, 5)).toBe('meta'))
+  it('80% ou mais com 10 respostas ou mais comemora', () => expect(motivoComemoracao(undefined, false, 10, 8)).toBe('acerto'))
+  it('abaixo de 80% ou com menos de 10 respostas, não', () => {
+    expect(motivoComemoracao(undefined, false, 10, 7)).toBe('')
+    expect(motivoComemoracao(undefined, false, 9, 9)).toBe('')
+    expect(motivoComemoracao(undefined, false, 0, 0)).toBe('')
   })
 })

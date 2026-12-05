@@ -260,6 +260,8 @@ Resultado: título, "8 de 10 certos", uma linha de ofensiva (às vezes), "Amanh�
 
 Arquivos: `src/ui/Sessao.tsx`, `src/ui/Inicio.tsx`, `src/ui/Importar.tsx`, `src/ui/App.tsx`, `src/ui/Progresso.tsx`, `src/ui/estilo.css`. 393 testes e typecheck ok. Conferido no navegador do agente (375×812, pelo IP da rede): baralho recebido → rodada de 5 → menu "⋯" → só Continuar ao acertar → fim com pavão → tela do baralho com o resumo → Estudar direto → Acertei · Errei.
 
+**Revertido em 04/12 (P164):** o "pavão só às vezes" gerou reclamação de usuários. Pavão e confete voltaram a aparecer em toda rodada com conquista, meta ou 80% ou mais; isso substitui a D14 e as menções a "pavão só na 1ª rodada do recebido" abaixo.
+
 ## 12. Fim da sessão: proposta objetiva (D9)
 
 Hoje o fim tem até 14 coisas: pavão, título, placar em frase, "% de acerto", nunca vistos, ofensiva (2 linhas), folga, quadro de conquista, Compartilhar, "Amanhã…" (2 frases), Me lembrar, Instalar, "Que tal mais cartões?" (com texto e botão), Mais uma rodada e Voltar ao início.
