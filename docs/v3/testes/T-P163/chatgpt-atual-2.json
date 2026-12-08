@@ -1,0 +1,538 @@
+{
+  "instrucao": "criar-20",
+  "temas": [
+    {
+      "id": "contexto-revolucao",
+      "nome": "Contexto e causas"
+    },
+    {
+      "id": "inicio-e-fases",
+      "nome": "Início e fases da Revolução"
+    },
+    {
+      "id": "grupos-e-personagens",
+      "nome": "Grupos políticos e personagens"
+    },
+    {
+      "id": "transformacoes-e-legado",
+      "nome": "Transformações e legado"
+    }
+  ],
+  "cartoes": [
+    {
+      "id": "c1",
+      "tipo": "associacao",
+      "tema": "contexto-revolucao",
+      "frente": "Qual era a principal característica da sociedade francesa antes da Revolução de 1789?",
+      "outrasFrentes": [
+        "Como era organizada a sociedade francesa no final do século XVIII?",
+        "Qual estrutura social predominava na França antes da queda da monarquia absolutista?",
+        "Como se dividia a sociedade francesa no período anterior à Revolução Francesa?"
+      ],
+      "opcoes": [
+        "Uma sociedade dividida em três estados",
+        "Uma sociedade organizada em sindicatos",
+        "Uma sociedade sem privilégios hereditários",
+        "Uma sociedade dividida por categorias profissionais",
+        "Uma sociedade baseada em castas militares",
+        "Uma sociedade governada por assembleias populares",
+        "Uma sociedade formada por comunidades independentes",
+        "Uma sociedade organizada em partidos políticos"
+      ],
+      "correta": 0,
+      "outrasFormas": [
+        "Uma sociedade estruturada em três ordens sociais"
+      ],
+      "explicacao": "O clero, a nobreza e o Terceiro Estado formavam os três estados, com direitos e obrigações desiguais.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c2",
+      "tipo": "associacao",
+      "tema": "contexto-revolucao",
+      "frente": "Qual grupo social reunia a burguesia, os trabalhadores urbanos e os camponeses na França pré-revolucionária?",
+      "outrasFrentes": [
+        "A qual estado pertenciam os grupos que não faziam parte do clero nem da nobreza?",
+        "Onde estavam classificados os comerciantes e os camponeses na organização social francesa?",
+        "Qual ordem social concentrava a maior parte da população francesa antes de 1789?"
+      ],
+      "opcoes": [
+        "Primeiro Estado",
+        "Segundo Estado",
+        "Terceiro Estado",
+        "Estado Absolutista",
+        "Estado Feudal",
+        "Estado Mercantil"
+      ],
+      "correta": 2,
+      "outrasFormas": [],
+      "explicacao": "O Terceiro Estado reunia a maioria da população e incluía grupos com condições econômicas muito diferentes.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c3",
+      "tipo": "associacao",
+      "tema": "contexto-revolucao",
+      "frente": "Qual acontecimento agravou a crise financeira da monarquia francesa antes de 1789?",
+      "outrasFrentes": [
+        "Que situação econômica contribuiu diretamente para o enfraquecimento financeiro do governo francês?",
+        "O que aumentou os problemas financeiros do Estado francês nas décadas anteriores à Revolução?",
+        "Qual problema nas contas públicas pressionava a monarquia francesa no final do século XVIII?"
+      ],
+      "opcoes": [
+        "A expansão das exportações agrícolas",
+        "O endividamento provocado por guerras e gastos da monarquia",
+        "A redução dos impostos sobre a nobreza",
+        "A industrialização acelerada do país",
+        "A descoberta de grandes reservas de ouro",
+        "A expansão territorial na América",
+        "A redução dos gastos militares",
+        "O crescimento das receitas do comércio colonial"
+      ],
+      "correta": 1,
+      "outrasFormas": [
+        "As dívidas acumuladas com conflitos e despesas da Coroa"
+      ],
+      "explicacao": "Guerras, incluindo o apoio francês à independência dos Estados Unidos, e os elevados gastos da monarquia ampliaram a dívida pública.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c4",
+      "tipo": "associacao",
+      "tema": "inicio-e-fases",
+      "frente": "Qual acontecimento de 14 de julho de 1789 se tornou símbolo do início da Revolução Francesa?",
+      "outrasFrentes": [
+        "Que episódio de julho de 1789 representou o ataque popular a um símbolo do poder real?",
+        "Qual fortaleza parisiense foi tomada pela população no começo da Revolução?",
+        "Que evento ficou marcado na história francesa como símbolo da luta contra o absolutismo?"
+      ],
+      "opcoes": [
+        "A execução de Luís XVI",
+        "A queda do Palácio de Versalhes",
+        "A tomada da Bastilha",
+        "O golpe de Napoleão Bonaparte",
+        "A assinatura do Tratado de Paris",
+        "A proclamação do Império",
+        "A invasão da Assembleia Nacional",
+        "A coroação de Luís XVIII"
+      ],
+      "correta": 2,
+      "outrasFormas": [],
+      "explicacao": "A tomada da Bastilha foi uma revolta popular contra uma prisão-fortaleza associada ao poder absolutista.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c5",
+      "tipo": "associacao",
+      "tema": "inicio-e-fases",
+      "frente": "Qual documento de 1789 proclamou direitos como liberdade e igualdade perante a lei?",
+      "outrasFrentes": [
+        "Que documento revolucionário estabeleceu princípios fundamentais dos direitos individuais na França?",
+        "Qual declaração francesa afirmou direitos naturais como liberdade e propriedade?",
+        "Que texto político de 1789 expressou os princípios de liberdade e igualdade jurídica?"
+      ],
+      "opcoes": [
+        "Código Napoleônico",
+        "Constituição Civil do Clero",
+        "Declaração dos Direitos do Homem e do Cidadão",
+        "Tratado de Versalhes",
+        "Constituição do Ano VIII",
+        "Declaração de Independência Americana",
+        "Édito de Nantes",
+        "Carta Constitucional de 1814"
+      ],
+      "correta": 2,
+      "outrasFormas": [],
+      "explicacao": "A declaração foi aprovada em agosto de 1789 e expressou princípios fundamentais do pensamento iluminista.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c6",
+      "tipo": "associacao",
+      "tema": "grupos-e-personagens",
+      "frente": "Qual grupo político defendia posições mais radicais durante a Revolução Francesa?",
+      "outrasFrentes": [
+        "Que corrente revolucionária defendia medidas mais radicais contra os adversários da Revolução?",
+        "Qual grupo teve destaque durante o período conhecido como Terror?",
+        "Que agrupamento político estava associado à liderança de Robespierre?"
+      ],
+      "opcoes": [
+        "Girondinos",
+        "Jacobinos",
+        "Monarquistas constitucionais",
+        "Realistas",
+        "Bonapartistas",
+        "Legitimistas",
+        "Orleanistas",
+        "Feuillants"
+      ],
+      "correta": 1,
+      "outrasFormas": [],
+      "explicacao": "Os jacobinos defendiam medidas revolucionárias mais radicais e tiveram grande influência durante a Convenção Nacional.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c7",
+      "tipo": "associacao",
+      "tema": "transformacoes-e-legado",
+      "frente": "Qual governante assumiu o poder após o golpe de 18 de Brumário, em 1799?",
+      "outrasFrentes": [
+        "Quem liderou o golpe que encerrou o Diretório na França?",
+        "Qual militar francês estabeleceu o Consulado após a crise revolucionária?",
+        "Quem se tornou primeiro-cônsul depois da mudança de governo em novembro de 1799?"
+      ],
+      "opcoes": [
+        "Luís XVIII",
+        "Maximilien de Robespierre",
+        "Georges Danton",
+        "Napoleão Bonaparte",
+        "Charles de Gaulle",
+        "Jean-Paul Marat",
+        "Lafayette",
+        "Luís Filipe I"
+      ],
+      "correta": 3,
+      "outrasFormas": [],
+      "explicacao": "Napoleão Bonaparte liderou o golpe de 18 de Brumário e assumiu como primeiro-cônsul da França.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c8",
+      "tipo": "vf",
+      "tema": "contexto-revolucao",
+      "frente": "O Iluminismo influenciou a Revolução Francesa ao defender ideias como liberdade, razão e crítica ao absolutismo.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "Os pensadores iluministas defendiam a manutenção dos privilégios hereditários da nobreza.",
+          "resposta": false,
+          "explicacao": "O pensamento iluminista questionava os privilégios tradicionais e defendia princípios de igualdade jurídica."
+        },
+        {
+          "frente": "As ideias iluministas contribuíram para questionar o poder absoluto dos monarcas.",
+          "resposta": true
+        },
+        {
+          "frente": "A defesa da separação dos poderes por Montesquieu influenciou o pensamento político revolucionário.",
+          "resposta": true
+        },
+        {
+          "frente": "O pensamento iluminista rejeitava o uso da razão na análise da sociedade e da política.",
+          "resposta": false,
+          "explicacao": "A valorização da razão era uma das características centrais do Iluminismo."
+        }
+      ],
+      "explicacao": "O Iluminismo defendia a razão, os direitos individuais e a limitação do poder político, influenciando os revolucionários.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c9",
+      "tipo": "vf",
+      "tema": "contexto-revolucao",
+      "frente": "Antes da Revolução Francesa, o clero e a nobreza possuíam privilégios que não eram compartilhados pela maioria da população.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "O Terceiro Estado era o grupo social que concentrava os principais privilégios fiscais da França.",
+          "resposta": false,
+          "explicacao": "Os principais privilégios fiscais pertenciam ao clero e à nobreza, enquanto o Terceiro Estado suportava grande parte da carga tributária."
+        },
+        {
+          "frente": "A sociedade francesa anterior a 1789 apresentava profundas desigualdades jurídicas e sociais.",
+          "resposta": true
+        },
+        {
+          "frente": "A maior parte da população francesa pertencia ao clero ou à nobreza.",
+          "resposta": false,
+          "explicacao": "A maioria da população pertencia ao Terceiro Estado."
+        },
+        {
+          "frente": "Os camponeses faziam parte do Terceiro Estado e enfrentavam obrigações e tributos.",
+          "resposta": true
+        }
+      ],
+      "explicacao": "A sociedade de ordens mantinha privilégios para os dois primeiros estados e concentrava obrigações sobre o Terceiro Estado.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c10",
+      "tipo": "vf",
+      "tema": "inicio-e-fases",
+      "frente": "A Revolução Francesa eliminou imediatamente todas as desigualdades econômicas existentes no país.",
+      "resposta": false,
+      "explicacao": "A Revolução transformou as estruturas políticas e jurídicas, mas não eliminou imediatamente as desigualdades econômicas e sociais.",
+      "variantes": [
+        {
+          "frente": "A Revolução Francesa contribuiu para acabar com os privilégios feudais.",
+          "resposta": true
+        },
+        {
+          "frente": "As mudanças revolucionárias ocorreram sem conflitos entre diferentes grupos sociais e políticos.",
+          "resposta": false,
+          "explicacao": "A Revolução foi marcada por conflitos sociais, disputas políticas, guerras e violência."
+        },
+        {
+          "frente": "A monarquia francesa foi abolida durante a Convenção Nacional, em 1792.",
+          "resposta": true
+        },
+        {
+          "frente": "Após 1789, a França permaneceu continuamente sob uma monarquia absolutista.",
+          "resposta": false,
+          "explicacao": "O absolutismo foi derrubado e a França passou por diferentes regimes políticos, incluindo república e império."
+        }
+      ],
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c11",
+      "tipo": "vf",
+      "tema": "grupos-e-personagens",
+      "frente": "Durante o período do Terror, os jacobinos exerceram forte influência política e promoveram perseguições a adversários da Revolução.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "O Terror foi um período marcado pela repressão política e por numerosas execuções.",
+          "resposta": true
+        },
+        {
+          "frente": "Robespierre era um dos principais líderes dos girondinos.",
+          "resposta": false,
+          "explicacao": "Robespierre era associado aos jacobinos, corrente revolucionária mais radical."
+        },
+        {
+          "frente": "Os girondinos defendiam posições geralmente mais moderadas que as dos jacobinos.",
+          "resposta": true
+        },
+        {
+          "frente": "O governo jacobino aboliu todas as formas de repressão política durante o Terror.",
+          "resposta": false,
+          "explicacao": "O período foi caracterizado justamente pela repressão e perseguição de opositores."
+        }
+      ],
+      "explicacao": "O Terror ocorreu principalmente entre 1793 e 1794, sob forte influência jacobina e liderança de Robespierre.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c12",
+      "tipo": "vf",
+      "tema": "transformacoes-e-legado",
+      "frente": "O Código Napoleônico consolidou princípios como a igualdade jurídica e a proteção da propriedade privada.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "O Código Napoleônico restabeleceu os privilégios jurídicos hereditários da nobreza.",
+          "resposta": false,
+          "explicacao": "O código consolidou a igualdade civil perante a lei e não restabeleceu os privilégios jurídicos do Antigo Regime."
+        },
+        {
+          "frente": "A legislação napoleônica influenciou sistemas jurídicos de diversos países.",
+          "resposta": true
+        },
+        {
+          "frente": "O Código Napoleônico foi criado durante o governo de Luís XVI.",
+          "resposta": false,
+          "explicacao": "O código foi promulgado em 1804, durante o governo de Napoleão Bonaparte."
+        },
+        {
+          "frente": "A proteção da propriedade privada foi um dos princípios preservados pela legislação napoleônica.",
+          "resposta": true
+        }
+      ],
+      "explicacao": "Promulgado em 1804, o Código Napoleônico organizou o direito civil francês e preservou conquistas da Revolução.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c13",
+      "tipo": "lacunas",
+      "tema": "inicio-e-fases",
+      "frente": "Em 1789, diante da crise financeira e política, Luís XVI convocou os ____ Gerais para discutir a situação do reino.",
+      "respostas": [
+        "Estados"
+      ],
+      "explicacao": "Os Estados Gerais reuniam representantes dos três estados da sociedade francesa e foram convocados em maio de 1789.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c14",
+      "tipo": "lacunas",
+      "tema": "inicio-e-fases",
+      "frente": "Em janeiro de 1793, o antigo monarca francês ____ foi executado na guilhotina.",
+      "respostas": [
+        "Luís XVI"
+      ],
+      "explicacao": "A execução de Luís XVI ocorreu durante a Convenção Nacional, após a abolição da monarquia.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c15",
+      "tipo": "lacunas",
+      "tema": "transformacoes-e-legado",
+      "frente": "O golpe de 18 de Brumário, em 1799, encerrou o governo do ____ e iniciou o Consulado.",
+      "respostas": [
+        "Diretório"
+      ],
+      "explicacao": "O Diretório foi substituído pelo Consulado, regime no qual Napoleão Bonaparte assumiu o posto de primeiro-cônsul.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c16",
+      "tipo": "colunas",
+      "tema": "inicio-e-fases",
+      "frente": "Relacione cada acontecimento revolucionário à sua descrição histórica.",
+      "outrasFrentes": [
+        "Associe os eventos da Revolução Francesa às suas respectivas características.",
+        "Combine cada episódio revolucionário com o acontecimento correspondente.",
+        "Ligue os principais marcos da Revolução Francesa às suas descrições."
+      ],
+      "pares": [
+        {
+          "esquerda": "Tomada da Bastilha",
+          "direita": "Ataque popular à prisão-fortaleza em Paris"
+        },
+        {
+          "esquerda": "Juramento do Jogo da Péla",
+          "direita": "Compromisso de elaborar uma constituição"
+        },
+        {
+          "esquerda": "Noite de 4 de agosto",
+          "direita": "Abolição dos privilégios feudais"
+        },
+        {
+          "esquerda": "Declaração de Direitos de 1789",
+          "direita": "Proclamação de direitos individuais"
+        },
+        {
+          "esquerda": "Abolição da monarquia",
+          "direita": "Proclamação da República em 1792"
+        },
+        {
+          "esquerda": "Golpe de 18 de Brumário",
+          "direita": "Substituição do Diretório pelo Consulado"
+        }
+      ],
+      "explicacao": "Esses acontecimentos representam momentos importantes da transformação política e social francesa entre 1789 e 1799.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c17",
+      "tipo": "colunas",
+      "tema": "grupos-e-personagens",
+      "frente": "Associe cada personagem histórico à sua atuação durante a Revolução Francesa.",
+      "outrasFrentes": [
+        "Ligue os principais personagens revolucionários às suas respectivas atuações.",
+        "Relacione cada figura histórica ao papel que desempenhou na Revolução Francesa.",
+        "Combine os nomes dos personagens com suas contribuições políticas."
+      ],
+      "pares": [
+        {
+          "esquerda": "Maximilien de Robespierre",
+          "direita": "Liderança jacobina durante o Terror"
+        },
+        {
+          "esquerda": "Georges Danton",
+          "direita": "Líder revolucionário e orador radical"
+        },
+        {
+          "esquerda": "Jean-Paul Marat",
+          "direita": "Jornalista e defensor da causa popular"
+        },
+        {
+          "esquerda": "Marquês de Lafayette",
+          "direita": "Comandante da Guarda Nacional parisiense"
+        },
+        {
+          "esquerda": "Emmanuel Joseph Sieyès",
+          "direita": "Autor do panfleto sobre o Terceiro Estado"
+        },
+        {
+          "esquerda": "Napoleão Bonaparte",
+          "direita": "Líder do golpe de 18 de Brumário"
+        }
+      ],
+      "explicacao": "Os personagens tiveram atuações distintas nos diferentes momentos da Revolução e na reorganização política posterior.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c18",
+      "tipo": "conceito",
+      "tema": "contexto-revolucao",
+      "frente": "Como se chama o sistema político em que o monarca concentra os principais poderes do Estado?",
+      "verso": "Absolutismo monárquico.",
+      "outrasFrentes": [
+        "Qual regime político concentra a autoridade estatal nas mãos do rei?",
+        "Como é denominado o sistema de governo caracterizado pelo poder centralizado do monarca?",
+        "Que modelo político predominava na França antes da Revolução de 1789?"
+      ],
+      "explicacao": "No absolutismo, o monarca concentrava amplos poderes políticos e administrativos, legitimados tradicionalmente pelo direito divino.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c19",
+      "tipo": "conceito",
+      "tema": "inicio-e-fases",
+      "frente": "Como se chama o regime político em que o chefe de Estado é escolhido por mecanismos diferentes da sucessão hereditária monárquica?",
+      "verso": "República.",
+      "outrasFrentes": [
+        "Qual forma de governo substituiu a monarquia francesa em setembro de 1792?",
+        "Como é denominado o regime que não possui um monarca hereditário como chefe de Estado?",
+        "Que forma de governo foi proclamada na França durante a Convenção Nacional?"
+      ],
+      "explicacao": "A República foi proclamada na França em 21 de setembro de 1792, após a queda da monarquia.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c20",
+      "tipo": "conceito",
+      "tema": "transformacoes-e-legado",
+      "frente": "Como é chamado o princípio político segundo o qual a autoridade legítima de um governo deriva dos cidadãos?",
+      "verso": "Soberania popular.",
+      "outrasFrentes": [
+        "Que princípio estabelece que o poder político pertence ao povo?",
+        "Como se denomina a ideia de que os cidadãos são a fonte legítima do poder estatal?",
+        "Qual princípio político fundamenta a participação dos cidadãos na definição do governo?"
+      ],
+      "explicacao": "A soberania popular se contrapõe à ideia de que o poder político pertence exclusivamente ao monarca por direito divino.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    }
+  ]
+}

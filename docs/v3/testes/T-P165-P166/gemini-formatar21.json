@@ -1,0 +1,13 @@
+{
+"instrucao": "formatar-21",
+"temas": [{"id":"primeira-republica","nome":"Primeira República"}],
+"cartoes": [
+{"id":"c1","tipo":"conceito","tema":"primeira-republica","frente":"Quem foi o primeiro presidente do Brasil?","verso":"Deodoro da Fonseca","explicacao":"","fonte":{"apostila":"Perguntas próprias"}},
+{"id":"c2","tipo":"conceito","tema":"primeira-republica","frente":"Em que ano foi proclamada a República no Brasil?","verso":"1889","explicacao":"","fonte":{"apostila":"Perguntas próprias"}},
+{"id":"c3","tipo":"vf","tema":"primeira-republica","frente":"A Constituição de 1891 instituiu o voto secreto.","resposta":false,"explicacao":"O voto era aberto.","variantes":[{"frente":"O voto na Constituição de 1891 era aberto.","resposta":true},{"frente":"A Constituição de 1891 estabeleceu o voto secreto para os eleitores.","resposta":false,"explicacao":"O voto era aberto."},{"frente":"Sob a Constituição de 1891, o voto não era secreto.","resposta":true},{"frente":"A Constituição de 1891 manteve o voto aberto.","resposta":true}],"fonte":{"apostila":"Perguntas próprias"}},
+{"id":"c4","tipo":"associacao","tema":"primeira-republica","frente":"Qual presidente ficou conhecido pela política dos governadores?","outrasFrentes":["Que presidente da República ficou marcado pela política dos governadores?","Qual governante brasileiro ficou conhecido pela política dos governadores?","A política dos governadores ficou associada a qual presidente?"],"opcoes":["Prudente de Morais","Campos Sales","Rodrigues Alves","Afonso Pena"],"correta":1,"explicacao":"Campos Sales ficou conhecido pela política dos governadores.","fonte":{"apostila":"Perguntas próprias"}},
+{"id":"c5","tipo":"conceito","tema":"primeira-republica","frente":"O que foi a Revolta da Vacina?","verso":"Revolta popular no Rio, em 1904, contra a vacinação obrigatória","explicacao":"","fonte":{"apostila":"Perguntas próprias"}},
+{"id":"c6","tipo":"lacunas","tema":"primeira-republica","frente":"A alternância de poder entre São Paulo e Minas ficou conhecida como política do ____.","respostas":["café com leite"],"explicacao":"","fonte":{"apostila":"Perguntas próprias"}}
+],
+"naoConvertidos": []
+}

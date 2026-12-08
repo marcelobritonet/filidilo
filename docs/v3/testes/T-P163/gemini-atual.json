@@ -1,0 +1,490 @@
+{
+  "instrucao": "criar-20",
+  "temas": [
+    {
+      "id": "antecedentes-e-crise",
+      "nome": "Antecedentes e Crise do Antigo Regime"
+    },
+    {
+      "id": "assembleia-e-constituicao",
+      "nome": "Assembleia Nacional e Queda do Absolutismo"
+    },
+    {
+      "id": "convencao-e-terror",
+      "nome": "Convenção Nacional e o Período do Terror"
+    },
+    {
+      "id": "diretorio-e-legado",
+      "nome": "Diretório e Legado Revolucionário"
+    }
+  ],
+  "cartoes": [
+    {
+      "id": "c1",
+      "tipo": "associacao",
+      "tema": "antecedentes-e-crise",
+      "frente": "Qual grupo social pagava a maior parte dos impostos na França pré-revolucionária sem ter poder político correspondente?",
+      "outrasFrentes": [
+        "Que setor da sociedade francesa arcava com os tributos do Antigo Regime enquanto clero e nobreza mantinham privilégios?",
+        "Qual parcela da população formava a maioria dos contribuintes no sistema de ordens francês antes de 1789?",
+        "Quem sustentava financeiramente a coroa francesa sem participar das decisões políticas nas ordens privilegiadas?"
+      ],
+      "opcoes": [
+        "Terceiro Estado",
+        "Alto Clero",
+        "Nobreza de Espada",
+        "Nobreza Togada",
+        "Baixo Clero",
+        "Corte de Versalhes",
+        "Guarda Real",
+        "Conselho do Rei",
+        "Parlamento de Paris",
+        "Aristocracia Fundiária"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "O Terceiro Estado reunia camponeses, trabalhadores urbanos e burguesia, suportando o peso fiscal sem privilégios estamentais.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c2",
+      "tipo": "associacao",
+      "tema": "antecedentes-e-crise",
+      "frente": "Qual assembléia foi convocada em 1789 para tentar resolver a crise financeira da monarquia francesa?",
+      "outrasFrentes": [
+        "Que reunião das três ordens do reino ocorreu em 1789 diante do déficit fiscal do governo de Luís XVI?",
+        "Como se chamava a consulta geral aos estados do reino convocada em 1789 para debater novos impostos?",
+        "Qual órgão representativo das três camadas sociais foi reunido em 1789 por causa da falência das contas reais?"
+      ],
+      "opcoes": [
+        "Estados Gerais",
+        "Convenção Nacional",
+        "Diretório Executivo",
+        "Comitê de Salvação Pública",
+        "Assembleia dos Notáveis",
+        "Consulado Francês",
+        "Câmara dos Comuns",
+        "Dieta Imperial"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "Os Estados Gerais não se reuniam desde 1614 e entraram em impasse logo no início por causa do sistema de votação.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c3",
+      "tipo": "associacao",
+      "tema": "assembleia-e-constituicao",
+      "frente": "Qual episódio de 14 de julho de 1789 marcou o levante popular em Paris e simbolizou a queda do absolutismo?",
+      "outrasFrentes": [
+        "Que ação armada da população parisiense em julho de 1789 atacou uma fortaleza real e virou símbolo revolucionário?",
+        "Qual evento de 1789 em Paris deu início à reação popular violenta contra o poder arbitrário da monarquia?",
+        "Que ataque a uma prisão-fortaleza em Paris em 14 de julho de 1789 entrou para a história como marco inicial da revolução?"
+      ],
+      "opcoes": [
+        "Tomada da Bastilha",
+        "Fuga de Varennes",
+        "Noite de 4 de Agosto",
+        "Massacre do Campo de Marte",
+        "Jornada de 18 Brumário",
+        "Cerco de Toulon",
+        "Juramento do Jogo da Péla"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "A Bastilha representava o arbítrio real e abrigava pólvora buscada pelos revoltosos em Paris.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c4",
+      "tipo": "associacao",
+      "tema": "assembleia-e-constituicao",
+      "frente": "Qual documento aprovado em agosto de 1789 proclamou liberdade, igualdade jurídica e propriedade como direitos naturais?",
+      "outrasFrentes": [
+        "Que texto fundador de 1789 definiu os direitos civis e políticos dos cidadãos após o fim dos privilégios feudais?",
+        "Qual declaração aprovada em 1789 estabeleceu que todos os homens nascem livres e iguais perante a lei?",
+        "Que carta de princípios de agosto de 1789 sintetizou os ideais iluministas da fase inicial da revolução?"
+      ],
+      "opcoes": [
+        "Declaração dos Direitos do Homem e do Cidadão",
+        "Código Civil Napoleônico",
+        "Constituição do Ano III",
+        "Lei dos Suspeitos",
+        "Carta Constitucional de 1814",
+        "Édito de Nantes",
+        "Concordata de 1801"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "Aprovada pela Assembleia Nacional Constituinte, tornou-se referência para os direitos modernos e o fim do Antigo Regime.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c5",
+      "tipo": "associacao",
+      "tema": "convencao-e-terror",
+      "frente": "Como eram chamados os trabalhadores urbanos e artesãos radicais de Paris que apoiavam medidas populares e o controle de preços?",
+      "outrasFrentes": [
+        "Que grupo popular urbano da capital francesa pressionou a Convenção por pão barato e medidas radicais no Terror?",
+        "Qual setor popular de Paris, vestido com calças compridas em vez de culotes aristocráticos, deu força aos jacobinos?",
+        "Como se designavam os militantes urbanos radicais que exigiam tabelamento de alimentos e maior participação popular?"
+      ],
+      "opcoes": [
+        "Sans-culottes",
+        "Girondinos",
+        "Emigrados",
+        "Foliantes",
+        "Fisiocratas",
+        "Enciclopedistas",
+        "Monarquistas"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "O termo literal significa \"sem culotes\", em oposição ao calção curto usado pela nobreza.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c6",
+      "tipo": "associacao",
+      "tema": "convencao-e-terror",
+      "frente": "Qual facção política mais radical, ligada à pequena burguesia e aos sans-culottes, liderou o governo durante o Terror?",
+      "outrasFrentes": [
+        "Que grupo político da Convenção defendia a república centralizada e medidas enérgicas contra ameaças internas e externas?",
+        "Qual ala radical da revolução, associada a lideranças como Robespierre, conduziu a fase mais rigorosa da República?",
+        "Que corrente política revolucionária assumiu o controle do governo em 1793 apoiada nas camadas populares urbanas?"
+      ],
+      "opcoes": [
+        "Jacobinos",
+        "Girondinos",
+        "Termidorianos",
+        "Legitimistas",
+        "Orleanistas",
+        "Bonapartistas"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "Os jacobinos ocupavam os assentos mais altos do plenário, conhecidos como a Montanha, e centralizaram o poder na crise de 1793.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c7",
+      "tipo": "associacao",
+      "tema": "diretorio-e-legado",
+      "frente": "Qual golpe de Estado em novembro de 1799 encerrou o Diretório e abriu caminho para o governo de Napoleão Bonaparte?",
+      "outrasFrentes": [
+        "Que manobra política e militar de 1799 derrubou o regime do Diretório e instaurou o Consulado na França?",
+        "Qual episódio de 1799 pôs fim à instabilidade do Diretório e concentrou o poder executivo nas mãos de Napoleão?",
+        "Como ficou conhecido o golpe de 1799 que encerrou a fase do Diretório e iniciou a ascensão napoleônica?"
+      ],
+      "opcoes": [
+        "Golpe de 18 de Brumário",
+        "Queda das Tulherias",
+        "Reação Termidoriana",
+        "Jura do Jogo da Péla",
+        "Revolução de Julho",
+        "Paz de Amiens",
+        "Noite de São Bartolomeu"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "O 18 de Brumário (segundo o calendário revolucionário) marcou a transição do Diretório para o Consulado.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c8",
+      "tipo": "vf",
+      "tema": "antecedentes-e-crise",
+      "frente": "Nos Estados Gerais de 1789, a votação por ordem favorecia o Terceiro Estado porque ele tinha mais representantes.",
+      "resposta": false,
+      "explicacao": "Cada ordem tinha um voto coletivo, então clero e nobreza somavam dois votos contra um do Terceiro Estado.",
+      "variantes": [
+        {
+          "frente": "Na votação por ordem dos Estados Gerais, o Terceiro Estado podia ser vencido por dois votos a um.",
+          "resposta": true
+        },
+        {
+          "frente": "O Terceiro Estado defendia o voto por cabeça para ampliar o peso de seus deputados nas decisões.",
+          "resposta": true
+        },
+        {
+          "frente": "A votação por cabeça dava vantagem automática ao clero e à nobreza nos Estados Gerais de 1789.",
+          "resposta": false,
+          "explicacao": "O Terceiro Estado tinha cerca de metade dos deputados, por isso defendia o voto individual por cabeça."
+        }
+      ],
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c9",
+      "tipo": "vf",
+      "tema": "assembleia-e-constituicao",
+      "frente": "A Constituição de 1791 transformou a França em uma monarquia constitucional com divisão de poderes.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "A Constituição de 1791 manteve o poder absoluto do rei sem limites impostos por uma lei maior.",
+          "resposta": false,
+          "explicacao": "A Constituição de 1791 limitou os poderes do rei e estabeleceu uma monarquia constitucional."
+        },
+        {
+          "frente": "A Constituição de 1791 estabeleceu o sufrágio censitário, restringindo o voto aos cidadãos com certa renda.",
+          "resposta": true
+        },
+        {
+          "frente": "Pela Constituição de 1791, todos os homens adultos pobres passaram a ter direito a voto sem exigência de renda.",
+          "resposta": false,
+          "explicacao": "O voto era censitário, exigindo contribuição fiscal mínima para ser considerado cidadão ativo."
+        }
+      ],
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c10",
+      "tipo": "vf",
+      "tema": "convencao-e-terror",
+      "frente": "A Convenção Nacional aboliu a monarquia e proclamou a Primeira República Francesa em setembro de 1792.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "A Primeira República Francesa foi proclamada após o fim da monarquia em 1792.",
+          "resposta": true
+        },
+        {
+          "frente": "A Convenção Nacional manteve Luís XVI como chefe de Estado da França após setembro de 1792.",
+          "resposta": false,
+          "explicacao": "A monarquia foi extinta e Luís XVI foi julgado por traição e guilhotinado em janeiro de 1793."
+        },
+        {
+          "frente": "A proclamação da República em 1792 ocorreu antes da convocação da Convenção Nacional.",
+          "resposta": false,
+          "explicacao": "A Convenção Nacional foi eleita para redigir uma nova constituição e decretou o fim da realeza em setembro de 1792."
+        }
+      ],
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c11",
+      "tipo": "vf",
+      "tema": "convencao-e-terror",
+      "frente": "Durante o período do Terror, o Comitê de Salvação Pública suspendeu garantias legais e reprimiu opositores da revolução.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "O período do Terror eliminou as tensões políticas e militares sem recorrer a prisões ou execuções.",
+          "resposta": false,
+          "explicacao": "Durante o Terror houve forte repressão, julgamentos sumários e execuções na guilhotina contra suspeitos e opositores."
+        },
+        {
+          "frente": "A lei do máximo geral foi adotada durante a fase jacobina para conter a alta dos preços de gêneros essenciais.",
+          "resposta": true
+        },
+        {
+          "frente": "O Comitê de Salvação Pública atuou durante o Terror para enfrentar guerras externas e revoltas internas.",
+          "resposta": true
+        }
+      ],
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c12",
+      "tipo": "vf",
+      "tema": "diretorio-e-legado",
+      "frente": "O Diretório surgiu após a queda dos jacobinos em 1794 e governou a França até o fim do século XVIII.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "A reação termidoriana de julho de 1794 derrubou o grupo de Robespierre e abriu caminho para o regime do Diretório.",
+          "resposta": true
+        },
+        {
+          "frente": "O Diretório restaurou os privilégios feudais da nobreza e devolveu todas as terras confiscadas ao clero.",
+          "resposta": false,
+          "explicacao": "O Diretório manteve conquistas burguesas e a venda de bens nacionais, embora enfrentasse crises econômicas e políticas."
+        },
+        {
+          "frente": "O Diretório governou com um executivo de cinco membros sob a Constituição do Ano III.",
+          "resposta": true
+        }
+      ],
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c13",
+      "tipo": "lacunas",
+      "tema": "antecedentes-e-crise",
+      "frente": "A sociedade do Antigo Regime na França dividia-se em três ____: o clero, a nobreza e o terceiro estado.",
+      "respostas": [
+        "estados/ordens"
+      ],
+      "explicacao": "Essa divisão estamental definia direitos, deveres e acesso a cargos conforme o nascimento ou a função social.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c14",
+      "tipo": "lacunas",
+      "tema": "assembleia-e-constituicao",
+      "frente": "Em junho de 1789, deputados do Terceiro Estado fizeram o juramento do ____, comprometendo-se a elaborar uma constituição.",
+      "respostas": [
+        "Jogo da Péla"
+      ],
+      "explicacao": "Impedidos de entrar na sala habitual de reuniões, reuniram-se em uma quadra de jogo da péla em Versalhes.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c15",
+      "tipo": "lacunas",
+      "tema": "diretorio-e-legado",
+      "frente": "A revolução enfraqueceu o ____ e abriu espaço para a consolidação da burguesia e dos Estados liberais na Europa.",
+      "respostas": [
+        "absolutismo"
+      ],
+      "explicacao": "O poder monárquico absoluto e os privilégios estamentais sofreram um abalo profundo a partir de 1789.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c16",
+      "tipo": "colunas",
+      "tema": "convencao-e-terror",
+      "frente": "Ligue cada líder ou grupo revolucionário à sua atuação na França",
+      "outrasFrentes": [
+        "Associe cada ator político da Revolução Francesa ao seu papel histórico",
+        "Combine cada personagem ou grupo revolucionário com a sua marca principal",
+        "Ligue cada figura ou corrente política ao fato que a caracteriza"
+      ],
+      "pares": [
+        {
+          "esquerda": "Luís XVI",
+          "direita": "Rei guilhotinado por traição"
+        },
+        {
+          "esquerda": "Robespierre",
+          "direita": "Líder jacobino do Terror"
+        },
+        {
+          "esquerda": "Girondinos",
+          "direita": "Alta burguesia moderada"
+        },
+        {
+          "esquerda": "Napoleão Bonaparte",
+          "direita": "General do 18 de Brumário"
+        }
+      ],
+      "explicacao": "Cada nome ou grupo teve papel distinto na evolução política da revolução entre 1789 e 1799.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c17",
+      "tipo": "colunas",
+      "tema": "assembleia-e-constituicao",
+      "frente": "Ligue cada marco ou documento da revolução ao seu conteúdo principal",
+      "outrasFrentes": [
+        "Associe cada evento ou texto revolucionário ao que ele estabeleceu",
+        "Combine cada marco da Revolução Francesa com o seu significado",
+        "Ligue cada documento ou episódio ao seu traço característico"
+      ],
+      "pares": [
+        {
+          "esquerda": "Queda da Bastilha",
+          "direita": "Início do levante parisiense"
+        },
+        {
+          "esquerda": "Direitos do Homem e do Cidadão",
+          "direita": "Carta de igualdade jurídica"
+        },
+        {
+          "esquerda": "Constituição de 1791",
+          "direita": "Monarquia com voto censitário"
+        },
+        {
+          "esquerda": "Reação Termidoriana",
+          "direita": "Queda do governo jacobino"
+        }
+      ],
+      "explicacao": "Esses marcos mostram as mudanças institucionais e políticas da França revolucionária.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c18",
+      "tipo": "conceito",
+      "tema": "antecedentes-e-crise",
+      "frente": "Como se chama o regime monárquico absolutista e a ordem social estamental vigentes na França antes de 1789?",
+      "verso": "Antigo Regime.",
+      "outrasFrentes": [
+        "Qual nome dado pelos historiadores ao sistema político e social francês anterior à revolução de 1789?",
+        "Que expressão designa a estrutura feudal e absolutista derrubada pela Revolução Francesa?",
+        "Como é chamada a ordem política marcada pelo absolutismo real e privilégios estamentais antes de 1789?"
+      ],
+      "explicacao": "Na França, combinava poder real centralizado, sociedade estamental e privilégios fiscais do clero e da nobreza.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c19",
+      "tipo": "conceito",
+      "tema": "assembleia-e-constituicao",
+      "frente": "Como se chama a medida de agosto de 1789 que extinguiu os privilégios feudais e as servidões no campo?",
+      "verso": "Abolição dos direitos feudais.",
+      "outrasFrentes": [
+        "Que decisão da Assembleia Nacional em agosto de 1789 pôs fim às obrigações servis dos camponeses?",
+        "Como é chamada a resolução que encerrou os privilégios senhoriais na noite de 4 de agosto de 1789?",
+        "Qual medida eliminou os tributos e servidões feudais após as revoltas camponesas de 1789?"
+      ],
+      "explicacao": "A medida respondeu ao levante camponês conhecido como o Grande Medo no campo francês.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c20",
+      "tipo": "conceito",
+      "tema": "diretorio-e-legado",
+      "frente": "Como se chama o conjunto de normas jurídicas promulgado por Napoleão que consolidou a igualdade civil e a propriedade privada?",
+      "verso": "Código Civil Napoleônico.",
+      "outrasFrentes": [
+        "Qual legislação unificada codificou direitos civis, contratos e propriedade após a fase revolucionária?",
+        "Como é conhecido o código de leis civis que preservou princípios burgueses da revolução e os difundiu na Europa?",
+        "Que compilação jurídica estabeleceu regras civis uniformes sob o comando de Napoleão Bonaparte?"
+      ],
+      "explicacao": "Preservou conquistas como a igualdade perante a lei civil e o direito de propriedade, mantendo restrições às mulheres.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    }
+  ]
+}
+

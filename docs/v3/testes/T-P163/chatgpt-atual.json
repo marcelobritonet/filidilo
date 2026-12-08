@@ -1,0 +1,519 @@
+{
+  "instrucao": "criar-20",
+  "temas": [
+    {
+      "id": "antigo-regime",
+      "nome": "Antigo Regime e causas da Revolução"
+    },
+    {
+      "id": "inicio-revolucao",
+      "nome": "Início da Revolução e Assembleia Nacional"
+    },
+    {
+      "id": "fase-radical",
+      "nome": "República, Convenção e Terror"
+    },
+    {
+      "id": "diretorio",
+      "nome": "Diretório e ascensão de Napoleão"
+    },
+    {
+      "id": "legado",
+      "nome": "Transformações e legado revolucionário"
+    }
+  ],
+  "cartoes": [
+    {
+      "id": "c1",
+      "tipo": "associacao",
+      "tema": "antigo-regime",
+      "frente": "Qual era o nome do sistema político e social francês anterior à Revolução de 1789?",
+      "outrasFrentes": [
+        "Como se chamava a organização política da França antes das mudanças revolucionárias?",
+        "Qual sistema caracterizava a monarquia francesa antes de 1789?",
+        "Que modelo de sociedade e governo predominava na França antes da queda da monarquia?"
+      ],
+      "opcoes": [
+        "Absolutismo monárquico",
+        "Liberalismo constitucional",
+        "Socialismo utópico",
+        "Republicanismo democrático",
+        "Federalismo parlamentar",
+        "Anarquismo político",
+        "Bonapartismo imperial"
+      ],
+      "correta": 0,
+      "outrasFormas": [
+        "Monarquia absolutista",
+        "Absolutismo real"
+      ],
+      "explicacao": "O Antigo Regime era marcado pela monarquia absolutista, pelos privilégios da nobreza e do clero e pela sociedade estamental.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c2",
+      "tipo": "associacao",
+      "tema": "antigo-regime",
+      "frente": "Qual grupo social francês concentrava a maior parte da população e suportava grande parte da carga tributária?",
+      "outrasFrentes": [
+        "A qual ordem social pertenciam camponeses, artesãos e burgueses na França pré-revolucionária?",
+        "Quem sustentava economicamente as ordens privilegiadas por meio do pagamento de impostos?",
+        "Qual ordem reunia os trabalhadores urbanos, os camponeses e a burguesia?"
+      ],
+      "opcoes": [
+        "Primeiro Estado",
+        "Segundo Estado",
+        "Terceiro Estado",
+        "Alto clero",
+        "Nobreza cortesã",
+        "Nobreza provincial",
+        "Família real"
+      ],
+      "correta": 2,
+      "outrasFormas": [
+        "Terceira ordem",
+        "Terceiro estamento"
+      ],
+      "explicacao": "O Terceiro Estado reunia a maioria da população francesa e incluía grupos sociais economicamente muito diferentes.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c3",
+      "tipo": "associacao",
+      "tema": "inicio-revolucao",
+      "frente": "Qual acontecimento de julho de 1789 se tornou o principal símbolo do início da Revolução Francesa?",
+      "outrasFrentes": [
+        "Que episódio representou a revolta popular contra o poder real em Paris?",
+        "Qual construção parisiense foi tomada pela população em 14 de julho de 1789?",
+        "Que acontecimento revolucionário passou a ser celebrado como símbolo da luta contra o absolutismo?"
+      ],
+      "opcoes": [
+        "Queda da Bastilha",
+        "Fuga de Varennes",
+        "Golpe de 18 de Brumário",
+        "Batalha de Waterloo",
+        "Execução de Luís XVI",
+        "Massacre de setembro",
+        "Congresso de Viena"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "A tomada da Bastilha ocorreu em 14 de julho de 1789 e simbolizou a contestação popular ao poder absolutista.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c4",
+      "tipo": "associacao",
+      "tema": "inicio-revolucao",
+      "frente": "Qual documento de 1789 estabeleceu princípios como liberdade e igualdade jurídica na França revolucionária?",
+      "outrasFrentes": [
+        "Que texto revolucionário proclamou direitos considerados fundamentais para os cidadãos?",
+        "Qual documento francês foi inspirado em ideias iluministas e afirmou a igualdade perante a lei?",
+        "Que declaração de 1789 contestou os privilégios tradicionais e afirmou direitos individuais?"
+      ],
+      "opcoes": [
+        "Declaração dos Direitos do Homem e do Cidadão",
+        "Constituição Civil do Clero",
+        "Código Civil Napoleônico",
+        "Tratado de Versalhes",
+        "Constituição do Ano III",
+        "Edito de Nantes",
+        "Carta Constitucional de 1814"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "A declaração de agosto de 1789 afirmava direitos naturais, liberdade, propriedade, segurança e resistência à opressão.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c5",
+      "tipo": "associacao",
+      "tema": "fase-radical",
+      "frente": "Qual grupo político da Revolução Francesa esteve associado às posições mais radicais e ao governo durante o Terror?",
+      "outrasFrentes": [
+        "A qual corrente política estava ligado Maximilien Robespierre?",
+        "Que grupo ganhou destaque durante a fase mais radical da Revolução?",
+        "Qual agrupamento político defendia medidas revolucionárias mais radicais durante a Convenção Nacional?"
+      ],
+      "opcoes": [
+        "Girondinos",
+        "Jacobinos",
+        "Feuillants",
+        "Monarquistas constitucionais",
+        "Realistas",
+        "Bonapartistas",
+        "Orleanistas"
+      ],
+      "correta": 1,
+      "outrasFormas": [],
+      "explicacao": "Os jacobinos, especialmente os montanheses, lideraram o governo revolucionário durante a fase do Terror.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c6",
+      "tipo": "associacao",
+      "tema": "diretorio",
+      "frente": "Qual foi o nome do golpe de novembro de 1799 que levou Napoleão Bonaparte ao poder?",
+      "outrasFrentes": [
+        "Como ficou conhecido o golpe que encerrou o governo do Diretório?",
+        "Que acontecimento político de 1799 abriu caminho para o governo de Napoleão?",
+        "Qual golpe marcou o fim da fase republicana do Diretório e o início do Consulado?"
+      ],
+      "opcoes": [
+        "Golpe de 18 de Brumário",
+        "Golpe de 9 de Termidor",
+        "Jornada de 10 de Agosto",
+        "Revolta da Vendéia",
+        "Jornada de 20 de Junho",
+        "Revolta dos Iguais",
+        "Fuga de Varennes"
+      ],
+      "correta": 0,
+      "outrasFormas": [],
+      "explicacao": "Em 18 de Brumário do Ano VIII, correspondente a 9 de novembro de 1799, Napoleão participou do golpe que derrubou o Diretório.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c7",
+      "tipo": "associacao",
+      "tema": "fase-radical",
+      "frente": "Qual foi o principal instrumento de repressão política utilizado pelo governo revolucionário durante o Terror?",
+      "outrasFrentes": [
+        "Que instituição liderou a política de segurança e repressão durante o governo jacobino?",
+        "Qual órgão revolucionário concentrou poderes para combater os inimigos da República?",
+        "A qual instituição estava ligado o comando político da repressão durante a fase do Terror?"
+      ],
+      "opcoes": [
+        "Comitê de Salvação Pública",
+        "Conselho dos Quinhentos",
+        "Parlamento de Paris",
+        "Assembleia dos Notáveis",
+        "Conselho de Estado",
+        "Câmara dos Lordes",
+        "Congresso Nacional"
+      ],
+      "correta": 0,
+      "outrasFormas": [
+        "Comitê de Segurança Pública"
+      ],
+      "explicacao": "O Comitê de Salvação Pública tornou-se o principal centro de direção política e militar do governo revolucionário durante o Terror.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c8",
+      "tipo": "vf",
+      "tema": "antigo-regime",
+      "frente": "A sociedade francesa anterior à Revolução era dividida em três Estados, com privilégios jurídicos e fiscais para o clero e a nobreza.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "O Terceiro Estado reunia a maior parte da população francesa.",
+          "resposta": true
+        },
+        {
+          "frente": "O clero e a nobreza concentravam a maior parte dos impostos pagos na França pré-revolucionária.",
+          "resposta": false,
+          "explicacao": "O Terceiro Estado suportava grande parte da carga tributária, enquanto clero e nobreza possuíam privilégios fiscais."
+        },
+        {
+          "frente": "A burguesia fazia parte do Terceiro Estado, apesar de sua crescente importância econômica.",
+          "resposta": true
+        }
+      ],
+      "explicacao": "A sociedade estamental apresentava desigualdades profundas, com privilégios concentrados nas duas primeiras ordens.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c9",
+      "tipo": "vf",
+      "tema": "inicio-revolucao",
+      "frente": "A convocação dos Estados Gerais por Luís XVI ocorreu em meio a uma grave crise financeira da monarquia francesa.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "Os Estados Gerais reuniam representantes das três ordens sociais francesas.",
+          "resposta": true
+        },
+        {
+          "frente": "Luís XVI convocou os Estados Gerais para anunciar a independência francesa.",
+          "resposta": false,
+          "explicacao": "A convocação ocorreu para enfrentar a crise financeira e discutir medidas tributárias e políticas."
+        },
+        {
+          "frente": "A votação tradicional dos Estados Gerais favorecia as duas ordens privilegiadas.",
+          "resposta": true
+        }
+      ],
+      "explicacao": "A crise financeira e o conflito sobre a tributação levaram Luís XVI a convocar os Estados Gerais em 1789.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c10",
+      "tipo": "vf",
+      "tema": "fase-radical",
+      "frente": "A República Francesa foi proclamada em setembro de 1792, após a queda da monarquia.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "A execução de Luís XVI aconteceu em janeiro de 1793.",
+          "resposta": true
+        },
+        {
+          "frente": "A proclamação da República aconteceu antes da tomada da Bastilha.",
+          "resposta": false,
+          "explicacao": "A Bastilha foi tomada em julho de 1789, enquanto a República foi proclamada em setembro de 1792."
+        },
+        {
+          "frente": "A monarquia francesa foi restaurada imediatamente após a proclamação republicana.",
+          "resposta": false,
+          "explicacao": "A proclamação encerrou a monarquia naquele momento, dando início à experiência republicana."
+        }
+      ],
+      "explicacao": "A Convenção Nacional aboliu a monarquia em setembro de 1792 e estabeleceu a República.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c11",
+      "tipo": "vf",
+      "tema": "fase-radical",
+      "frente": "O Período do Terror foi marcado por perseguições políticas e numerosas execuções de pessoas consideradas inimigas da Revolução.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "Robespierre foi uma das principais lideranças políticas associadas ao Terror.",
+          "resposta": true
+        },
+        {
+          "frente": "O governo jacobino durante o Terror manteve a liberdade política irrestrita para seus opositores.",
+          "resposta": false,
+          "explicacao": "O período foi marcado por repressão política, prisões e execuções de opositores e suspeitos."
+        },
+        {
+          "frente": "A guilhotina tornou-se um dos símbolos mais conhecidos da repressão revolucionária.",
+          "resposta": true
+        }
+      ],
+      "explicacao": "Entre 1793 e 1794, o governo revolucionário adotou medidas excepcionais de repressão para combater ameaças internas e externas.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c12",
+      "tipo": "vf",
+      "tema": "diretorio",
+      "frente": "O golpe de 18 de Brumário encerrou o Diretório e estabeleceu o Consulado, com Napoleão como figura central.",
+      "resposta": true,
+      "variantes": [
+        {
+          "frente": "O Diretório foi um regime que antecedeu o Consulado.",
+          "resposta": true
+        },
+        {
+          "frente": "Napoleão chegou ao poder por eleição direta e universal em 1799.",
+          "resposta": false,
+          "explicacao": "Napoleão chegou ao poder por meio de um golpe de Estado, não por eleição direta e universal."
+        },
+        {
+          "frente": "O golpe de 18 de Brumário ocorreu antes da proclamação da República francesa.",
+          "resposta": false,
+          "explicacao": "A República foi proclamada em 1792, enquanto o golpe ocorreu em novembro de 1799."
+        }
+      ],
+      "explicacao": "O golpe de 1799 encerrou o Diretório e abriu caminho para a concentração de poder nas mãos de Napoleão.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c13",
+      "tipo": "lacunas",
+      "tema": "antigo-regime",
+      "frente": "Na França pré-revolucionária, o clero constituía o ____ Estado e a nobreza constituía o ____ Estado.",
+      "respostas": [
+        "Primeiro",
+        "Segundo"
+      ],
+      "explicacao": "O Primeiro Estado era formado pelo clero; o Segundo Estado, pela nobreza.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c14",
+      "tipo": "lacunas",
+      "tema": "inicio-revolucao",
+      "frente": "Em junho de 1789, os representantes do Terceiro Estado fizeram o Juramento do ____ para permanecer reunidos até estabelecer uma constituição.",
+      "respostas": [
+        "Jogo da Péla"
+      ],
+      "explicacao": "O juramento foi realizado na sala do jogo da péla e demonstrou a determinação dos representantes em limitar o poder absoluto do rei.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c15",
+      "tipo": "lacunas",
+      "tema": "legado",
+      "frente": "A Revolução Francesa difundiu os princípios de liberdade, igualdade jurídica e ____ política.",
+      "respostas": [
+        "soberania popular"
+      ],
+      "explicacao": "A soberania popular estabelece que a legitimidade do poder político deriva do povo, princípio associado às transformações revolucionárias.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c16",
+      "tipo": "colunas",
+      "tema": "fase-radical",
+      "frente": "Ligue cada grupo político ou social à sua principal característica durante a Revolução Francesa.",
+      "outrasFrentes": [
+        "Associe cada corrente política francesa à sua posição característica.",
+        "Relacione os grupos revolucionários às suas orientações políticas.",
+        "Combine cada agrupamento político com sua posição durante a Revolução."
+      ],
+      "pares": [
+        {
+          "esquerda": "Jacobinos",
+          "direita": "Defesa de posições republicanas radicais"
+        },
+        {
+          "esquerda": "Girondinos",
+          "direita": "Defesa de posições republicanas moderadas"
+        },
+        {
+          "esquerda": "Feuillants",
+          "direita": "Defesa da monarquia constitucional"
+        },
+        {
+          "esquerda": "Sans-culottes",
+          "direita": "Pressão popular por igualdade social"
+        },
+        {
+          "esquerda": "Realistas",
+          "direita": "Defesa da restauração monárquica"
+        },
+        {
+          "esquerda": "Monarquistas constitucionais",
+          "direita": "Rei limitado por uma constituição"
+        }
+      ],
+      "explicacao": "Os grupos tinham projetos políticos diferentes, que disputavam os rumos da França revolucionária.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c17",
+      "tipo": "colunas",
+      "tema": "inicio-revolucao",
+      "frente": "Ligue cada acontecimento importante da Revolução Francesa ao seu ano.",
+      "outrasFrentes": [
+        "Associe cada episódio revolucionário à data em que ocorreu.",
+        "Relacione os principais acontecimentos franceses aos respectivos anos.",
+        "Combine cada marco histórico com seu ano correspondente."
+      ],
+      "pares": [
+        {
+          "esquerda": "Queda da Bastilha",
+          "direita": "1789"
+        },
+        {
+          "esquerda": "Fuga de Varennes",
+          "direita": "1791"
+        },
+        {
+          "esquerda": "Proclamação da República",
+          "direita": "1792"
+        },
+        {
+          "esquerda": "Execução de Luís XVI",
+          "direita": "1793"
+        },
+        {
+          "esquerda": "Queda de Robespierre",
+          "direita": "1794"
+        },
+        {
+          "esquerda": "Golpe de 18 de Brumário",
+          "direita": "1799"
+        }
+      ],
+      "explicacao": "Esses acontecimentos permitem acompanhar a sequência cronológica das principais transformações revolucionárias.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c18",
+      "tipo": "conceito",
+      "tema": "antigo-regime",
+      "frente": "O que foi o Antigo Regime na França?",
+      "verso": "Sistema político e social baseado na monarquia absolutista e nos privilégios estamentais.",
+      "outrasFrentes": [
+        "Como era organizado o sistema político e social francês antes de 1789?",
+        "Que modelo de organização predominava na França antes das transformações revolucionárias?",
+        "Como se caracterizava a estrutura de poder e de privilégios da França pré-revolucionária?"
+      ],
+      "explicacao": "O sistema concentrava o poder no monarca e mantinha privilégios jurídicos e fiscais para determinados grupos sociais.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c19",
+      "tipo": "conceito",
+      "tema": "fase-radical",
+      "frente": "O que foi o Período do Terror na Revolução Francesa?",
+      "verso": "Fase de governo revolucionário marcada por repressão política e execuções em massa.",
+      "outrasFrentes": [
+        "Como se caracterizou a fase mais repressiva do governo revolucionário francês?",
+        "O que aconteceu politicamente na França entre 1793 e 1794?",
+        "Qual foi a principal característica do governo jacobino durante sua fase mais radical?"
+      ],
+      "explicacao": "O Terror ocorreu principalmente entre 1793 e 1794, durante o governo revolucionário dominado pelos jacobinos.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    },
+    {
+      "id": "c20",
+      "tipo": "conceito",
+      "tema": "legado",
+      "frente": "Qual foi a principal transformação política promovida pela Revolução Francesa em relação ao absolutismo?",
+      "verso": "A contestação do poder absoluto do monarca e a afirmação da soberania popular.",
+      "outrasFrentes": [
+        "Que princípio de legitimidade política ganhou força com a queda da monarquia absolutista?",
+        "Como a Revolução Francesa alterou a justificativa para o exercício do poder político?",
+        "Qual mudança fundamental ocorreu na relação entre governantes e governados?"
+      ],
+      "explicacao": "A Revolução questionou a origem divina do poder monárquico e fortaleceu a ideia de que a autoridade política deveria derivar da nação e do povo.",
+      "fonte": {
+        "apostila": "Gerado por IA"
+      }
+    }
+  ]
+}
