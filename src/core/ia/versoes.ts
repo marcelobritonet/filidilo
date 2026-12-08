@@ -2,8 +2,8 @@
 // o app confere se a resposta veio da instrução atual e grava o código em cada cartão.
 // Mude o número ao alterar as regras da instrução, para comparar a qualidade entre versões.
 
-export const VERSAO_INSTRUCAO = 20
-export const VERSAO_PLANO = 17
+export const VERSAO_INSTRUCAO = 21
+export const VERSAO_PLANO = 18
 export const VERSAO_RENOVACAO = 1
 export const VERSAO_CORRECAO = 1
 

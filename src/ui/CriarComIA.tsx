@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks'
 import { adicionarCartoes } from '../core/cartoes'
 import { ganharFolga, MAX_FOLGAS } from '../core/ofensiva'
 import { avaliarBaralho, type Avaliacao } from '../core/desempenho'
-import { EXEMPLOS, VERSAO_INSTRUCAO, montarCorrecao, montarInstrucao, montarInstrucaoFormatacao, montarMaisDoMaterial, type Mistura, type Origem } from '../core/ia/instrucao'
+import { CARTOES_POR_PEDIDO, EXEMPLOS, VERSAO_INSTRUCAO, montarCorrecao, montarInstrucao, montarInstrucaoFormatacao, montarMaisDoMaterial, type Mistura, type Origem } from '../core/ia/instrucao'
 import { contarTipos } from '../core/ia/proporcao'
 import { extrairJson, lerResposta, parecePerguntas, type RespostaLida } from '../core/ia/resposta'
 import { avisoInstrucao, telemetriaInstrucao } from '../core/ia/versoes'
@@ -28,7 +28,6 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
   const [formatar, setFormatar] = useState(false)
   const [perguntas, setPerguntas] = useState('')
   const [naoConvertidos, setNaoConvertidos] = useState<string[]>([])
-  const [quantidade, setQuantidade] = useState(20)
   const [mistura, setMistura] = useState<Mistura>('misto')
   const [copiado, setCopiado] = useState('')
   const [resposta, setResposta] = useState('')
@@ -70,7 +69,7 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
             origem,
             texto,
             assunto,
-            quantidade,
+            quantidade: CARTOES_POR_PEDIDO,
             mistura,
             baralho: {
               titulo: baralho.titulo,
@@ -80,7 +79,7 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
             },
             temaPrioritario: temaId,
           }),
-    [formatar, continuando, perguntas, origem, texto, assunto, quantidade, mistura, baralho, temaId, nivelUsado],
+    [formatar, continuando, perguntas, origem, texto, assunto, mistura, baralho, temaId, nivelUsado],
   )
   const fontePadrao = formatar
     ? 'Perguntas próprias'
@@ -281,16 +280,6 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
           </label>
         )}
         <div class="linha">
-          {origem !== 'arquivo' && (
-            <label class="campo">
-              Cartões
-              <select value={quantidade} onChange={(e) => setQuantidade(Number((e.target as HTMLSelectElement).value))}>
-                {[10, 20, 40].map((n) => (
-                  <option value={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-          )}
           <label class="campo">
             Tipo
             <select value={mistura} onChange={(e) => setMistura((e.target as HTMLSelectElement).value as Mistura)}>
@@ -306,7 +295,7 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
 
       <section class="bloco passo">
         <h2><span class="num-passo">2</span> Peça à IA</h2>
-        {origem === 'arquivo' && !formatar ? <ComoAnexar continuar={continuando} /> : <p class="dica">Copie a instrução e cole na IA.</p>}
+        {origem === 'arquivo' && !formatar ? <ComoAnexar continuar={continuando} /> : <p class="dica">Copie a instrução e cole na IA.{formatar ? '' : ` Ela cria ${CARTOES_POR_PEDIDO} cartões.`}</p>}
         <button class="btn principal" disabled={!materialOk} onClick={() => copiar(instrucao, continuando ? 'mais' : 'instrucao')}>
           {copiado === (continuando ? 'mais' : 'instrucao') ? (continuando ? '✓ Pedido copiado' : '✓ Instrução copiada') : continuando ? 'Copiar pedido' : 'Copiar instrução'}
         </button>

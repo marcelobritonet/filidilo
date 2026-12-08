@@ -25,6 +25,20 @@ export interface PedidoIA {
   temaPrioritario?: string
 }
 
+/** Quantos cartões vão em cada pedido, e o teto por resposta com arquivo (P165). */
+export const CARTOES_POR_PEDIDO = 30
+
+/** JSON sem recuo, um cartão por linha (P163): com recuo, a IA copia o formato e gasta uns 20% a mais da resposta em espaços. */
+export function jsonCompacto(o: { cartoes: unknown[] } & Record<string, unknown>): string {
+  const campos = Object.entries(o).map(([k, v]) =>
+    k === 'cartoes' ? `"cartoes": [\n${o.cartoes.map((c) => JSON.stringify(c)).join(',\n')}\n]` : `${JSON.stringify(k)}: ${JSON.stringify(v)}`,
+  )
+  return `{\n${campos.join(',\n')}\n}`
+}
+
+const REGRA_COMPACTO =
+  '- JSON compacto, sem recuo: nada de espaços de alinhamento. Quebre a linha depois de cada cartão: cada cartão inteiro numa linha própria, como no exemplo. Nunca ponha todos os cartões numa linha só.'
+
 /** Exemplos que vão dentro da instrução. Testados pelo validador (instrucao.test.ts). */
 export const EXEMPLOS: { temas: Tema[]; cartoes: Cartao[] } = {
   temas: [
@@ -41,14 +55,14 @@ export const EXEMPLOS: { temas: Tema[]; cartoes: Cartao[] } = {
         'Que conta dá a velocidade média de um carro entre dois pontos da estrada?',
         'Qual a definição de velocidade média na cinemática?',
       ],
-      explicacao: 'Não depende do caminho percorrido, só das posições inicial e final.',
+      explicacao: 'Só contam as posições inicial e final, não o caminho percorrido. Tirar a média das velocidades de cada trecho só dá certo quando os tempos são iguais.',
       fonte: { apostila: 'Aula 2 - Cinemática', pagina: 4 },
     },
     {
       id: 'c2', tipo: 'vf', tema: 'dinamica',
       frente: 'Se a força resultante sobre um corpo é nula, ele está necessariamente parado.',
       resposta: false,
-      explicacao: 'Ele pode estar em movimento retilíneo uniforme (1ª lei de Newton).',
+      explicacao: 'Ele também pode estar em movimento retilíneo uniforme (1ª lei de Newton). Resultante nula quer dizer velocidade constante, e parado é só um dos casos.',
       variantes: [
         { frente: 'Um corpo com força resultante nula pode estar em movimento retilíneo uniforme.', resposta: true },
         {
@@ -76,7 +90,7 @@ export const EXEMPLOS: { temas: Tema[]; cartoes: Cartao[] } = {
       ],
       correta: 2,
       outrasFormas: ['Segue com velocidade constante, ou parado', 'Conserva o repouso ou o movimento uniforme'],
-      explicacao: 'É a primeira lei de Newton, a da inércia.',
+      explicacao: 'É a primeira lei de Newton, a da inércia. Parece que o corpo pararia sozinho porque, no dia a dia, o atrito é uma força que quase sempre está lá.',
       fonte: { apostila: 'Aula 3 - Dinâmica', pagina: 5 },
     },
     {
@@ -142,8 +156,8 @@ export const REGRA_CONCEITO_VF = `- "conceito": "frente" (pergunta), "verso" (re
 export const REGRA_ASSOCIACAO = `- "associacao": "frente" (pergunta que se responde sem ver as opções; veja "Enunciado que vale sem as alternativas"), "outrasFrentes" (3 ou 4 outros enunciados da mesma pergunta, com a mesma exigência), "opcoes" (1 certa e até 12 erradas plausíveis, sem repetir), "correta" (índice da certa, começando em 0) e "outrasFormas" (lista com até 2 outras formas de dizer a resposta certa, com palavras diferentes e o mesmo sentido; pode ficar vazia). Crie só erradas boas: da mesma categoria da certa e que alguém que estuda poderia escolher. Se o assunto não tiver 12 assim (ex.: as 6 peças do xadrez), crie as que houver, no mínimo 5: é melhor 6 erradas boas que 12 com itens fracos ou de outra categoria (luas numa pergunta sobre planetas, grupos de outra época). A certa tem de 1 a 3 formas: a principal e, só quando houver uma boa, até 2 outras. Cada outra forma tem o tamanho da certa e só diz o mesmo de outro jeito ("Mantém a velocidade" → "Segue com velocidade constante"): nunca acrescente descrição ("Júpiter, o gigante gasoso"). As formas da certa têm a mesma construção das erradas: mesma classe de palavra, mesmo tempo verbal, mesmo começo (se as erradas começam com um verbo no gerúndio, como "Atravessando…", as formas da certa também; se as erradas não têm artigo nem símbolo entre parênteses, as formas também não têm). Quem não sabe a resposta não pode achá-la pelo jeito da frase. Resposta que é um nome (de pessoa, grupo, lugar, planeta, obra, lei, batalha, documento) não tem outra forma: deixe "outrasFormas" vazio. Inventar uma entrega a resposta: "Grupo jacobino" entre "Girondinos", "Bonapartistas"…; "Confronto de Waterloo" entre "Batalha de Austerlitz", "Batalha de Jena"…; "O planeta onde vivemos" entre "Marte", "Vênus"… Nas outras respostas, confira cada forma: ponha-a no lugar da certa, junto com 3 erradas, e veja se ela começa diferente, tem mais palavras ou outro número (singular ou plural). Se destoar, tire-a: uma forma só é melhor que uma que destoa. O app mostra 4 de cada vez (uma das formas da certa e 3 erradas sorteadas), então nenhuma errada pode ser obviamente absurda e nenhuma forma da certa pode ser maior nem mais detalhada que as erradas. Varie a posição da correta. Confira cada errada: nenhuma pode também responder à pergunta, nem num caso particular.`
 
 /** Regras de cada tipo de cartão. Usadas pela instrução de cartões e pela de planejamento (plano.ts). `fonte` é o trecho JSON da fonte. */
-export function regrasTipos(fonte: string): string {
-  return `Cada cartão tem "id" (curto e único, ex.: "c1"), "tipo", "tema" (o id de um tema), "explicacao" (curta, opcional) e ${fonte}. Por tipo:
+export function regrasTipos(fonte: string, explicacaoLonga = true): string {
+  return `Cada cartão tem "id" (curto e único, ex.: "c1"), "tipo", "tema" (o id de um tema), "explicacao" (${explicacaoLonga ? 'veja "Explicação"' : 'curta, opcional'}) e ${fonte}. Por tipo:
 ${REGRA_CONCEITO_VF}
 - Nunca ponha alternativas (A, B, C…) dentro de "frente" ou "verso": pergunta com alternativas é sempre "associacao", com cada alternativa em "opcoes". Questão que já vem com alternativas (de prova, de lista) é a exceção à regra abaixo: use só as alternativas dela, sem criar erradas novas, e sem "outrasFormas". Ela pode ganhar "outrasFrentes", e leva "soComOpcoes": true quando o enunciado dela só faz sentido com a lista (veja "Enunciado que vale sem as alternativas").
 ${REGRA_ASSOCIACAO}
@@ -179,6 +193,16 @@ A pessoa precisa saber, sem dúvida, se acertou. Por isso:
 - Resposta de "conceito": no máximo 15 palavras, sem lista e sem "e também". Se a resposta tem partes (uma lista, etapas, características, causas), crie um cartão para cada parte, ou use "colunas" quando as partes formam pares.
 - Nunca peça "Cite os 5…", "Quais são as características…" ou "Explique…": pergunte por uma parte de cada vez.
 - Alternativas de "associacao": no máximo 12 palavras cada, todas mais ou menos do mesmo tamanho.`
+}
+
+/** Explicação que ensina (P166): diz o porquê, sem virar um texto longo na tela. Não vai na formatação das perguntas da própria pessoa. */
+export function regraExplicacao(): string {
+  return `## Explicação
+A pessoa lê a "explicacao" depois de responder. Ela serve para entender o porquê, principalmente quando errou:
+- Duas frases, de 20 a 30 palavras no total. A primeira diz por que a resposta é essa. A segunda acrescenta algo que ajuda a entender ou a lembrar: a causa, a consequência, como funciona, um exemplo ou de onde vem o nome.
+- Não repita a pergunta nem a resposta com outras palavras. Para "Qual câmara do coração tem a parede mais grossa?", fraco: "O ventrículo esquerdo é a câmara de parede mais grossa." Bom: "Ele empurra o sangue para o corpo todo e precisa de mais força. O ventrículo direito só manda sangue aos pulmões, que ficam ao lado."
+- Só cite uma confusão quando muita gente erra isso de verdade, e diga qual é a diferença. Na maioria dos cartões não há o que citar: não invente confusão e não termine vários cartões com a mesma fórmula ("Não confunda com…", "Confusão comum é…").
+- Todo cartão de "conceito", "vf", "associacao" e "lacunas" tem "explicacao". "colunas" e "calculo" ficam sem: os pares e a "resolucao" já explicam.`
 }
 
 /** O enunciado não pode entregar a resposta. Vai nas instruções de cartões, de formatação e de plano. */
@@ -220,6 +244,7 @@ export function regrasTextoJson(): string {
 
 ## Entrega
 ${regraEntrega()}
+${REGRA_COMPACTO}
 - Antes de responder, confira se o JSON abre num parser.
 - Se não couber numa resposta só, divida em blocos de até 15 cartões, cada bloco um JSON completo no mesmo formato (com "instrucao", "temas" e "cartoes"). Avise no fim que há mais blocos.`
 }
@@ -239,7 +264,7 @@ export function origemTexto(p: Pick<PedidoIA, 'origem' | 'texto' | 'assunto'>): 
 
 ## Antes de criar os cartões
 1. Se ainda não houver arquivo anexado nesta conversa, peça numa frase curta que eu anexe o PDF ou as imagens (pelo botão + ou pelo clipe 📎) e espere. Não crie cartões sem o material.
-2. Com o material em mãos, responda numa mensagem curta, sem JSON: o que você leu (quantas páginas ou imagens e o assunto, em poucas palavras) e se alguma parte ficou ilegível. Na mesma mensagem, pergunte "Quer usar o material todo ou só algumas páginas?" e "Quantos cartões você quer? Sugiro N." (N entre 10 e 40, conforme o tamanho do material). Espere a resposta.
+2. Com o material em mãos, responda numa mensagem curta, sem JSON: o que você leu (quantas páginas ou imagens e o assunto, em poucas palavras) e se alguma parte ficou ilegível. Na mesma mensagem, pergunte "Quer usar o material todo ou só algumas páginas?" e "Quantos cartões você quer? Sugiro N." (N entre 10 e ${CARTOES_POR_PEDIDO}, conforme o tamanho do material). Espere a resposta.
 3. Se eu já tiver respondido a alguma dessas perguntas, não pergunte de novo.`
   }
   if (p.origem === 'texto') return `Use como material o texto abaixo, entre as linhas ===.\n===\n${(p.texto ?? '').trim()}\n===`
@@ -248,7 +273,7 @@ export function origemTexto(p: Pick<PedidoIA, 'origem' | 'texto' | 'assunto'>): 
 
 /** Quantidade quando o material é arquivo: a IA pergunta e respeita o limite por resposta. */
 export function quantidadeArquivo(): string {
-  return 'Crie a quantidade de cartões que eu pedir, no máximo 30 por resposta. Se eu pedir mais de 30, entregue 30 e avise que posso pedir o resto nesta mesma conversa.'
+  return `Crie a quantidade de cartões que eu pedir, no máximo ${CARTOES_POR_PEDIDO} por resposta. Se eu pedir mais de ${CARTOES_POR_PEDIDO}, entregue ${CARTOES_POR_PEDIDO} e avise que posso pedir o resto nesta mesma conversa.`
 }
 
 /** Campo "fonte" do exemplo de cartão, conforme o material. */
@@ -319,6 +344,8 @@ ${regraNaoEntregar()}
 
 ${regraRespostaCurta()}
 
+${regraExplicacao()}
+
 ## Regras
 - Português do Brasil. Uma ideia por cartão. Pergunta que se entende sozinha, sem "segundo o texto".
 - Fiel ao material: não invente dados, valores ou fórmulas que não estejam nele${p.origem === 'tema' ? ' (aqui, fiel ao conhecimento estabelecido)' : ''}.
@@ -327,7 +354,7 @@ ${regrasTextoJson()}
 
 ## Exemplo (formato; não copie o conteúdo)
 \`\`\`json
-${JSON.stringify(EXEMPLOS, null, 1)}
+${jsonCompacto(EXEMPLOS)}
 \`\`\`
 `
 }
@@ -356,10 +383,13 @@ ${regraEnunciadoSozinho()}
 
 ${regraRespostaCurta()}
 
+${regraExplicacao()}
+
 ## Entrega
 Depois da quantidade, responda SOMENTE com um objeto JSON {"instrucao": "${codigoInstrucao('criar')}", "temas": [...], "cartoes": [...]}, sem texto antes ou depois.
 ${regraCodigo('criar')}
 ${regraEntrega()}
+${REGRA_COMPACTO.replace(', como no exemplo', '')}
 `
 }
 
@@ -407,7 +437,7 @@ ${coberturaSecao}## Formato da resposta
 ${regraCodigo('formatar')}
 ${baralhoRegra}Crie de 2 a 8 temas que organizem os itens (id em minúsculas, sem acento, com hífens).
 
-${regrasTipos(fonte)}
+${regrasTipos(fonte, false)}
 
 ${regraEnunciadoSozinho()}
 
@@ -419,7 +449,7 @@ ${regrasTextoJson()}
 
 ## Exemplo (formato; não copie o conteúdo)
 \`\`\`json
-${JSON.stringify(EXEMPLOS, null, 1)}
+${jsonCompacto(EXEMPLOS)}
 \`\`\`
 `
 }

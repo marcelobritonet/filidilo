@@ -1,7 +1,7 @@
 // Harness "Aprender uma coisa nova hoje": monta a instrução que a pessoa cola na IA para planejar um baralho.
 // Versão da instrução: mude ao alterar regras (como em VERSAO_INSTRUCAO).
 import { infoNivel, type Cartao, type Nivel, type Tema } from '../types'
-import { fonteDe, origemTexto, quantidadeArquivo, regraEnunciadoSozinho, regraNaoEntregar, regraPagina, regraRespostaCurta, regrasTextoJson, regrasTipos } from './instrucao'
+import { fonteDe, jsonCompacto, origemTexto, quantidadeArquivo, regraEnunciadoSozinho, regraExplicacao, regraNaoEntregar, regraPagina, regraRespostaCurta, regrasTextoJson, regrasTipos } from './instrucao'
 import { textoProporcaoExata, textoProporcaoPorcentagem } from './proporcao'
 import { codigoInstrucao, regraCodigo } from './versoes'
 
@@ -50,7 +50,7 @@ export const EXEMPLO_PLANO: {
       id: 'c2', tipo: 'vf', tema: 'regras',
       frente: 'Empate por afogamento acontece quando o rei está em xeque.',
       resposta: false,
-      explicacao: 'No afogamento, o rei não está em xeque e o jogador da vez não tem nenhum lance legal.',
+      explicacao: 'No afogamento, o rei não está em xeque e o jogador da vez não tem nenhum lance legal. Com o rei em xeque e sem saída, seria xeque-mate.',
       variantes: [
         { frente: 'No afogamento, o rei do jogador da vez não está em xeque.', resposta: true },
         { frente: 'Quem afoga o rei adversário vence a partida.', resposta: false, explicacao: 'O afogamento termina a partida empatada.' },
@@ -68,7 +68,7 @@ export const EXEMPLO_PLANO: {
       ],
       opcoes: ['Bispo', 'Cavalo', 'Torre', 'Dama', 'Rei', 'Peão'],
       correta: 1,
-      explicacao: 'O cavalo salta duas casas numa direção e uma na perpendicular.',
+      explicacao: 'O cavalo anda duas casas numa direção e uma na perpendicular. É a única peça que pula as outras, por isso sai mesmo com os peões parados.',
       fonte: { apostila: 'Gerado por IA' },
     },
     {
@@ -137,6 +137,8 @@ ${regraNaoEntregar()}
 
 ${regraRespostaCurta()}
 
+${regraExplicacao()}
+
 ## Regras
 - Português do Brasil (menos o conteúdo do idioma estudado, se for o caso). Uma ideia por cartão. Pergunta que se entende sozinha.
 - ${arquivo ? 'Fiel ao material: não invente dados, valores ou fórmulas que não estejam nele.' : 'Fiel ao conhecimento consolidado: se não tiver certeza, não crie o cartão.'}
@@ -145,7 +147,7 @@ ${regraPagina(p.origem)}${regrasTextoJson()}
 
 ## Exemplo (formato; não copie o conteúdo)
 \`\`\`json
-${JSON.stringify(EXEMPLO_PLANO, null, 1)}
+${jsonCompacto(EXEMPLO_PLANO)}
 \`\`\`
 `
 }

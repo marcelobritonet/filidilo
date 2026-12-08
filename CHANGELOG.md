@@ -2,6 +2,17 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.53.0] — 2026-12-08
+
+### Novidades
+
+- **Explicações que ensinam.** Nos cartões novos criados pela IA, a explicação depois da resposta passa a ter duas frases: uma diz por que a resposta é essa, a outra ajuda a entender ou a lembrar. Nas perguntas que você mesmo escreveu, ela continua curta.
+
+### Mudanças
+
+- **30 cartões por pedido em Criar com IA.** Saiu a escolha entre 10, 20 e 40: cada pedido por assunto ou texto cria 30 cartões. Com PDF ou imagem, a IA continua perguntando quantos você quer, até 30 por vez.
+- **Respostas mais leves.** A IA gasta menos texto com formatação, e os 30 cartões cabem melhor numa resposta só.
+
 ## [3.52.1] — 2026-12-04
 
 ### Correções
