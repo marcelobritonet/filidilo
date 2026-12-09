@@ -1,4 +1,5 @@
 import { aleatorio as padrao, embaralhar, inteiro } from './aleatorio'
+import { certaDepende } from './ia/enunciado'
 import type { CartaoAssociacao, CartaoVF } from './types'
 
 /** Quantas erradas aparecem de cada vez. */
@@ -9,6 +10,12 @@ export const ERRADAS_POR_VEZ = 3
  * e até 3 erradas sorteadas, em ordem aleatória.
  */
 export function sortearAlternativas(c: CartaoAssociacao, aleatorio: () => number = padrao): { opcoes: string[]; correta: number } {
+  if (c.comoEscrito) {
+    // Todas as alternativas da pessoa. "Todas as anteriores" e "A e B" só valem na ordem original.
+    const ordem = c.opcoes.map((_, i) => i)
+    const idx = c.opcoes.some(certaDepende) ? ordem : embaralhar(ordem, aleatorio)
+    return { opcoes: idx.map((i) => c.opcoes[i]), correta: idx.indexOf(c.correta) }
+  }
   const formas = [c.opcoes[c.correta], ...(c.outrasFormas ?? [])]
   const certa = formas[inteiro(formas.length, aleatorio)]
   const erradas = embaralhar(c.opcoes.filter((_, i) => i !== c.correta), aleatorio).slice(0, ERRADAS_POR_VEZ)

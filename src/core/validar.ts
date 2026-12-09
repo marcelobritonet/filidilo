@@ -60,7 +60,7 @@ export function validar(b: Baralho, sorteios = 60): string[] {
       case 'vf':
         if (!c.frente?.trim()) e('frente vazia')
         if (typeof c.resposta !== 'boolean') e('resposta deve ser true ou false')
-        if (!c.resposta && !c.explicacao?.trim()) e('V/F falso precisa de explicação (por que é falso)')
+        if (!c.resposta && !c.explicacao?.trim() && !c.comoEscrito) e('V/F falso precisa de explicação (por que é falso)')
         if (c.variantes !== undefined) {
           if (!Array.isArray(c.variantes)) e('"variantes" deve ser uma lista de { "frente", "resposta" }')
           else {

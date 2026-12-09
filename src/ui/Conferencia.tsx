@@ -83,6 +83,8 @@ export function Conferencia(p: {
   validos: CartaoLido[]
   comErro: CartaoLido[]
   naoConvertidos: string[]
+  /** "Exatamente como escrevi": trechos do texto colado que não entraram em cartão nenhum. */
+  sobras?: string[]
   desmarcados: Set<string>
   alternar: (id: string) => void
   nivel?: string
@@ -121,7 +123,7 @@ export function Conferencia(p: {
           <ul class="problemas">
             {p.comErro.map((c) => (
               <li>
-                ✕ {c.idIA}: {c.erros.join('; ')}
+                ✕ {c.cartao.comoEscrito && 'frente' in c.cartao ? `"${c.cartao.frente}"` : c.idIA}: {c.erros.join('; ')}
               </li>
             ))}
           </ul>
@@ -148,6 +150,17 @@ export function Conferencia(p: {
           <ul class="problemas">
             {p.naoConvertidos.map((t) => (
               <li>✕ {t}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {!!p.sobras?.length && (
+        <div class="problemas-ia">
+          <p>{plural(p.sobras.length, 'trecho do seu texto não entrou', 'trechos do seu texto não entraram')} em nenhum cartão:</p>
+          <ul class="problemas">
+            {p.sobras.map((t) => (
+              <li>• {t}</li>
             ))}
           </ul>
         </div>

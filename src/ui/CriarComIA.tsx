@@ -4,14 +4,16 @@ import { adicionarCartoes } from '../core/cartoes'
 import { ganharFolga, MAX_FOLGAS } from '../core/ofensiva'
 import { avaliarBaralho, type Avaliacao } from '../core/desempenho'
 import { CARTOES_POR_PEDIDO, EXEMPLOS, VERSAO_INSTRUCAO, montarCorrecao, montarInstrucao, montarInstrucaoFormatacao, montarMaisDoMaterial, type Mistura, type Origem } from '../core/ia/instrucao'
+import { EXEMPLO_EXATO, juntarRespostas, manterIds, montarCorrecaoExata, montarInstrucaoExata } from '../core/ia/exato'
 import { contarTipos } from '../core/ia/proporcao'
 import { extrairJson, lerResposta, parecePerguntas, type RespostaLida } from '../core/ia/resposta'
-import { avisoInstrucao, telemetriaInstrucao } from '../core/ia/versoes'
+import { avisoInstrucao, codigoInstrucao, telemetriaInstrucao } from '../core/ia/versoes'
 import { infoNivel, normalizarNivel, type Baralho } from '../core/types'
 import type { Navegacao } from './App'
 import { AbrirIA } from './AbrirIA'
 import { ComoAnexar } from './ComoAnexar'
 import { Conferencia, useConferencia } from './Conferencia'
+import { EscolhaFidelidade, EXEMPLO_PERGUNTAS, EXEMPLO_PERGUNTAS_EXATAS } from './EscolhaFidelidade'
 
 
 /** Criar cartões com IA: copia a instrução, cola na IA, cola a resposta aqui, confere e salva. */
@@ -28,6 +30,10 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
   const [formatar, setFormatar] = useState(false)
   const [perguntas, setPerguntas] = useState('')
   const [naoConvertidos, setNaoConvertidos] = useState<string[]>([])
+  // "Exatamente como escrevi" (P168): a resposta acumulada e o texto com que ela é conferida.
+  const [exato, setExato] = useState(false)
+  const [exataLida, setExataLida] = useState<{ texto: string; dados: unknown } | null>(null)
+  const comoEscrito = formatar && exato
   const [mistura, setMistura] = useState<Mistura>('misto')
   const [copiado, setCopiado] = useState('')
   const [resposta, setResposta] = useState('')
@@ -61,7 +67,9 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
   const continuando = !formatar && origem === 'arquivo' && continuar
   const instrucao = useMemo(
     () =>
-      formatar
+      comoEscrito
+        ? montarInstrucaoExata({ texto: perguntas })
+        : formatar
         ? montarInstrucaoFormatacao({ texto: perguntas, baralho })
         : continuando
           ? montarMaisDoMaterial({ baralho, mistura })
@@ -79,7 +87,7 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
             },
             temaPrioritario: temaId,
           }),
-    [formatar, continuando, perguntas, origem, texto, assunto, mistura, baralho, temaId, nivelUsado],
+    [comoEscrito, formatar, continuando, perguntas, origem, texto, assunto, mistura, baralho, temaId, nivelUsado],
   )
   const fontePadrao = formatar
     ? 'Perguntas próprias'
@@ -90,16 +98,35 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
     try {
       await navigator.clipboard.writeText(conteudo)
       setCopiado(qual)
-      evento('ia_copiado', { qual, origem, com_objetivo: comObjetivo, versao_instrucao: VERSAO_INSTRUCAO })
+      evento('ia_copiado', { qual, origem, com_objetivo: comObjetivo, versao_instrucao: comoEscrito ? codigoInstrucao('exato') : VERSAO_INSTRUCAO, exato: comoEscrito })
     } catch {
       setCopiado('erro')
     }
+  }
+
+  /** "Exatamente como escrevi": junta com o que já veio e confere tudo de novo com o texto colado. */
+  const lerExata = (dados: unknown) => {
+    if (!perguntas.trim()) throw new Error('Cole de novo suas perguntas no passo 1: o app confere a resposta com elas.')
+    const continua = lida && exataLida?.texto === perguntas ? exataLida : null
+    const juntos = continua ? juntarRespostas(continua.dados, dados, new Set(lida!.cartoes.filter((c) => c.erros.length).map((c) => c.idIA))) : dados
+    const r = lerResposta(juntos, baralho, fontePadrao, { textoExato: perguntas })
+    const exemplo = new Set(EXEMPLO_EXATO.cartoes.map((c) => c.frente))
+    if (r.cartoes.every((c) => 'frente' in c.cartao && exemplo.has(c.cartao.frente))) throw new Error('Você colou a instrução. Cole a resposta que a IA deu.')
+    setExataLida({ texto: perguntas, dados: juntos })
+    const fora = (juntos as { naoConvertidos?: unknown })?.naoConvertidos
+    setNaoConvertidos(Array.isArray(fora) ? fora.filter((x): x is string => typeof x === 'string') : [])
+    setLida({ ...r, cartoes: manterIds(r.cartoes, continua ? lida!.cartoes : []) })
+    evento('ia_resposta_lida', { cartoes: r.cartoes.length, com_erro: r.cartoes.filter((c) => c.erros.length).length, ...telemetriaInstrucao(r.instrucao), formatar: true, exato: true, ...contarTipos(r.cartoes.map((c) => c.cartao)) })
   }
 
   /** Lê uma resposta da IA (a primeira ou uma correção). Devolve o erro, se houver. */
   const lerTexto = (texto: string): string | null => {
     try {
       const dados = extrairJson(texto)
+      if (comoEscrito) {
+        lerExata(dados)
+        return null
+      }
       const r = lerResposta(dados, baralho, fontePadrao, { conferirTamanho: !formatar })
       const exemplo = new Set(EXEMPLOS.cartoes.map((c) => ('frente' in c ? c.frente : c.titulo)))
       if (r.cartoes.every((c) => exemplo.has('frente' in c.cartao ? c.cartao.frente : c.cartao.titulo)))
@@ -175,10 +202,14 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
           validos={validos}
           comErro={comErro}
           naoConvertidos={naoConvertidos}
+          sobras={lida.sobras}
           desmarcados={desmarcados}
           alternar={alternar}
           nivel={formatar ? undefined : nivelUsado}
-          copiarCorrecao={() => copiar(montarCorrecao(comErro.map((c) => ({ id: c.idIA, erros: c.erros })), undefined, formatar ? 'formatar' : 'criar'), 'correcao')}
+          copiarCorrecao={() => {
+            const problemas = comErro.map((c) => ({ id: c.idIA, erros: c.erros }))
+            copiar(comoEscrito ? montarCorrecaoExata(problemas) : montarCorrecao(problemas, undefined, formatar ? 'formatar' : 'criar'), 'correcao')
+          }}
           correcaoCopiada={copiado === 'correcao'}
           lerCorrecao={lerTexto}
           rotuloSalvar={`Salvar ${escolhidos.length} ${escolhidos.length === 1 ? 'cartão' : 'cartões'}`}
@@ -186,7 +217,7 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
           salvar={adicionar}
           descartar={() => {
             evento('ia_cartoes_descartados', { onde: 'criar', cartoes: validos.length, com_erro: comErro.length })
-            conf.fechar(() => { setLida(null); setNaoConvertidos([]); setDesmarcados(new Set()) })
+            conf.fechar(() => { setLida(null); setExataLida(null); setNaoConvertidos([]); setDesmarcados(new Set()) })
           }}
         />
       ) : (
@@ -235,15 +266,18 @@ export function CriarComIA({ baralho, assuntoInicial, temaId, nav }: { baralho: 
           </button>
         </div>
         {formatar ? (
-          <label class="campo">
-            Perguntas e respostas
-            <textarea
-              rows={8}
-              value={perguntas}
-              placeholder={'Cole aqui, em qualquer formato:\nQual a unidade de força? N\nP: O que é inércia? R: resistência à mudança de movimento'}
-              onInput={(e) => setPerguntas((e.target as HTMLTextAreaElement).value)}
-            />
-          </label>
+          <>
+            <EscolhaFidelidade exato={exato} mudar={setExato} />
+            <label class="campo">
+              Perguntas e respostas
+              <textarea
+                rows={8}
+                value={perguntas}
+                placeholder={exato ? EXEMPLO_PERGUNTAS_EXATAS : EXEMPLO_PERGUNTAS}
+                onInput={(e) => setPerguntas((e.target as HTMLTextAreaElement).value)}
+              />
+            </label>
+          </>
         ) : (
           <>
         <div class="segmentado" role="radiogroup" aria-label="Material">

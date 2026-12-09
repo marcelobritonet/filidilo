@@ -2,6 +2,16 @@
 
 Mudanças do Filidilo (antes tatino.), da mais recente para a mais antiga. As versões seguem [SemVer](https://semver.org/lang/pt-BR/): o primeiro número sobe quando o jeito de usar muda, o do meio a cada novidade, o último a cada correção. A versão em uso aparece no rodapé de todas as telas.
 
+## [3.54.0] — 2026-12-08
+
+### Novidades
+
+- **Exatamente como escrevi.** Em "Já tenho as perguntas", agora dá para escolher que perguntas e respostas fiquem como você escreveu. A IA só separa o texto, e o app confere cada trecho com o que você colou: o que vier diferente é recusado, e o que ficar de fora aparece na conferência. No estudo, aparecem todas as suas alternativas (só a ordem muda), sem outros enunciados, e a IA não renova nem corrige esses cartões. Vale para pergunta e resposta, alternativas, verdadeiro ou falso e lacunas. Cada pergunta precisa vir com a resposta no texto.
+
+### Correções
+
+- Valores em dinheiro, como "R$ 10 e R$ 20", deixam de aparecer deformados como se fossem fórmula.
+
 ## [3.53.0] — 2026-12-08
 
 ### Novidades

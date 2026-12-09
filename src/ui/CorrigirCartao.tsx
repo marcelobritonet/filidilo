@@ -52,7 +52,16 @@ export function CorrigirCartao({ baralho, cartao, aoSalvar, fechar, corrigirEuMe
       <div class="modal corrigir" role="dialog" aria-modal="true" aria-labelledby="titulo-corrigir">
         <h2 id="titulo-corrigir">Corrigir cartão</h2>
 
-        {!lido ? (
+        {cartao.comoEscrito ? (
+          <>
+            <p class="dica">Este cartão está exatamente como você escreveu, então a IA não mexe nele.</p>
+            {corrigirEuMesmo && (
+              <button class="btn principal" onClick={corrigirEuMesmo}>
+                Corrigir eu mesmo
+              </button>
+            )}
+          </>
+        ) : !lido ? (
           <>
             {corrigirEuMesmo && (
               <>

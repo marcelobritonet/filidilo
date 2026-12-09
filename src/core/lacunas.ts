@@ -16,6 +16,11 @@ export function formasAceitas(resposta: string): string[] {
   return resposta.split('/').map((s) => s.trim()).filter(Boolean)
 }
 
+/** Formas aceitas num cartão: no "exatamente como escrevi", a barra faz parte da resposta ("km/h"). */
+export function formasDoCartao(c: { comoEscrito?: boolean }, resposta: string): string[] {
+  return c.comoEscrito ? [resposta] : formasAceitas(resposta)
+}
+
 /** A frase com as respostas no lugar das lacunas (texto puro, para revisão e mensagens). */
 export function fraseCompleta(frente: string, respostas: string[]): string {
   const partes = partesDaFrente(frente)

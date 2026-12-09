@@ -11,7 +11,7 @@ import { frentesSozinhas, valeSemAlternativas } from '../core/ia/enunciado'
 import { origemBaralho } from '../core/metricas'
 import { evento, registrarErro } from '../core/telemetria'
 import { motivoMaisCartoes, temaComPoucosCartoes, type MotivoMaisCartoes } from '../core/sugestao'
-import { formasAceitas, NIVEIS_COM_ALTERNATIVAS, partesDaFrente } from '../core/lacunas'
+import { formasDoCartao, NIVEIS_COM_ALTERNATIVAS, partesDaFrente } from '../core/lacunas'
 import { normalizarNivel, type Baralho, type Cartao, type CartaoAssociacao, type CartaoCalculo, type CartaoColunas, type CartaoLacunas, type CartaoVF, type Objetivo } from '../core/types'
 import { avaliarBaralho, convidaSubir } from '../core/desempenho'
 import { LAYOUTS_FIM, pecaFimSessao } from '../core/artes'
@@ -758,7 +758,7 @@ function BotaoNaoSei({ tipo, aoTocar, pular }: { tipo: Cartao['tipo']; aoTocar: 
 
 /** Respostas de outras lacunas do baralho: alternativas erradas plausíveis no nível fácil. */
 export function respostasDoBaralho(b: Baralho): string[] {
-  return b.cartoes.flatMap((c) => (c.tipo === 'lacunas' ? c.respostas.map((r) => formasAceitas(r)[0]) : []))
+  return b.cartoes.flatMap((c) => (c.tipo === 'lacunas' ? c.respostas.map((r) => formasDoCartao(c, r)[0]) : []))
 }
 
 export function CartaoView({ cartao, acoes, semAlternativas, facil, distratores }: { cartao: Cartao; acoes: Acoes; semAlternativas?: boolean; facil?: boolean; distratores?: string[] }) {
@@ -896,7 +896,7 @@ function Colunas({ c, acoes }: { c: CartaoColunas; acoes: Acoes }) {
  */
 function Lacunas({ c, acoes, facil, distratores }: { c: CartaoLacunas; acoes: Acoes; facil?: boolean; distratores: string[] }) {
   const partes = partesDaFrente(c.frente)
-  const certas = c.respostas.map((r) => formasAceitas(r)[0] ?? '')
+  const certas = c.respostas.map((r) => formasDoCartao(c, r)[0] ?? '')
   const opcoesPorLacuna = useMemo(
     () =>
       certas.map((certa, i) => {
@@ -907,11 +907,12 @@ function Lacunas({ c, acoes, facil, distratores }: { c: CartaoLacunas; acoes: Ac
   )
   const [virado, setVirado] = useState(false)
   const [escolhas, setEscolhas] = useState<(string | null)[]>(certas.map(() => null))
-  const usaAlternativas = !!facil && distratores.length > 0
+  // "Exatamente como escrevi": sem palavras emprestadas de outros cartões, a pessoa só revela.
+  const usaAlternativas = !!facil && distratores.length > 0 && !c.comoEscrito
   // "Não sei": mostra a frase completa e conta como erro, como nas alternativas.
   const [naoSabia, setNaoSabia] = useState(false)
   const respondeu = usaAlternativas && (naoSabia || escolhas.every((e) => e !== null))
-  const acertou = respondeu && !naoSabia && escolhas.every((e, i) => formasAceitas(c.respostas[i]).includes(e!))
+  const acertou = respondeu && !naoSabia && escolhas.every((e, i) => formasDoCartao(c, c.respostas[i]).includes(e!))
   const fraseComRespostas = (
     <Tex class="frente" texto={partes.reduce((acc, p, i) => acc + p + (i < certas.length ? `**${certas[i]}**` : ''), '')} />
   )
@@ -1056,7 +1057,7 @@ function Escolha(props: { c: Cartao; pergunta: string; opcoes: string[]; correta
   const respondeu = escolhida !== null
   const acertou = escolhida === correta
   const naoSabia = escolhida === -1
-  const certaTexto = opcoes[correta].replace(/[*$]/g, '')
+  const certaTexto = c.comoEscrito ? opcoes[correta] : opcoes[correta].replace(/[*$]/g, '')
   const explicacao = props.explicacao ?? c.explicacao
   return (
     <article class="cartao">

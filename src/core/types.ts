@@ -109,6 +109,11 @@ interface CartaoBase {
   renovadoEm?: number
   /** Código da instrução da IA que criou, renovou ou corrigiu o cartão, como veio na resposta (ex.: "criar-20"; P161). */
   instrucao?: string
+  /**
+   * "Exatamente como escrevi" (P168): pergunta e respostas são o texto da própria pessoa. No estudo aparecem todas
+   * as alternativas, sempre visíveis (só a ordem muda), nada é acrescentado e o cartão não é renovado pela IA.
+   */
+  comoEscrito?: boolean
 }
 
 export interface CartaoConceito extends CartaoBase {

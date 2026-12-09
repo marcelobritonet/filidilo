@@ -55,6 +55,7 @@ export function EditarCartao({ baralho, cartaoId, temaInicial, nav, naSessao }: 
       origem: original?.origem,
       // O código da instrução acompanha o cartão, como a origem. `soComOpcoes` não: a pergunta pode ter mudado, e o app confere o texto de novo.
       instrucao: original?.instrucao,
+      comoEscrito: original?.comoEscrito,
     }
     if (ehCalculo) return { ...original!, tema }
     // Os outros enunciados e as variantes do V/F ainda não se editam aqui: ficam como estavam.
@@ -72,7 +73,7 @@ export function EditarCartao({ baralho, cartaoId, temaInicial, nav, naSessao }: 
     const limpas = ops.filter(Boolean)
     // Edita a primeira outra forma; se a IA tiver mandado mais, as demais ficam.
     const formas = [outraForma.trim(), ...(original?.tipo === 'associacao' ? (original.outrasFormas ?? []).slice(1) : [])].filter(Boolean)
-    return { id, tipo, tema, frente: frente.trim(), opcoes: limpas, correta: Math.max(0, limpas.indexOf(corretaTexto)), outrasFormas: formas.length ? formas : undefined, outrasFrentes, ...extra }
+    return { id, tipo, tema, frente: frente.trim(), opcoes: limpas, correta: Math.max(0, limpas.indexOf(corretaTexto)), outrasFormas: formas.length ? formas : undefined, outrasFrentes, soComOpcoes: original?.comoEscrito || undefined, ...extra }
   }
 
   const verificar = (c: Cartao): string[] => {
@@ -251,11 +252,11 @@ export function EditarCartao({ baralho, cartaoId, temaInicial, nav, naSessao }: 
                     + alternativa
                   </button>
                 )}
-                <p class="dica">Com mais de 4, cada vez aparecem 3 erradas diferentes.</p>
+                <p class="dica">{original?.comoEscrito ? 'No estudo aparecem todas, em ordem sorteada.' : 'Com mais de 4, cada vez aparecem 3 erradas diferentes.'}</p>
               </div>
             )}
 
-            {tipo === 'associacao' && (
+            {tipo === 'associacao' && !original?.comoEscrito && (
               <label class="campo">
                 Outra forma de dizer a correta (opcional)
                 <input class="texto" value={outraForma} onInput={(e) => setOutraForma((e.target as HTMLInputElement).value)} placeholder="Mesma resposta, com outras palavras" />
@@ -308,7 +309,7 @@ export function EditarCartao({ baralho, cartaoId, temaInicial, nav, naSessao }: 
         )}
       </div>
 
-      {original && (
+      {original && !original.comoEscrito && (
         <button class="btn secundario" onClick={() => setCorrigindo(true)}>
           Corrigir com IA
         </button>

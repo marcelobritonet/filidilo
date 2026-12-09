@@ -6,8 +6,9 @@ export const VERSAO_INSTRUCAO = 21
 export const VERSAO_PLANO = 18
 export const VERSAO_RENOVACAO = 1
 export const VERSAO_CORRECAO = 1
+export const VERSAO_EXATO = 1
 
-export type TipoInstrucao = 'criar' | 'formatar' | 'plano' | 'renovar' | 'corrigir'
+export type TipoInstrucao = 'criar' | 'formatar' | 'plano' | 'renovar' | 'corrigir' | 'exato'
 
 const VERSOES: Record<TipoInstrucao, number> = {
   criar: VERSAO_INSTRUCAO,
@@ -15,6 +16,7 @@ const VERSOES: Record<TipoInstrucao, number> = {
   plano: VERSAO_PLANO,
   renovar: VERSAO_RENOVACAO,
   corrigir: VERSAO_CORRECAO,
+  exato: VERSAO_EXATO,
 }
 
 /** O código que vai na instrução e volta na resposta, ex.: "criar-20". */
@@ -33,7 +35,7 @@ export interface InstrucaoLida {
   situacao: SituacaoInstrucao
 }
 
-const CODIGO = /^(criar|formatar|plano|renovar|corrigir)-(\d{1,4})$/
+const CODIGO = /^(criar|formatar|plano|renovar|corrigir|exato)-(\d{1,4})$/
 
 /** Confere o campo "instrucao" da resposta (no topo do JSON ou, no Corrigir, dentro do cartão). */
 export function conferirInstrucao(dados: unknown): InstrucaoLida {

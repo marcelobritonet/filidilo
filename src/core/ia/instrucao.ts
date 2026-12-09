@@ -36,7 +36,7 @@ export function jsonCompacto(o: { cartoes: unknown[] } & Record<string, unknown>
   return `{\n${campos.join(',\n')}\n}`
 }
 
-const REGRA_COMPACTO =
+export const REGRA_COMPACTO =
   '- JSON compacto, sem recuo: nada de espaços de alinhamento. Quebre a linha depois de cada cartão: cada cartão inteiro numa linha própria, como no exemplo. Nunca ponha todos os cartões numa linha só.'
 
 /** Exemplos que vão dentro da instrução. Testados pelo validador (instrucao.test.ts). */

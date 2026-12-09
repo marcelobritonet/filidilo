@@ -28,7 +28,7 @@ export function temVariacoes(c: Cartao): boolean {
  * a questão de prova que só existe com a lista não entra por isso: ela fica como está e nunca perde as alternativas.
  */
 export const precisaRenovar = (c: Cartao): boolean =>
-  TIPOS.has(c.tipo) && !c.arquivadoEm && ((!c.renovadoEm && !temVariacoes(c)) || respostaLonga(c) || (c.tipo === 'associacao' && !c.soComOpcoes && !opcoesFixas(c) && !valeSemAlternativas(c)))
+  TIPOS.has(c.tipo) && !c.arquivadoEm && !c.comoEscrito && ((!c.renovadoEm && !temVariacoes(c)) || respostaLonga(c) || (c.tipo === 'associacao' && !c.soComOpcoes && !opcoesFixas(c) && !valeSemAlternativas(c)))
 
 export const cartoesParaRenovar = (b: Pick<Baralho, 'cartoes'>, temaId: string): Cartao[] =>
   b.cartoes.filter((c) => c.tema === temaId && precisaRenovar(c))
@@ -36,7 +36,7 @@ export const cartoesParaRenovar = (b: Pick<Baralho, 'cartoes'>, temaId: string):
 /** Por tema: quantos faltam renovar e quantos cartões renováveis o tema tem. */
 export function resumoPorTema(b: Pick<Baralho, 'temas' | 'cartoes'>): { id: string; nome: string; faltam: number; total: number }[] {
   return b.temas.map((t) => {
-    const doTema = b.cartoes.filter((c) => c.tema === t.id && TIPOS.has(c.tipo) && !c.arquivadoEm)
+    const doTema = b.cartoes.filter((c) => c.tema === t.id && TIPOS.has(c.tipo) && !c.arquivadoEm && !c.comoEscrito)
     return { id: t.id, nome: t.nome, faltam: doTema.filter(precisaRenovar).length, total: doTema.length }
   })
 }

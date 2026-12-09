@@ -2,6 +2,7 @@
 import { problemasDoCartao, novoIdCartao } from '../cartoes'
 import { normalizarNivel, type Baralho, type Cartao, type Objetivo, type Tema } from '../types'
 import { marcarSoComOpcoes, problemasDeEnunciado } from './enunciado'
+import { verificarExatos } from './exato'
 import { consertarMultipla } from './multipla'
 import { problemasDeTamanho } from './tamanho'
 import { conferirInstrucao, type InstrucaoLida } from './versoes'
@@ -18,6 +19,14 @@ export interface RespostaLida {
   cartoes: CartaoLido[]
   /** O código da instrução que veio na resposta e se ele é o da instrução atual (P161). */
   instrucao: InstrucaoLida
+  /** "Exatamente como escrevi": trechos do texto colado que não entraram em cartão nenhum. */
+  sobras?: string[]
+}
+
+export interface OpcoesLeitura {
+  conferirTamanho?: boolean
+  /** "Exatamente como escrevi" (P168): o texto colado, com o qual cada cartão é conferido. */
+  textoExato?: string
 }
 
 /** Acha o JSON na resposta: dentro de ```json … ```, ou do primeiro { ao último }. */
@@ -147,7 +156,7 @@ const slug = (s: string) =>
  *   enunciado que depende das alternativas, quando a resposta é da instrução atual. Nas perguntas da própria pessoa
  *   (formatação), o enunciado fica como ela escreveu e o cartão é marcado com `soComOpcoes` quando só vale com a lista.
  */
-export function lerResposta(dados: unknown, destino: Pick<Baralho, 'id' | 'titulo' | 'versao' | 'temas'>, fontePadrao?: string, opcoes: { conferirTamanho?: boolean } = {}): RespostaLida {
+export function lerResposta(dados: unknown, destino: Pick<Baralho, 'id' | 'titulo' | 'versao' | 'temas'>, fontePadrao?: string, opcoes: OpcoesLeitura = {}): RespostaLida {
   const instrucao = conferirInstrucao(dados)
   const d = dados as { temas?: unknown; cartoes?: unknown; cards?: unknown } | unknown[]
   const lista = (Array.isArray(d) ? d : (d.cartoes ?? d.cards)) as unknown
@@ -181,6 +190,24 @@ export function lerResposta(dados: unknown, destino: Pick<Baralho, 'id' | 'titul
   }
 
   const baralhoTeste: Baralho = { ...destino, temas, cartoes: [] }
+  if (opcoes.textoExato !== undefined) {
+    // Nada de consertos que mexam no texto: a conferência remonta cada cartão com o que a pessoa escreveu.
+    const brutos = (lista as Record<string, unknown>[]).map((bruto, i) => ({
+      idIA: String(bruto?.id ?? `#${i + 1}`),
+      cartao: carimbar({ ...bruto, id: novoIdCartao('ia'), tema: resolverTema(typeof bruto?.tema === 'string' ? bruto.tema : undefined), origem: 'ia' } as Cartao, instrucao),
+    }))
+    baralhoTeste.temas = temas
+    const v = verificarExatos(opcoes.textoExato, brutos.map((b) => b.cartao))
+    // O que a IA já listou como fora não aparece duas vezes.
+    const fora = (d as { naoConvertidos?: unknown }).naoConvertidos
+    const listados = Array.isArray(fora) ? fora.filter((x): x is string => typeof x === 'string' && !!x.trim()) : []
+    return {
+      temasNovos,
+      instrucao,
+      sobras: v.sobras.filter((s) => !listados.some((x) => s.includes(x.trim()) || x.includes(s))),
+      cartoes: v.cartoes.map((c, i) => ({ cartao: c.cartao, idIA: brutos[i].idIA, erros: c.erros.length ? c.erros : problemasDoCartao(baralhoTeste, c.cartao) })),
+    }
+  }
   const cartoes: CartaoLido[] = (lista as Record<string, unknown>[]).map((bruto, i) => {
     const idIA = String(bruto?.id ?? `#${i + 1}`)
     const tema = resolverTema(typeof bruto?.tema === 'string' ? bruto.tema : undefined)
@@ -228,7 +255,7 @@ const lista = (v: unknown): string[] =>
  * Lê o plano da instrução "Aprender": bloco `baralho` (com limites), temas e cartões.
  * Sem o bloco `baralho`, o título é o pedido cortado em 40 caracteres e não há objetivo.
  */
-export function lerPlano(dados: unknown, pedido: string, fontePadrao = 'Gerado por IA', opcoes: { conferirTamanho?: boolean } = {}): PlanoLido {
+export function lerPlano(dados: unknown, pedido: string, fontePadrao = 'Gerado por IA', opcoes: OpcoesLeitura = {}): PlanoLido {
   const d = (Array.isArray(dados) ? { cartoes: dados } : (dados ?? {})) as Record<string, unknown>
   const bruto = d.baralho && typeof d.baralho === 'object' ? (d.baralho as Record<string, unknown>) : undefined
   const pedidoLimpo = pedido.trim()
@@ -252,7 +279,7 @@ export function lerPlano(dados: unknown, pedido: string, fontePadrao = 'Gerado p
     : d.temas
   // O id só existe para o validador (que exige id e título); o baralho ainda não foi criado.
   const r = lerResposta({ ...d, temas }, { id: 'novo', titulo, versao: 1, temas: [] }, fontePadrao, opcoes)
-  return { baralho: objetivo ? { titulo, objetivo } : { titulo }, temasNovos: r.temasNovos, cartoes: r.cartoes, instrucao: r.instrucao }
+  return { baralho: objetivo ? { titulo, objetivo } : { titulo }, temasNovos: r.temasNovos, cartoes: r.cartoes, instrucao: r.instrucao, sobras: r.sobras }
 }
 
 /** A IA respondeu com perguntas (sem JSON) em vez do plano? */

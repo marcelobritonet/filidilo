@@ -37,7 +37,7 @@ Todo evento traz `versao` (a versão do app na hora do evento). Eventos de antes
 
 ## Testar as instruções da IA
 
-Toda mudança em `src/core/ia/` que altere uma instrução (`montarInstrucao`, `montarInstrucaoFormatacao`, `montarPlano`, `montarRenovacao`, `montarPedidoCorrecao`) sobe a versão dela em `src/core/ia/versoes.ts` (o código que a IA devolve em `"instrucao"` e que fica gravado no cartão) e é testada **nas duas IAs** antes de ficar pronta:
+Toda mudança em `src/core/ia/` que altere uma instrução (`montarInstrucao`, `montarInstrucaoFormatacao`, `montarPlano`, `montarRenovacao`, `montarPedidoCorrecao`, `montarInstrucaoExata`, `montarCorrecaoExata`) sobe a versão dela em `src/core/ia/versoes.ts` (o código que a IA devolve em `"instrucao"` e que fica gravado no cartão) e é testada **nas duas IAs** antes de ficar pronta:
 
 | IA | Onde | Como |
 |---|---|---|

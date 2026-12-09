@@ -73,7 +73,7 @@ const enunciados = (c: CartaoAssociacao): unknown[] => [c.frente, ...(Array.isAr
  * ou nenhum enunciado que se entenda sozinho).
  */
 export function frentesSozinhas(c: CartaoAssociacao): string[] {
-  if (c.soComOpcoes || formasDaCerta(c).some(certaDepende)) return []
+  if (c.soComOpcoes || c.comoEscrito || formasDaCerta(c).some(certaDepende)) return []
   return enunciados(c).filter((f): f is string => typeof f === 'string' && !!f.trim() && !enunciadoDepende(f))
 }
 
@@ -82,7 +82,7 @@ export const valeSemAlternativas = (c: Cartao): boolean => c.tipo !== 'associaca
 
 /** Problemas para o pedido de correção: enunciado ou resposta que dependem da lista. Cartão marcado com `soComOpcoes` passa. */
 export function problemasDeEnunciado(c: Cartao): string[] {
-  if (c.tipo !== 'associacao' || c.soComOpcoes) return []
+  if (c.tipo !== 'associacao' || c.soComOpcoes || c.comoEscrito) return []
   const p: string[] = []
   if (enunciados(c).some(enunciadoDepende)) p.push(ERRO_ENUNCIADO)
   if (formasDaCerta(c).some(certaDepende)) p.push(ERRO_CERTA_DEPENDE)

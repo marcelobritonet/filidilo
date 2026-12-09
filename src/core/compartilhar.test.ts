@@ -21,6 +21,11 @@ const base = (): Baralho => ({
 })
 
 describe('compartilhar baralho', () => {
+  it('cartão "exatamente como escrevi" vai e volta com a marca, mesmo V/F falso sem explicação (P168)', () => {
+    const b: Baralho = { ...base(), cartoes: [{ id: 'v', tipo: 'vf', tema: 'g', frente: 'A Terra é plana.', resposta: false, comoEscrito: true }] }
+    expect(lerBaralho(arquivoDoBaralho(b).texto).cartoes[0]).toMatchObject({ comoEscrito: true, resposta: false })
+  })
+
   beforeEach(async () => {
     await db.delete()
     await db.open()

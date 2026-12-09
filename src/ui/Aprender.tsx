@@ -2,6 +2,7 @@ import { useMemo, useState } from 'preact/hooks'
 import { novoId, salvar } from '../core/baralhos'
 import { ganharFolga, MAX_FOLGAS } from '../core/ofensiva'
 import { montarCorrecao, montarInstrucaoFormatacao } from '../core/ia/instrucao'
+import { EXEMPLO_EXATO, juntarRespostas, manterIds, montarCorrecaoExata, montarInstrucaoExata } from '../core/ia/exato'
 import { EXEMPLO_PLANO, montarPlano, VERSAO_PLANO } from '../core/ia/plano'
 import { contarTipos } from '../core/ia/proporcao'
 import { extrairJson, lerPlano, parecePerguntas, type PlanoLido } from '../core/ia/resposta'
@@ -12,12 +13,13 @@ import type { Navegacao } from './App'
 import { AbrirIA } from './AbrirIA'
 import { ComoAnexar } from './ComoAnexar'
 import { Conferencia, useConferencia } from './Conferencia'
+import { EscolhaFidelidade, EXEMPLO_PERGUNTAS, EXEMPLO_PERGUNTAS_EXATAS } from './EscolhaFidelidade'
 
 type Material = 'arquivo' | 'texto'
 
 /** Texto de partida do cartão, para reconhecer cartões copiados da instrução de exemplo. */
 const textoBase = (c: Cartao) => (c.tipo === 'calculo' ? c.titulo : c.frente)
-const DO_EXEMPLO = new Set(EXEMPLO_PLANO.cartoes.map(textoBase))
+const DO_EXEMPLO = new Set([...EXEMPLO_PLANO.cartoes.map(textoBase), ...EXEMPLO_EXATO.cartoes.map((c) => c.frente)])
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`
 const temasDe = (lista: { cartao: Cartao }[]) => new Set(lista.map((c) => c.cartao.tema))
@@ -40,6 +42,10 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
   const [perguntas, setPerguntas] = useState('')
   const [nome, setNome] = useState('')
   const [naoConvertidos, setNaoConvertidos] = useState<string[]>([])
+  // "Exatamente como escrevi" (P168): a resposta acumulada e o texto com que ela é conferida.
+  const [exato, setExato] = useState(false)
+  const [exataLida, setExataLida] = useState<{ texto: string; dados: unknown } | null>(null)
+  const comoEscrito = formatar && exato
   const [nivelPedido, setNivelPedido] = useState<Nivel | ''>('')
   const [materialAberto, setMaterialAberto] = useState(false)
   const [material, setMaterial] = useState<Material>('arquivo')
@@ -65,10 +71,12 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
         : undefined
   const instrucao = useMemo(
     () =>
-      formatar
+      comoEscrito
+        ? montarInstrucaoExata({ texto: perguntas, novo: { titulo: nome } })
+        : formatar
         ? montarInstrucaoFormatacao({ texto: perguntas, novo: { titulo: nome } })
         : montarPlano({ pedido, nivel: nivelPedido || undefined, origem: origemMaterial, texto }),
-    [formatar, perguntas, nome, pedido, nivelPedido, origemMaterial, texto],
+    [comoEscrito, formatar, perguntas, nome, pedido, nivelPedido, origemMaterial, texto],
   )
   const modo = formatar ? 'formatar' : 'aprender'
   // Sem o nível escolhido a instrução não sai: é ele que define a dificuldade dos cartões.
@@ -87,7 +95,7 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
       await navigator.clipboard.writeText(conteudo)
       setFalha(null)
       setCopiado(qual)
-      evento('ia_copiado', { qual: qual === 'instrucao' ? (formatar ? 'formatacao' : 'plano') : 'correcao', origem: formatar ? 'perguntas' : (origemMaterial ?? 'tema'), modo, versao_instrucao: codigoInstrucao(formatar ? 'formatar' : 'plano') })
+      evento('ia_copiado', { qual: qual === 'instrucao' ? (formatar ? 'formatacao' : 'plano') : 'correcao', origem: formatar ? 'perguntas' : (origemMaterial ?? 'tema'), modo, versao_instrucao: codigoInstrucao(comoEscrito ? 'exato' : formatar ? 'formatar' : 'plano'), exato: comoEscrito })
     } catch {
       setCopiado('')
       setFalha({ qual, texto: conteudo })
@@ -110,7 +118,10 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
       return { texto: (e as Error).message, erro: true }
     }
     try {
-      const r = formatar ? lerPlano(dados, nome.trim() || 'Minhas perguntas', 'Perguntas próprias') : lerPlano(dados, pedido.trim() || 'Meu material', origemMaterial === 'arquivo' ? 'Arquivo' : undefined, { conferirTamanho: true })
+      const continua = comoEscrito && lido && exataLida?.texto === perguntas ? exataLida : null
+      if (comoEscrito && !perguntas.trim()) throw new Error('Cole de novo suas perguntas no passo 1: o app confere a resposta com elas.')
+      if (continua) dados = juntarRespostas(continua.dados, dados, new Set(lido!.cartoes.filter((c) => c.erros.length).map((c) => c.idIA)))
+      const r = comoEscrito ? lerPlano(dados, nome.trim() || 'Minhas perguntas', 'Perguntas próprias', { textoExato: perguntas }) : formatar ? lerPlano(dados, nome.trim() || 'Minhas perguntas', 'Perguntas próprias') : lerPlano(dados, pedido.trim() || 'Meu material', origemMaterial === 'arquivo' ? 'Arquivo' : undefined, { conferirTamanho: true })
       if (r.cartoes.length && r.cartoes.every((c) => DO_EXEMPLO.has(textoBase(c.cartao))))
         throw new Error('Você colou a instrução. Cole a resposta que a IA deu.')
       evento('aprender_resposta_lida', {
@@ -120,19 +131,28 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
         nivel: r.baralho.objetivo?.nivel ?? 'nenhum',
         com_baralho: !!r.baralho.objetivo,
         modo,
+        exato: comoEscrito,
         versao_plano: VERSAO_PLANO,
         ...telemetriaInstrucao(r.instrucao),
         // P141: quantos de cada tipo vieram, para ver se as IAs cumprem a proporção pedida.
         ...contarTipos(r.cartoes.map((c) => c.cartao)),
       })
       const fora = (dados as { naoConvertidos?: unknown })?.naoConvertidos
-      if (formatar && Array.isArray(fora)) setNaoConvertidos((ant) => [...ant, ...fora.filter((x): x is string => typeof x === 'string')])
+      if (formatar && Array.isArray(fora)) {
+        const textos = fora.filter((x): x is string => typeof x === 'string')
+        // No "exatamente como escrevi" a lista já vem junta.
+        setNaoConvertidos((ant) => (comoEscrito ? textos : [...ant, ...textos]))
+      }
+      if (comoEscrito) setExataLida({ texto: perguntas, dados })
       if (!lido) {
         // O nível é o que a pessoa escolheu, não o que a IA devolveu.
         const ini: Edicao = { titulo: r.baralho.titulo, resumo: r.baralho.objetivo?.resumo ?? '', nivel: formatar ? '' : nivelPedido }
         setInicial(ini)
         setCfg(ini)
         setLido(r)
+      } else if (comoEscrito) {
+        // Tudo foi conferido de novo: a lista nova substitui a anterior.
+        setLido({ ...lido, temasNovos: r.temasNovos, sobras: r.sobras, cartoes: manterIds(r.cartoes, continua ? lido.cartoes : []) })
       } else {
         // Resposta de correção: soma os cartões corrigidos aos que já estavam prontos.
         const temas = [...lido.temasNovos]
@@ -259,10 +279,14 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
           validos={validos}
           comErro={comErro}
           naoConvertidos={naoConvertidos}
+          sobras={lido.sobras}
           desmarcados={desmarcados}
           alternar={alternar}
-          nivel={cfg.nivel}
-          copiarCorrecao={() => copiar(montarCorrecao(comErro.map((c) => ({ id: c.idIA, erros: c.erros })), undefined, formatar ? 'formatar' : 'plano'), 'correcao')}
+          nivel={comoEscrito ? undefined : cfg.nivel}
+          copiarCorrecao={() => {
+            const problemas = comErro.map((c) => ({ id: c.idIA, erros: c.erros }))
+            copiar(comoEscrito ? montarCorrecaoExata(problemas) : montarCorrecao(problemas, undefined, formatar ? 'formatar' : 'plano'), 'correcao')
+          }}
           correcaoCopiada={copiado === 'correcao'}
           falhaCorrecao={falha?.qual === 'correcao' ? falha.texto : undefined}
           lerCorrecao={(t) => lerTexto(t)?.texto ?? null}
@@ -289,12 +313,13 @@ export function Aprender({ pedido: pedidoInicial = '', nav }: { pedido?: string;
               Nome do baralho (opcional)
               <input class="texto" maxLength={40} value={nome} placeholder="Ex.: Física 1 · prova 2" onInput={(e) => setNome((e.target as HTMLInputElement).value)} />
             </label>
+            <EscolhaFidelidade exato={exato} mudar={(v) => { setExato(v); setCopiado('') }} />
             <label class="campo">
               Perguntas e respostas
               <textarea
                 rows={8}
                 value={perguntas}
-                placeholder={'Cole aqui, em qualquer formato:\nQual a unidade de força? N\nP: O que é inércia? R: resistência à mudança de movimento'}
+                placeholder={exato ? EXEMPLO_PERGUNTAS_EXATAS : EXEMPLO_PERGUNTAS}
                 onInput={(e) => setPerguntas((e.target as HTMLTextAreaElement).value)}
               />
             </label>
